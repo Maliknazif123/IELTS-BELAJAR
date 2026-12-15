@@ -140,8 +140,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 </div></div>
 
 <div class="band"><div class="wrap">
-<h2>Rencana 20 minggu</h2>
-<p class="muted">Kalau belajar 1,5 sampai 2 jam per hari. Lebih cepat atau lebih lambat tidak apa-apa, yang penting rutin.</p>
+<h2>Rencana menuju 6.5, lalu 8.5</h2>
+<p class="muted">Perkiraan kalau belajar 1,5 sampai 2 jam per hari mulai dari nol. Lebih cepat atau lebih lambat tidak apa-apa, yang penting rutin.</p>
 <div class="weeks" id="weeks"></div>
 </div></div>
 
@@ -155,7 +155,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <div class="band"><div class="wrap">
 <div class="grid">
 <div>
-<h2>Target untuk 8.5</h2>
+<h2>Target 6.5 dan 8.5</h2>
 <p class="muted">Perkiraan konversi umum (bisa sedikit beda per tes).</p>
 <div class="scroll"><table>
 <thead><tr><th>Band</th><th>Listening benar</th><th>Academic Reading benar</th></tr></thead>
@@ -198,7 +198,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <!-- SIMULASI -->
 <section class="view" id="v-simulasi"><div class="wrap band">
 <h2>Tes simulasi</h2>
-<p class="muted">Urutan dan aturan seperti tes IELTS di komputer (2026): Listening diputar sekali tanpa transkrip, Reading dan Writing berwaktu, lalu Speaking. Soal dibuat baru oleh AI setiap kali, jadi kamu bisa ulang terus. Ini versi ringkas (± 90 menit), bukan 2 jam 45 menit penuh.</p>
+<p class="muted">Urutan dan aturan seperti tes IELTS di komputer (2026): Listening diputar sekali tanpa transkrip, Reading dan Writing berwaktu, lalu Speaking. Soal dibuat baru oleh AI setiap kali, jadi kamu bisa ulang terus. Pilih tes ringkas untuk latihan mingguan atau tes penuh untuk simulasi hari H.</p>
 <div id="simbody"></div>
 </div></section>
 
@@ -619,23 +619,23 @@ function renderMot(){
 
 /* ===== home ===== */
 const WEEKS=[
-['Minggu 1–2','Tahap 0 Mulai dari nol: alfabet, angka, kalimat pertama, kata tanya. Latihan harian tiap hari untuk menjaga streak.'],
-['Minggu 3–4','Tahap 1 Fondasi: tenses dasar, article, countable. 15 kata baru per hari. Dengarkan podcast pemula 15 menit.'],
-['Minggu 5–8','Tahap 2 Menengah: conditional, passive, relative clause, linking words. Mulai tulis paragraf 100 kata dan cek di Tutor.'],
-['Minggu 9–12','Tahap 3: format IELTS, paraphrasing, Reading T/F/NG, Listening. Mulai Writing Task 1 dan 2 seminggu 2 kali.'],
-['Minggu 13–16','Latihan per skill tiap hari. Speaking 3 bagian dengan rekam suara. Catat semua kesalahan di Buku kesalahan.'],
-['Minggu 17–20','Tahap 4: collocation dan struktur kompleks. Simulasi tes penuh 1 kali per minggu dengan Cambridge IELTS (buku resmi). Fokus pada skill terlemah.']
+['Bulan 1','Tahap 0 Mulai dari nol: alfabet, angka, kalimat pertama, kata tanya. Latihan harian tiap hari untuk menjaga streak. 10 kata baru per hari.'],
+['Bulan 2–3','Tahap 1 Fondasi: tenses dasar, article, countable. 15 kata baru per hari. Dengarkan BBC 6 Minute English 15 menit sehari.'],
+['Bulan 4–5','Tahap 2 Menengah: conditional, passive, relative clause, linking words. Mulai tulis paragraf 100 kata dan cek di Tutor. Rekam suaramu bicara 2 menit tiap hari.'],
+['Bulan 6–8','Tahap 3 Strategi IELTS: format, paraphrasing, T/F/NG, Writing Task 1 dan 2 (2 esai per minggu). Tes simulasi ringkas setiap minggu.'],
+['Bulan 9–12','Target 6.5: tes simulasi penuh sebulan sekali, 2–3 tes penuh Cambridge IELTS, latihan Speaking dengan manusia. Daftar tes asli kalau checklist siap tes sudah hijau.'],
+['Setelah 6.5','Tahap 4 Menuju 8.5: collocation, struktur kompleks, dan fokus ke skill terlemah sampai target pribadi tercapai.']
 ];
 $('weeks').innerHTML=WEEKS.map(w=>`<div class="wk"><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
 const FORMAT=[['Listening','± 30 menit · 4 bagian · 40 soal','Di komputer ada 2 menit untuk cek jawaban.'],['Reading','60 menit · 3 teks · 40 soal','Academic untuk kuliah, General Training untuk kerja/migrasi.'],['Writing','60 menit · 2 tugas','Task 1: 150 kata. Task 2: 250 kata, bobot 2×.'],['Speaking','11–14 menit · 3 bagian','Tatap muka dengan examiner, direkam.']];
 $('format').innerHTML=FORMAT.map(f=>`<div><h3>${f[0]}</h3><p style="margin:0"><b>${f[1]}</b></p><p class="small muted">${f[2]}</p></div>`).join('');
 const CONV=[['9','39–40','39–40'],['8.5','37–38','37–38'],['8','35–36','35–36'],['7.5','32–34','33–34'],['7','30–31','30–32'],['6.5','26–29','27–29'],['6','23–25','23–26'],['5.5','18–22','19–22']];
-$('convt').innerHTML=CONV.map(r=>`<tr${r[0]==='8.5'?' style="background:var(--yel);color:#10142a;font-weight:600"':''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('convt').innerHTML=CONV.map(r=>`<tr${r[0]==='8.5'||r[0]==='6.5'?' style="background:var(--yel);color:#10142a;font-weight:600"':''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 const bands=[];for(let b=9;b>=0;b-=.5)bands.push(b);
 ['cL','cR','cW','cS'].forEach((id,i)=>{$(id).innerHTML='<option value="">–</option>'+bands.map(b=>`<option>${b}</option>`).join('');try{const v=localStorage.getItem('ielts85_'+id);if(v)$(id).value=v}catch(e){}$(id).onchange=calc});
 function calc(){const v=['cL','cR','cW','cS'].map(id=>$(id).value);['cL','cR','cW','cS'].forEach((id,i)=>{try{localStorage.setItem('ielts85_'+id,v[i])}catch(e){}});if(v.some(x=>x==='')){$('cOut').textContent='–';$('cNote').textContent='Isi keempat skill';return}
 const avg=v.reduce((a,b)=>a+ +b,0)/4;const r=Math.floor(avg*4+1e-9)/4;let o=Math.floor(avg);const f=r-o;o+=f>=.75?1:f>=.25?.5:0;
-$('cOut').textContent=o;$('cNote').textContent='rata-rata '+avg.toFixed(3)+(o>=8.5?' · target tercapai':' · kurang '+(8.5-o)+' dari 8.5')}
+$('cOut').textContent=o;$('cNote').textContent='rata-rata '+avg.toFixed(3)+' · '+[6.5,8.5].map(t=>o>=t?t+' tercapai':'kurang '+(t-o)+' dari '+t).join(' · ')}
 calc();
 
 function curStage(){if(S.focus&&STAGES.some(x=>x.id===S.focus))return S.focus;const st=STAGES.find(st=>L.filter(l=>l.s===st.id).some(l=>!S.done[l.id]));return st?st.id:'p'}
@@ -646,7 +646,9 @@ function renderHome(){
  $('st-mis').textContent=S.mist.filter(m=>!m.ok).length;
  const cs=curStage();
  const rows=STAGES.map(st=>{const ls=L.filter(l=>l.s===st.id);const d=ls.filter(l=>S.done[l.id]).length;return{go:st.id,lab:st.lvl.split('· band ')[1],n:st.name.split('· ')[1],sub:(st.id===cs?'Kamu di sini · ':'')+d+'/'+ls.length+' materi',pct:d/ls.length*100,cur:st.id===cs}});
- rows.push({go:'sim',lab:'Band 8.5',n:'Target kamu',sub:'Uji dengan tes simulasi',pct:0});
+ const last=SH.length?SH[0].O:null;const gap=t=>last==null?'Belum ada skor simulasi':last>=t?'Tercapai di simulasi terakhir ('+last+')':'Simulasi terakhir '+last+' · kurang '+(t-last);
+ rows.splice(STAGES.findIndex(x=>x.id==='i')+1,0,{go:'sim',lab:'Band 6.5',n:'Target beasiswa',sub:gap(6.5),pct:last?Math.min(100,last/6.5*100):0});
+ rows.push({go:'sim',lab:'Band 8.5',n:'Target pribadi',sub:gap(8.5),pct:last?Math.min(100,last/8.5*100):0});
  $('road').innerHTML=rows.reverse().map(r=>`<div class="step"><div class="lab">${r.lab}</div><div class="bar${r.cur?' cur':''}" data-go="${r.go}" role="button" tabindex="0"><div class="fill" style="width:${r.pct}%"></div><span>${r.n}<small>${r.sub}</small></span></div></div>`).join('');
  renderMot();
 }
@@ -777,9 +779,9 @@ function browserTTS(){
   if(!('speechSynthesis' in window))return null;
   const ss=window.speechSynthesis;let cancelled=false;
   const voices=()=>ss.getVoices().filter(v=>/^en/i.test(v.lang));
-  const one=(text,vi,rate)=>new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';const vs=voices();if(vs.length)u.voice=vs[vi%vs.length];u.rate=rate||0.95;u.onend=()=>ok();u.onerror=e=>no({code:'error'});ss.speak(u)});
+  const one=(text,vi,rate,lang)=>new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(text);const lg=lang&&lang.length>2?lang:'en-GB';u.lang=lg;let vs=voices().filter(v=>v.lang.replace('_','-').toLowerCase()===lg.toLowerCase());if(!vs.length)vs=voices();if(vs.length)u.voice=vs[vi%vs.length];u.rate=rate||1;u.onend=()=>ok();u.onerror=e=>no({code:'error'});ss.speak(u)});
   return{
-    async speak(t,o={}){ss.cancel();cancelled=false;const lines=Array.isArray(t)?t:[{text:t}];const names=[];for(const l of lines){if(cancelled)throw{code:'viewer_stopped'};const v=l.voice||'';if(!names.includes(v))names.push(v);await one(l.text,names.indexOf(v)*3,o.rate)}},
+    async speak(t,o={}){ss.cancel();cancelled=false;const lines=Array.isArray(t)?t:[{text:t}];const names=[];for(const l of lines){if(cancelled)throw{code:'viewer_stopped'};const v=l.voice||'';if(!names.includes(v))names.push(v);await one(l.text,names.indexOf(v),o.rate||l.rate,l.language)}},
     stop(){cancelled=true;ss.cancel()}
   };
 }
@@ -811,7 +813,7 @@ function renderL(){
   b.innerHTML=READ.map((r,k)=>{PSETS['r'+k]=r.q;return`<div class="card" style="margin-bottom:20px"><h3>Passage ${k+1}: ${esc(r.title)}</h3><div class="passage">${r.text.split('\n\n').map(p=>'<p>'+esc(p)+'</p>').join('')}</div><p class="small muted" style="margin-top:12px">Soal 1–4: True / False / Not Given. Soal 5: pilih jawaban.</p>${practiceQ(r.q,'r'+k)}</div>`}).join('')+`<div class="card"><h3>Passage baru dari AI</h3><p class="muted small">Teks akademik ± 350 kata dengan soal gaya IELTS dan penjelasan bahasa Indonesia.</p><button class="y" id="genR">Buat passage baru</button><div id="genRbox"></div></div>`;
   $('genR').onclick=genReading;
  }else if(ltab==='listening'){
-  b.innerHTML=(tts?'':'<p class="notice">Suara tidak tersedia di tampilan ini. Kamu tetap bisa latihan dengan membaca transkrip, tapi untuk latihan asli dengarkan juga materi resmi IELTS.</p>')+LISTEN.map((r,k)=>{PSETS['l'+k]=r.q;return`<div class="card" style="margin-bottom:20px"><h3>${esc(r.title)}</h3><p class="small muted">Baca soal dulu (seperti di tes), lalu putar sekali saja. Jawaban isian maksimal dua kata dan/atau satu angka.</p><div class="row">${tts?`<button data-play="${k}">▶ Putar audio</button><button class="alt" data-stop>■ Stop</button>`:''}<button class="alt" data-tr="${k}">Tampilkan transkrip</button></div><div id="tr${k}" hidden class="passage" style="margin-top:12px">${r.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>${practiceQ(r.q,'l'+k)}</div>`}).join('');
+  b.innerHTML=(tts?accSel('lacc'):'<p class="notice">Suara tidak tersedia di tampilan ini. Kamu tetap bisa latihan dengan membaca transkrip, tapi untuk latihan asli dengarkan juga materi resmi IELTS.</p>')+LISTEN.map((r,k)=>{PSETS['l'+k]=r.q;return`<div class="card" style="margin-bottom:20px"><h3>${esc(r.title)}</h3><p class="small muted">Baca soal dulu (seperti di tes), lalu putar sekali saja. Jawaban isian maksimal dua kata dan/atau satu angka.</p><div class="row">${tts?`<button data-play="${k}">▶ Putar audio</button><button class="alt" data-stop>■ Stop</button>`:''}<button class="alt" data-tr="${k}">Tampilkan transkrip</button></div><div id="tr${k}" hidden class="passage" style="margin-top:12px">${r.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>${practiceQ(r.q,'l'+k)}</div>`}).join('')+`<div class="card"><h3>Latihan dengar harian (suara asli)</h3><p class="small muted">Suara di web ini suara komputer. Untuk terbiasa dengan aksen dan kecepatan asli, dengarkan 20–30 menit sehari dari sumber ini:</p><div class="grid">${[['BBC 6 Minute English (British)','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english'],['TED Talks (berbagai aksen, pakai subtitle Inggris)','https://www.ted.com/talks'],['Latihan aksen Australia','https://www.youtube.com/results?search_query=IELTS+listening+australian+accent+practice'],['Cambridge IELTS listening test (audio asli)','https://www.youtube.com/results?search_query=cambridge+IELTS+19+listening+test']].map(x=>`<a class="card" style="text-decoration:none;display:block;background:var(--bg)" href="${x[1]}" target="_blank" rel="noopener"><b>▶ ${x[0]}</b></a>`).join('')}</div></div>`;bindAcc('lacc');
  }else if(ltab==='writing'){
   b.innerHTML=`<div class="card"><label><b>Pilih soal</b><select id="wsel">${WTASKS.map((w,i)=>`<option value="${i}">${esc(w.t)}</option>`).join('')}<option value="c">Soal sendiri…</option></select></label>
   <p id="wprompt" style="margin:14px 0;font-weight:500"></p><textarea id="wcustom" hidden placeholder="Tempel soal IELTS kamu di sini"></textarea>
@@ -830,10 +832,10 @@ function renderL(){
   <div class="row" style="margin:14px 0"><p id="sq" style="font-weight:600;flex:1 1 300px;margin:0"></p><button class="alt" id="snext">Pertanyaan lain</button>${tts?'<button class="alt" id="ssay">▶ Dengar pertanyaan</button>':''}</div>
   <textarea id="sans" placeholder="${dict?'Tekan Bicara lalu jawab dengan suara, atau ketik jawabanmu.':'Ketik jawabanmu seperti kamu bicara.'}"></textarea>
   <div class="row" style="margin-top:10px">${dict?'<button class="mic" id="smic">🎙 Bicara</button>':''}<button id="sgrade">Nilai jawabanku</button><button class="alt" id="smodel">Contoh jawaban band 8</button></div>
-  <p class="notice">Pronunciation tidak bisa dinilai dari teks. Penilaian fokus ke Fluency & Coherence, Lexical Resource, dan Grammar.</p><div id="sres"></div></div>`;
+  <p class="notice">Pronunciation tidak bisa dinilai dari teks. Penilaian fokus ke Fluency & Coherence, Lexical Resource, dan Grammar. Untuk pronunciation, rekam suaramu lalu cek dengan checklist.</p>${recHTML('sp')}${PRON}<div id="sres"></div></div>`;
   let qi=0;const show=()=>{const s=SPK[+$('spart').value];$('sq').textContent=s.q[qi%s.q.length];$('sans').value=''};
   $('spart').onchange=()=>{qi=0;show()};$('snext').onclick=()=>{qi++;show()};show();
-  if(tts)$('ssay').onclick=()=>tts.speak($('sq').textContent,{language:'en'}).catch(()=>{});
+  if(tts)$('ssay').onclick=()=>speakLines([['Examiner',$('sq').textContent]]).catch(()=>{});
   if(dict){const m=$('smic');let on=false;dict.onFinal(({text})=>{const a=$('sans');if(a)a.value=(a.value+' '+text).trim()});dict.onState(({state})=>{on=state==='listening';const mm=$('smic');if(mm){mm.classList.toggle('on',on);mm.textContent=on?'■ Selesai':'🎙 Bicara'}});
    m.onclick=()=>{if(on){dict.stop().catch(()=>{});return}dict.start().catch(e=>{if(e&&e.code==='not_granted'){m.remove()}})}}
   $('sgrade').onclick=()=>gradeSpeaking(false);$('smodel').onclick=()=>gradeSpeaking(true);
@@ -846,7 +848,7 @@ $('lbody').addEventListener('click',e=>{
  const c=t.closest('[data-chk]');
  if(c){const [p,i]=c.dataset.chk.split('-');const q=PSETS[p][+i];const inp=c.parentNode.querySelector('input');const v=inp.value.trim().toLowerCase().replace(/[£.]/g,'');if(!v)return;const ok=q.a.includes(v);const box=c.closest('.q');box.querySelector('.expbox').innerHTML=`<div class="exp ${ok?'r':'w'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${ok?'':'Jawaban: <b>'+esc(q.a[0])+'</b>. '}${esc(q.e)}</div>`;if(!box.dataset.done){box.dataset.done=1;logP(ok,q,inp.value,q.a[0],p)}return}
  const pl=t.closest('[data-play]');
- if(pl&&tts){const r=LISTEN[+pl.dataset.play];const V=['buttery','glassy','airy'];const names=[...new Set(r.lines.map(l=>l[0]))];tts.speak(r.lines.map(l=>({text:l[1],voice:V[names.indexOf(l[0])%3],language:'en'}))).catch(()=>{});return}
+ if(pl&&tts){speakLines(LISTEN[+pl.dataset.play].lines).catch(()=>{});return}
  if(t.closest('[data-stop]')&&tts){tts.stop();return}
  const tr=t.closest('[data-tr]');if(tr){const d=$('tr'+tr.dataset.tr);d.hidden=!d.hidden;tr.textContent=d.hidden?'Tampilkan transkrip':'Sembunyikan transkrip'}
 });
@@ -901,112 +903,179 @@ async function gradeSpeaking(model){
  btn.disabled=false;
 }
 
+/* ===== suara: aksen & kecepatan ===== */
+const ACCS=[['mix','Campuran (seperti tes asli)'],['en-GB','British'],['en-AU','Australia'],['en-US','Amerika']];
+let ACC='mix',RATE=1;try{ACC=localStorage.getItem('ielts85_acc')||'mix';RATE=+(localStorage.getItem('ielts85_rate')||1)}catch(e){}
+function accSel(id){return`<div class="row small" style="margin:8px 0"><label>Aksen <select id="${id}a" style="width:auto">${ACCS.map(a=>`<option value="${a[0]}"${a[0]===ACC?' selected':''}>${a[1]}</option>`).join('')}</select></label><label>Kecepatan <select id="${id}r" style="width:auto">${[[0.85,'Pelan'],[1,'Normal'],[1.15,'Cepat (seperti tes)']].map(r=>`<option value="${r[0]}"${+r[0]===RATE?' selected':''}>${r[1]}</option>`).join('')}</select></label></div>`}
+function bindAcc(id){const a=$(id+'a'),r=$(id+'r');if(a)a.onchange=()=>{ACC=a.value;try{localStorage.setItem('ielts85_acc',ACC)}catch(e){}};if(r)r.onchange=()=>{RATE=+r.value;try{localStorage.setItem('ielts85_rate',RATE)}catch(e){}}}
+let mixI=0;
+async function speakLines(lines,partAcc){
+ if(!tts)return;
+ const acc=partAcc||(ACC==='mix'?['en-GB','en-AU','en-US'][mixI++%3]:ACC);
+ const V=['buttery','glassy','airy','rounded'];const names=[...new Set(lines.map(l=>l[0]))];
+ const mk=lang=>lines.map(l=>({text:l[1],voice:V[names.indexOf(l[0])%4],language:lang}));
+ try{await tts.speak(mk(acc),{rate:RATE})}catch(e){if(e&&(e.code==='viewer_stopped'||e.code==='busy'))throw e;await tts.speak(mk('en'),{rate:RATE})}
+}
+/* ===== rekam suara (Speaking) ===== */
+function recHTML(id){return`<div class="row" style="margin-top:8px"><button class="alt" data-rec="${id}">⏺ Rekam suaraku</button><span class="small muted" id="rs${id}"></span></div><audio id="ra${id}" controls hidden style="width:100%;margin-top:6px"></audio>`}
+const PRON=`<details class="card" style="margin-top:12px"><summary><b>Checklist pronunciation: dengarkan rekamanmu</b></summary><ul class="small">
+<li>Bunyi <b>th</b> (think, this) tidak berubah jadi t/d</li><li>Akhiran <b>-ed</b> terdengar: worked /t/, played /d/, wanted /id/</li><li>Akhiran <b>-s</b> terdengar: books, he goes</li><li>Bunyi <b>v</b> beda dengan <b>f</b> (very, fine)</li><li>Tekanan kata benar: <b>pho</b>tograph, pho<b>to</b>graphy</li><li>Intonasi naik-turun, tidak datar seperti membaca</li><li>Tidak banyak jeda panjang atau "eee"</li></ul><p class="small muted">Untuk 8.5, latih juga bicara dengan manusia (tutor atau teman) minimal seminggu sekali.</p></details>`;
+let recNow=null;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-rec]');if(!b)return;const id=b.dataset.rec,st=$('rs'+id),au=$('ra'+id);
+ if(recNow&&recNow.id===id){recNow.mr.stop();return}
+ if(recNow){recNow.mr.stop()}
+ try{
+  if(!navigator.mediaDevices||!window.MediaRecorder)throw 0;
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const mr=new MediaRecorder(stream);const ch=[];mr.ondataavailable=ev=>ch.push(ev.data);
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));au.src=url;au.hidden=false;b.textContent='⏺ Rekam ulang';st.textContent='Putar dan nilai dirimu dengan checklist di bawah.';recNow=null};
+  mr.start();recNow={id,mr};b.textContent='■ Stop rekam';st.textContent='Merekam…';
+ }catch(err){st.textContent='Rekam suara tidak bisa di tampilan ini. Buka versi GitHub di Chrome, atau pakai perekam suara di HP.'}
+});
+
 /* ===== simulasi ===== */
 const SIM={on:false};
 const toBand=(raw,col)=>{for(const r of CONV){const lo=+r[col].split('–')[0];if(raw>=lo)return +r[0]}return raw>=16?5:raw>=13?4.5:raw>=10?4:raw>=6?3.5:3};
 const roundOverall=a=>{let o=Math.floor(a);const f=Math.floor(a*4+1e-9)/4-o;return o+(f>=.75?1:f>=.25?.5:0)};
 let SH=[];try{SH=JSON.parse(localStorage.getItem('ielts85_sim')||'[]')}catch(e){}
-function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 let simT=null;
-function timer(sec,el,done){clearInterval(simT);let s=sec;const tick=()=>{const e=$(el);if(e)e.textContent='⏱ '+fmt(s);if(s<=0){clearInterval(simT);done()}s--};tick();simT=setInterval(tick,1000)}
+function timer(sec,el,done){clearInterval(simT);let s=sec;const tick=()=>{const e=$(el);if(e)e.textContent='⏱ '+fmt(Math.max(s,0));if(s<=0){clearInterval(simT);done()}s--};tick();simT=setInterval(tick,1000)}
+const TARGETS=[6.5,8.5];
+function readyList(){
+ const mini=SH.filter(h=>h.mode!=='full'),full=SH.filter(h=>h.mode==='full');
+ const items=[
+  [mini.filter(h=>h.O>=6.5).length>=3,'3 tes simulasi ringkas dengan overall 6.5 atau lebih ('+mini.filter(h=>h.O>=6.5).length+'/3)'],
+  [full.filter(h=>h.O>=6.5&&Math.min(h.L,h.R,h.W,h.S)>=6).length>=2,'2 tes simulasi penuh: overall 6.5+, tidak ada skill di bawah 6 ('+full.filter(h=>h.O>=6.5&&Math.min(h.L,h.R,h.W,h.S)>=6).length+'/2)'],
+  [SH.filter(h=>h.W>=6.5).length>=2,'Writing 6.5+ di 2 tes simulasi ('+Math.min(2,SH.filter(h=>h.W>=6.5).length)+'/2)'],
+  [null,'2–3 tes penuh dari buku Cambridge IELTS (15–19) dengan audio asli, skor 6.5+'],
+  [null,'Minimal 5 kali latihan Speaking dengan manusia (tutor/teman), direkam dan dicek'],
+  [null,'Coba tes contoh resmi di komputer supaya terbiasa dengan tampilannya']];
+ return`<div class="card"><h3>Checklist siap tes asli (target 6.5)</h3><div class="weeks">${items.map(i=>`<div class="wk" style="grid-template-columns:2em minmax(0,1fr)"><b style="color:${i[0]?'var(--ok)':'var(--mut)'}">${i[0]===null?'○':i[0]?'✓':'○'}</b><span>${i[1]}${i[0]===null?' <span class="muted small">(cek sendiri)</span>':''}</span></div>`).join('')}</div>
+ <p class="small" style="margin-top:12px">Tes resmi gratis: <a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests" target="_blank" rel="noopener">British Council practice tests</a> · <a href="https://www.youtube.com/results?search_query=IELTS+computer+delivered+familiarisation+test" target="_blank" rel="noopener">contoh tes di komputer</a>. Nilai AI di sini perkiraan; tes Cambridge dan tes resmi lebih akurat.</p></div>`;
+}
 function renderSim(){
  clearInterval(simT);
- $('simbody').innerHTML=`<div class="grid"><div class="card"><h3>Isi tes</h3><div class="weeks">
- <div class="wk"><b>1. Listening</b><span>1 rekaman, diputar sekali, 10 soal, 8 menit menjawab</span></div>
- <div class="wk"><b>2. Reading</b><span>1 teks akademik ± 700 kata, 13 soal, 20 menit</span></div>
- <div class="wk"><b>3. Writing</b><span>Task 2, minimal 250 kata, 40 menit</span></div>
- <div class="wk"><b>4. Speaking</b><span>Part 2 (kartu topik) + 2 pertanyaan Part 3</span></div></div>
- <p class="small muted">Seperti tes asli: tidak ada jawaban yang ditunjukkan sampai selesai. Skor Listening dan Reading dikonversi ke skala 40 soal.</p>
- <button class="y" id="simgo">Mulai tes simulasi</button><p class="notice" id="simmsg"></p></div>
- <div class="card"><h3>Riwayat skor</h3>${SH.length?`<div class="scroll"><table><thead><tr><th>Tanggal</th><th>L</th><th>R</th><th>W</th><th>S</th><th>Overall</th></tr></thead><tbody>${SH.slice(0,12).map(h=>`<tr><td>${new Date(h.t).toLocaleDateString('id-ID')}</td><td>${h.L}</td><td>${h.R}</td><td>${h.W}</td><td>${h.S}</td><td><b>${h.O}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Belum ada. Hasil tes simulasi akan muncul di sini supaya kamu bisa lihat perkembangan menuju 8.5.</p>'}</div></div>`;
- $('simgo').onclick=startSim;
+ $('simbody').innerHTML=`<div class="grid">
+ <div class="card"><h3>Tes ringkas</h3><p class="muted small">± 90 menit. Cocok tiap minggu.</p><div class="weeks">
+ <div class="wk"><b>Listening</b><span>1 bagian, 10 soal</span></div><div class="wk"><b>Reading</b><span>1 teks, 13 soal, 20 menit</span></div><div class="wk"><b>Writing</b><span>Task 2, 40 menit</span></div><div class="wk"><b>Speaking</b><span>Part 2 + Part 3</span></div></div>
+ <button class="y" data-sim="mini">Mulai tes ringkas</button></div>
+ <div class="card"><h3>Tes penuh</h3><p class="muted small">± 2 jam 45 menit, sama seperti tes asli. Cocok sebulan sekali.</p><div class="weeks">
+ <div class="wk"><b>Listening</b><span>4 bagian, 40 soal, ± 35 menit</span></div><div class="wk"><b>Reading</b><span>3 teks, 40 soal, 60 menit</span></div><div class="wk"><b>Writing</b><span>Task 1 + Task 2, 60 menit</span></div><div class="wk"><b>Speaking</b><span>Part 1, 2, 3</span></div></div>
+ <button data-sim="full">Mulai tes penuh</button></div></div>
+ <p class="notice" id="simmsg"></p>
+ <div class="grid" style="margin-top:16px">${readyList()}
+ <div class="card"><h3>Riwayat skor</h3>${SH.length?`<div class="scroll"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>L</th><th>R</th><th>W</th><th>S</th><th>Overall</th></tr></thead><tbody>${SH.slice(0,15).map(h=>`<tr><td>${new Date(h.t).toLocaleDateString('id-ID')}</td><td>${h.mode==='full'?'Penuh':'Ringkas'}</td><td>${h.L}</td><td>${h.R}</td><td>${h.W}</td><td>${h.S}</td><td><b style="color:${h.O>=6.5?'var(--ok)':'inherit'}">${h.O}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Belum ada. Hasil tes simulasi muncul di sini supaya kamu lihat perkembangan menuju 6.5 dan 8.5.</p>'}</div></div>`;
+ $('simbody').onclick=e=>{const b=e.target.closest('[data-sim]');if(b)startSim(b.dataset.sim)};
 }
-async function startSim(){
- const b=$('simgo');b.disabled=true;b.textContent='Menyiapkan soal baru… (± 1 menit)';
+const PARTS=['Part 1: percakapan sehari-hari dua orang (misal booking, pendaftaran), banyak isian nama, angka, tanggal, alamat yang dieja','Part 2: monolog satu orang tentang informasi umum (misal tur, fasilitas, acara), dengan soal pilihan ganda dan isian','Part 3: diskusi akademik 2-3 orang (mahasiswa dan dosen tentang tugas/penelitian), soal pilihan ganda','Part 4: kuliah akademik satu pembicara tentang topik ilmiah, soal isian catatan (note completion)'];
+const lPrompt=part=>`Buat satu bagian IELTS Listening orisinal: ${part}. Tingkat band 6–8, ± 500 kata, dengan distractor khas IELTS (orang mengoreksi diri, angka yang berubah, ejaan). Lalu 10 soal urut sesuai audio: campuran isian (type "fill", jawaban maks 2 kata dan/atau angka, "a" array semua variasi jawaban yang diterima huruf kecil) dan pilihan ganda (type "mcq", "o" 3 opsi, "a" index). Penjelasan "e" bahasa Indonesia, kutip kalimat audionya dan sebut jebakannya. JSON saja: {"title":"...","lines":[["Nama pembicara","kalimat"]],"questions":[{"type":"fill","q":"...","a":["..."],"e":"..."},{"type":"mcq","q":"...","o":["..","..",".."],"a":0,"e":"..."}]}`;
+const rPrompt=(n,lvl)=>`Buat satu teks IELTS Academic Reading orisinal (Passage ${n}, tingkat kesulitan ${lvl}), ± 750 kata, 6 paragraf berlabel A–F, gaya majalah/jurnal ilmiah, topik acak (sains, sejarah, lingkungan, psikologi, teknologi, budaya). Lalu ${n===3?14:13} soal: campuran True/False/Not Given (o ["True","False","Not Given"]), pilihan ganda 4 opsi, dan sentence completion (type "fill", NO MORE THAN TWO WORDS dari teks, "a" array variasi huruf kecil). Penjelasan "e" bahasa Indonesia yang mengutip teks dan menjelaskan paraphrase/jebakan. JSON saja: {"title":"...","text":"paragraf dipisah \\n\\n","questions":[{"type":"mcq","q":"...","o":["..."],"a":0,"e":"..."},{"type":"fill","q":"...","a":["..."],"e":"..."}]}`;
+const clean=qs=>(qs||[]).filter(q=>q&&q.q&&(q.type==='fill'?Array.isArray(q.a)&&q.a.length:Array.isArray(q.o)&&Number.isInteger(q.a)&&q.a<q.o.length)).map(q=>({type:q.type==='fill'?'fill':'mcq',q:String(q.q),o:q.o?q.o.map(String):null,a:q.type==='fill'?q.a.map(x=>String(x).toLowerCase().trim()):q.a,e:String(q.e||'')}));
+async function startSim(mode){
+ document.querySelectorAll('[data-sim]').forEach(b=>b.disabled=true);
+ const full=mode==='full',msg=$('simmsg');
+ const jobs=[];
+ const lp=full?PARTS:[PARTS[Math.floor(Math.random()*4)]];
+ lp.forEach(p=>jobs.push(['L',()=>askJSON(lPrompt(p),{modelTier:'default'})]));
+ (full?[[1,'band 6'],[2,'band 7'],[3,'band 8, paling sulit']]:[[1,'band 7']]).forEach(([n,lv])=>jobs.push(['R',()=>askJSON(rPrompt(n,lv),{modelTier:'default'})]));
+ jobs.push(['X',()=>askJSON(`Buat soal tes IELTS Academic orisinal (topik acak, berbeda satu sama lain). JSON saja: {"w1":"soal Writing Task 1: deskripsikan dengan kata-kata sebuah grafik/tabel lengkap dengan semua angkanya (karena tidak ada gambar), lalu instruksi standar 'Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.'","w2":"soal Writing Task 2 lengkap dengan instruksi 'Write at least 250 words.'","s1":["3 pertanyaan Speaking Part 1 tentang satu topik sehari-hari"],"p2":"kartu Speaking Part 2 lengkap dengan You should say","p3":["3 pertanyaan Part 3 terkait"]}`,{modelTier:'default'})]);
+ let ok=0;msg.textContent=`Menyiapkan soal baru… 0/${jobs.length}`;
+ const run=async j=>{const r=await j[1]();ok++;msg.textContent=`Menyiapkan soal baru… ${ok}/${jobs.length}`;return[j[0],r]};
  try{
-  const [Ls,Rs]=await Promise.all([
-   askJSON(`Buat satu bagian IELTS Listening orisinal (pilih acak: Part 1 percakapan sehari-hari dua orang, Part 2 monolog informasi, Part 3 diskusi akademik, atau Part 4 kuliah), tingkat band 7–8.5, ± 450 kata, dengan distractor khas IELTS (orang mengoreksi diri, angka yang berubah, ejaan nama). Lalu 10 soal urut sesuai audio: campuran isian (type "fill", jawaban maks 2 kata dan/atau angka, beri semua variasi jawaban yang diterima dalam huruf kecil di "a" sebagai array) dan pilihan ganda (type "mcq", "o" 3 opsi, "a" index). Penjelasan "e" bahasa Indonesia, kutip kalimat audionya dan sebut jebakannya. JSON saja: {"title":"...","lines":[["Nama pembicara","kalimat"]],"questions":[{"type":"fill","q":"...","a":["..."],"e":"..."},{"type":"mcq","q":"...","o":["..","..",".."],"a":0,"e":"..."}]}`,{modelTier:'default'}),
-   askJSON(`Buat bahan tes simulasi IELTS Academic orisinal, tingkat band 7–9, topik acak.\n1) Reading: teks akademik ± 700 kata (5-6 paragraf, gaya jurnal/majalah ilmiah) dan 13 soal: 6 True/False/Not Given (o ["True","False","Not Given"]), 4 pilihan ganda (4 opsi), 3 sentence completion (type "fill", NO MORE THAN TWO WORDS dari teks, "a" array variasi huruf kecil). Penjelasan "e" bahasa Indonesia yang mengutip teks dan menjelaskan paraphrase/jebakan.\n2) Satu soal Writing Task 2 (topik berbeda).\n3) Speaking: satu kartu Part 2 lengkap dengan "You should say" dan 2 pertanyaan Part 3 terkait.\nJSON saja: {"r":{"title":"...","text":"paragraf dipisah \\n\\n","questions":[{"type":"mcq","q":"...","o":["..."],"a":0,"e":"..."},{"type":"fill","q":"...","a":["..."],"e":"..."}]},"w":"soal task 2","s":{"p2":"...","p3":["...","..."]}}`,{modelTier:'default'})
-  ]);
-  const clean=qs=>(qs||[]).filter(q=>q&&q.q&&(q.type==='fill'?Array.isArray(q.a)&&q.a.length:Array.isArray(q.o)&&Number.isInteger(q.a)&&q.a<q.o.length)).map(q=>({type:q.type==='fill'?'fill':'mcq',q:String(q.q),o:q.o?q.o.map(String):null,a:q.type==='fill'?q.a.map(x=>String(x).toLowerCase().trim()):q.a,e:String(q.e||'')}));
-  const lq=clean(Ls.questions),rq=clean(Rs.r&&Rs.r.questions);
-  if(!Array.isArray(Ls.lines)||!lq.length||!Rs.r||!Rs.r.text||!rq.length)throw{message:'Soal tidak lengkap. Coba mulai lagi.'};
-  Object.assign(SIM,{on:true,L:{title:String(Ls.title||'Listening'),lines:Ls.lines.filter(l=>Array.isArray(l)&&l.length>=2).map(l=>[String(l[0]),String(l[1])]),q:lq},R:{title:String(Rs.r.title||'Reading'),text:String(Rs.r.text),q:rq},W:String(Rs.w||WTASKS[0].p),Sp:{p2:String(Rs.s&&Rs.s.p2||SPK[1].q[0]),p3:(Rs.s&&Rs.s.p3||SPK[2].q).slice(0,2).map(String)},ans:{L:{},R:{}},res:{}});
+  const res=[];for(let i=0;i<jobs.length;i+=4)res.push(...await Promise.all(jobs.slice(i,i+4).map(run)));
+  const Lp=res.filter(r=>r[0]==='L').map(r=>r[1]).map(x=>({title:String(x.title||'Listening'),lines:(x.lines||[]).filter(l=>Array.isArray(l)&&l.length>=2).map(l=>[String(l[0]),String(l[1])]),q:clean(x.questions)}));
+  const Rp=res.filter(r=>r[0]==='R').map(r=>r[1]).map(x=>({title:String(x.title||'Reading'),text:String(x.text||''),q:clean(x.questions)}));
+  const X=(res.find(r=>r[0]==='X')||[])[1]||{};
+  if(Lp.some(p=>!p.lines.length||!p.q.length)||Rp.some(p=>!p.text||!p.q.length))throw{message:'Ada bagian soal yang tidak lengkap. Coba mulai lagi.'};
+  const arr=v=>Array.isArray(v)?v.map(String):[];
+  Object.assign(SIM,{on:true,mode,Lp,Rp,W1:full?String(X.w1||WTASKS[4].p):null,W2:String(X.w2||WTASKS[0].p),
+   Sq:[...(full?arr(X.s1).slice(0,3).map(q=>['Part 1',q]):[]),['Part 2',String(X.p2||SPK[1].q[0])],...arr(X.p3).slice(0,full?3:2).map(q=>['Part 3',q])],ans:{L:{},R:{}}});
+  SIM.Lq=Lp.flatMap(p=>p.q);SIM.Rq=Rp.flatMap(p=>p.q);
   simListening();
- }catch(e){$('simmsg').textContent=errMsg(e);b.disabled=false;b.textContent='Mulai tes simulasi'}
+ }catch(e){msg.textContent=errMsg(e);document.querySelectorAll('[data-sim]').forEach(b=>b.disabled=false)}
 }
-function simQ(qs,sec){return qs.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p>${q.type==='fill'?`<input data-sa="${sec}" data-i="${i}" autocomplete="off" placeholder="Jawaban">`:`<div class="opts">${q.o.map((o,j)=>`<label class="opt btn" style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="${sec}${i}" value="${j}" data-sa="${sec}" data-i="${i}" style="width:auto"> ${esc(o)}</label>`).join('')}</div>`}</div>`).join('')}
+function simQ(qs,sec,off){return qs.map((q,k)=>{const i=k+off;return`<div class="q"><p>${i+1}. ${esc(q.q)}</p>${q.type==='fill'?`<input data-sa="${sec}" data-i="${i}" autocomplete="off" placeholder="Jawaban">`:`<div class="opts">${q.o.map((o,j)=>`<label class="opt btn" style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="${sec}${i}" value="${j}" data-sa="${sec}" data-i="${i}" style="width:auto"> ${esc(o)}</label>`).join('')}</div>`}</div>`}).join('')}
 function collect(sec){document.querySelectorAll(`[data-sa="${sec}"]`).forEach(x=>{if(x.type==='radio'){if(x.checked)SIM.ans[sec][x.dataset.i]=+x.value}else SIM.ans[sec][x.dataset.i]=x.value})}
-function bar(step,extra){return`<div class="row" style="justify-content:space-between;margin-bottom:12px;position:sticky;top:60px;background:var(--bg);padding:8px 0;z-index:2"><b>${['Listening','Reading','Writing','Speaking'][step]} · bagian ${step+1} dari 4</b><span class="big" style="font-size:28px" id="stime"></span>${extra||''}</div>`}
+function bar(step){return`<div class="row" style="justify-content:space-between;margin-bottom:12px;position:sticky;top:60px;background:var(--bg);padding:8px 0;z-index:2"><b>${SIM.mode==='full'?'Tes penuh':'Tes ringkas'} · ${['Listening','Reading','Writing','Speaking'][step]} (${step+1}/4)</b><span class="big" style="font-size:28px" id="stime"></span></div>`}
 function simListening(){
- const L=SIM.L;
- $('simbody').innerHTML=bar(0)+`<div class="card"><h3>${esc(L.title)}</h3><p class="small muted">Kamu punya 1 menit untuk membaca soal sebelum audio. Audio hanya bisa diputar sekali.</p>
- <div class="row">${tts?'<button id="lplay">▶ Putar audio (sekali)</button>':'<button id="lplay">Tampilkan transkrip (suara tidak tersedia)</button>'}</div><div id="ltr" class="passage" hidden style="margin-top:10px"></div>
- ${simQ(L.q,'L')}<button id="lnext">Selesai, lanjut ke Reading</button></div>`;
- timer(60,'stime',()=>{});
- $('lplay').onclick=()=>{const b=$('lplay');b.disabled=true;
-  const go=()=>timer(8*60,'stime',()=>simReading());
-  if(tts){b.textContent='Audio sedang diputar…';const V=['buttery','glassy','airy','rounded'];const names=[...new Set(L.lines.map(l=>l[0]))];clearInterval(simT);$('stime').textContent='🔊';
-   tts.speak(L.lines.map(l=>({text:l[1],voice:V[names.indexOf(l[0])%4],language:'en'}))).catch(()=>{}).finally(()=>{b.textContent='Audio selesai';go()})}
-  else{const t=$('ltr');t.hidden=false;t.innerHTML=L.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('');setTimeout(()=>{t.hidden=true;t.innerHTML=''},180000);go()}};
+ let off=0;const parts=SIM.Lp.map((p,k)=>{const h=`<div class="card" style="margin-bottom:16px"><h3>${SIM.mode==='full'?'Part '+(k+1)+' · ':''}${esc(p.title)}</h3><div class="row"><button data-lp="${k}"${k?' disabled':''}>${tts?'▶ Putar audio (sekali)':'Tampilkan transkrip (suara tidak tersedia)'}</button><span class="small muted" id="lps${k}">${k?'Terbuka setelah bagian sebelumnya selesai diputar':'Baca soal dulu, lalu putar'}</span></div><div id="ltr${k}" class="passage" hidden style="margin-top:10px"></div>${simQ(p.q,'L',off)}</div>`;off+=p.q.length;return h}).join('');
+ $('simbody').innerHTML=bar(0)+(tts?accSel('sacc'):'')+parts+`<button id="lnext">Selesai, lanjut ke Reading</button>`;
+ bindAcc('sacc');window.scrollTo(0,0);
+ const total=SIM.mode==='full'?40*60:12*60;timer(total,'stime',simReading);
+ $('simbody').onclick=async e=>{const b=e.target.closest('[data-lp]');if(!b||b.disabled)return;const k=+b.dataset.lp,p=SIM.Lp[k];b.disabled=true;
+  const nxt=()=>{const n=document.querySelector(`[data-lp="${k+1}"]`);if(n){n.disabled=false;$('lps'+(k+1)).textContent='Siap diputar'}$('lps'+k).textContent='Selesai. Lanjutkan menjawab.'};
+  if(tts){$('lps'+k).textContent='Audio sedang diputar…';try{await speakLines(p.lines)}catch(err){}nxt()}
+  else{const t=$('ltr'+k);t.hidden=false;t.innerHTML=p.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('');setTimeout(()=>{t.hidden=true;t.innerHTML='';nxt()},150000)}};
  $('lnext').onclick=simReading;
 }
 function simReading(){
- if(tts)tts.stop();collect('L');const R=SIM.R;
- $('simbody').innerHTML=bar(1)+`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start"><div class="passage" style="max-height:75vh"><h3>${esc(R.title)}</h3>${R.text.split(/\n\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')}</div><div style="max-height:75vh;overflow-y:auto">${simQ(R.q,'R')}<button id="rnext">Selesai, lanjut ke Writing</button></div></div>`;
- window.scrollTo(0,0);timer(20*60,'stime',simWriting);$('rnext').onclick=simWriting;
+ if(tts&&tts.stop)tts.stop();collect('L');$('simbody').onclick=null;
+ let off=0;const P=SIM.Rp.map((p,k)=>{const h=`<div class="rpas" data-rp="${k}"${k?' hidden':''}><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start"><div class="passage" style="max-height:72vh"><h3>${SIM.Rp.length>1?'Passage '+(k+1)+': ':''}${esc(p.title)}</h3>${p.text.split(/\n\n+/).map(x=>'<p>'+esc(x)+'</p>').join('')}</div><div style="max-height:72vh;overflow-y:auto">${simQ(p.q,'R',off)}</div></div></div>`;off+=p.q.length;return h}).join('');
+ $('simbody').innerHTML=bar(1)+(SIM.Rp.length>1?`<div class="tabs" id="rtabs">${SIM.Rp.map((p,k)=>`<button data-rt="${k}" class="${k?'':'on'}">Passage ${k+1}</button>`).join('')}</div>`:'')+P+`<button id="rnext" style="margin-top:12px">Selesai, lanjut ke Writing</button>`;
+ window.scrollTo(0,0);timer(SIM.mode==='full'?60*60:20*60,'stime',simWriting);
+ const rt=$('rtabs');if(rt)rt.onclick=e=>{const b=e.target.closest('[data-rt]');if(!b)return;[...rt.children].forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.rpas').forEach(d=>d.hidden=d.dataset.rp!==b.dataset.rt)};
+ $('rnext').onclick=simWriting;
 }
 function simWriting(){
  collect('R');
- $('simbody').innerHTML=bar(2)+`<div class="card"><p style="font-weight:600">${esc(SIM.W)}</p><p class="small muted">Write at least 250 words.</p><textarea id="swt" style="min-height:360px" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><span class="muted small" id="swc">0 kata</span><button id="wnext">Selesai, lanjut ke Speaking</button></div></div>`;
+ const box=(id,p,min,label)=>`<div class="card" style="margin-bottom:16px"><h3>${label}</h3><p style="font-weight:600">${esc(p)}</p><textarea id="${id}" data-min="${min}" style="min-height:${min>200?360:240}px" spellcheck="false"></textarea><span class="muted small" id="${id}c">0 kata (min ${min})</span></div>`;
+ $('simbody').innerHTML=bar(2)+(SIM.W1?box('sw1',SIM.W1,150,'Task 1 · saran 20 menit'):'')+box('sw2',SIM.W2,250,'Task 2'+(SIM.W1?' · saran 40 menit':''))+`<button id="wnext">Selesai, lanjut ke Speaking</button>`;
  window.scrollTo(0,0);
- $('swt').oninput=()=>{$('swc').textContent=($('swt').value.match(/[A-Za-z0-9'’-]+/g)||[]).length+' kata'};
- timer(40*60,'stime',simSpeaking);$('wnext').onclick=simSpeaking;
+ document.querySelectorAll('#sw1,#sw2').forEach(t=>t.oninput=()=>{$(t.id+'c').textContent=(t.value.match(/[A-Za-z0-9'’-]+/g)||[]).length+' kata (min '+t.dataset.min+')'});
+ timer(SIM.mode==='full'?60*60:40*60,'stime',simSpeaking);$('wnext').onclick=simSpeaking;
 }
 function simSpeaking(){
- SIM.essay=($('swt')||{}).value||'';
- const Sp=SIM.Sp;const qs=[Sp.p2].concat(Sp.p3);
- $('simbody').innerHTML=bar(3)+`<div class="card"><p class="small muted">Part 2: 1 menit persiapan, lalu jawab sampai 2 menit. Part 3: jawab dengan alasan dan contoh. ${dict?'Pakai tombol Bicara agar seperti tes asli.':'Ketik seperti kamu bicara.'}</p>
- ${qs.map((q,i)=>`<div class="q"><p>${i?'Part 3 · ':'Part 2 · '}${esc(q)}</p><div class="row">${tts?`<button class="alt" data-say="${i}">▶ Dengar</button>`:''}${dict?`<button class="mic" data-mic="${i}">🎙 Bicara</button>`:''}</div><textarea data-sp="${i}" style="margin-top:8px"></textarea></div>`).join('')}
+ SIM.e1=($('sw1')||{}).value||'';SIM.e2=($('sw2')||{}).value||'';
+ const qs=SIM.Sq;
+ $('simbody').innerHTML=bar(3)+`<div class="card"><p class="small muted">Part 1: jawab 2–3 kalimat. Part 2: 1 menit persiapan, lalu bicara sampai 2 menit. Part 3: opini + alasan + contoh. ${dict?'Pakai tombol Bicara agar seperti tes asli.':'Ketik seperti kamu bicara.'}</p>
+ ${qs.map((q,i)=>`<div class="q"><p>${q[0]} · ${esc(q[1])}</p><div class="row">${tts?`<button class="alt" data-say="${i}">▶ Dengar</button>`:''}${dict?`<button class="mic" data-mic="${i}">🎙 Bicara</button>`:''}</div><textarea data-sp="${i}" style="margin-top:8px;min-height:${q[0]==='Part 2'?200:100}px"></textarea></div>`).join('')}
  <button id="snextS" class="y">Selesai dan lihat hasil</button></div>`;
- window.scrollTo(0,0);timer(14*60,'stime',simFinish);
+ window.scrollTo(0,0);timer(SIM.mode==='full'?15*60:12*60,'stime',simFinish);
  let tgt=null,on=false;
  if(dict){dict.onFinal(({text})=>{const a=tgt!=null&&document.querySelector(`[data-sp="${tgt}"]`);if(a)a.value=(a.value+' '+text).trim()});dict.onState(({state})=>{on=state==='listening';document.querySelectorAll('[data-mic]').forEach(m=>{const me=on&&+m.dataset.mic===tgt;m.classList.toggle('on',me);m.textContent=me?'■ Selesai':'🎙 Bicara'})})}
- $('simbody').onclick=e=>{const s=e.target.closest('[data-say]');if(s&&tts){tts.speak(qs[+s.dataset.say],{language:'en'}).catch(()=>{});return}
+ $('simbody').onclick=e=>{const s=e.target.closest('[data-say]');if(s&&tts){speakLines([['Examiner',qs[+s.dataset.say][1]]]).catch(()=>{});return}
   const m=e.target.closest('[data-mic]');if(m&&dict){if(on){dict.stop().catch(()=>{});return}tgt=+m.dataset.mic;dict.start().catch(()=>{})}};
  $('snextS').onclick=simFinish;
 }
+const wcount=t=>(t.match(/[A-Za-z0-9'’-]+/g)||[]).length;
+function gradeW(task,prompt,essay){const wc=wcount(essay);const min=task===1?150:250;
+ if(wc<20)return Promise.resolve({overall:wc?2:0,ringkasan:'Jawaban terlalu pendek untuk dinilai.',bands:{}});
+ return askJSON(`${TUTOR}\n\nNilai IELTS Writing Task ${task}${task===1?' Academic (kriteria TR di sini = Task Achievement)':' (TR = Task Response)'} secara ketat seperti examiner resmi (band descriptors publik). Jumlah kata: ${wc} (min ${min}; kurang dari itu turunkan TR). Band 0-9 kelipatan 0.5. Overall = rata-rata 4 kriteria dibulatkan ke bawah ke 0.5.\nSOAL: ${prompt}\nJAWABAN:\n${essay}\nJSON saja: {"bands":{"TR":0,"CC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"bahasa Indonesia","kesalahan":[{"asli":"...","perbaikan":"...","penjelasan":"bahasa Indonesia"}],"saran":["..."]}. Maks 8 kesalahan.`,{modelTier:'complex'})}
 async function simFinish(){
  clearInterval(simT);if(dict)dict.stop().catch(()=>{});
- const Sp=SIM.Sp,qs=[Sp.p2].concat(Sp.p3);const spk=qs.map((q,i)=>{const t=document.querySelector(`[data-sp="${i}"]`);return{q,a:t?t.value.trim():''}});
+ const spk=SIM.Sq.map((q,i)=>{const t=document.querySelector(`[data-sp="${i}"]`);return{p:q[0],q:q[1],a:t?t.value.trim():''}});
  $('simbody').onclick=null;
- const score=sec=>{const Q=SIM[sec].q;let c=0;const rev=Q.map((q,i)=>{const a=SIM.ans[sec][i];let ok,you;if(q.type==='fill'){you=String(a||'').trim();ok=q.a.includes(you.toLowerCase().replace(/[£$.,]/g,'').trim())}else{ok=a===q.a;you=a==null?'(kosong)':q.o[a]}if(ok)c++;else S.mist.unshift({t:Date.now()+i,l:'Simulasi '+(sec==='L'?'Listening':'Reading'),q:q.q,you:you||'(kosong)',ans:q.type==='fill'?q.a[0]:q.o[q.a],e:q.e,ok:false});return{q,ok,you}});return{c,n:Q.length,rev}};
- const L=score('L'),R=score('R');
- const LB=toBand(Math.round(L.c/L.n*40),1),RB=toBand(Math.round(R.c/R.n*40),2);
- $('simbody').innerHTML=`<div class="card"><h3>Menilai Writing dan Speaking…</h3><p class="muted">Listening ${L.c}/${L.n}, Reading ${R.c}/${R.n}. Tunggu ± 30 detik.</p></div>`;
- let W={},Sx={};
- const wc=(SIM.essay.match(/[A-Za-z0-9'’-]+/g)||[]).length;
- try{[W,Sx]=await Promise.all([
-  wc<20?Promise.resolve({overall:wc?2:0,ringkasan:'Esai terlalu pendek untuk dinilai.',bands:{}}):askJSON(`${TUTOR}\n\nNilai esai IELTS Writing Task 2 berikut secara ketat seperti examiner resmi (band descriptors publik). Jumlah kata: ${wc} (min 250, kurang dari itu turunkan TR). Band 0-9 kelipatan 0.5. Overall = rata-rata 4 kriteria dibulatkan ke bawah ke 0.5.\nSOAL: ${SIM.W}\nESAI:\n${SIM.essay}\nJSON saja: {"bands":{"TR":0,"CC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"bahasa Indonesia","kesalahan":[{"asli":"...","perbaikan":"...","penjelasan":"bahasa Indonesia"}],"saran":["..."]}. Maks 8 kesalahan.`,{modelTier:'complex'}),
-  spk.every(s=>s.a.split(/\s+/).length<5)?Promise.resolve({overall:0,ringkasan:'Speaking tidak dijawab.',bands:{}}):askJSON(`${TUTOR}\n\nNilai jawaban IELTS Speaking (transkrip, abaikan tanda baca; pronunciation tidak bisa dinilai) seperti examiner. Perhatikan panjang jawaban Part 2 (idealnya 1-2 menit ≈ 150-280 kata).\n${spk.map((s,i)=>`${i?'Part 3':'Part 2'} Q: ${s.q}\nA: ${s.a||'(tidak dijawab)'}`).join('\n\n')}\nJSON saja: {"bands":{"FC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"bahasa Indonesia","kesalahan":[{"asli":"...","perbaikan":"...","penjelasan":"bahasa Indonesia"}],"saran":["..."]}`,{modelTier:'default'})
- ])}catch(e){W.err=Sx.err=errMsg(e)}
+ const score=(sec,Q)=>{let c=0;const rev=Q.map((q,i)=>{const a=SIM.ans[sec][i];let ok,you;if(q.type==='fill'){you=String(a||'').trim();ok=q.a.includes(you.toLowerCase().replace(/[£$.,]/g,'').trim())}else{ok=a===q.a;you=a==null?'(kosong)':q.o[a]}if(ok)c++;else S.mist.unshift({t:Date.now()+i+(sec==='R'?500:0),l:'Simulasi '+(sec==='L'?'Listening':'Reading'),q:q.q,you:you||'(kosong)',ans:q.type==='fill'?q.a[0]:q.o[q.a],e:q.e,ok:false});return{q,ok,you}});return{c,n:Q.length,rev}};
+ const Ls=score('L',SIM.Lq),Rs=score('R',SIM.Rq);
+ const LB=toBand(Math.round(Ls.c/Ls.n*40),1),RB=toBand(Math.round(Rs.c/Rs.n*40),2);
+ $('simbody').innerHTML=`<div class="card"><h3>Menilai Writing dan Speaking…</h3><p class="muted">Listening ${Ls.c}/${Ls.n}, Reading ${Rs.c}/${Rs.n}. Tunggu ± 30–60 detik.</p></div>`;
+ let W1=null,W2={},Sx={},err='';
+ try{const jobs=[gradeW(2,SIM.W2,SIM.e2),
+   spk.every(s=>s.a.split(/\s+/).length<5)?Promise.resolve({overall:0,ringkasan:'Speaking tidak dijawab.',bands:{}}):askJSON(`${TUTOR}\n\nNilai jawaban IELTS Speaking (transkrip, abaikan tanda baca; pronunciation tidak bisa dinilai dari teks) seperti examiner. Perhatikan panjang jawaban Part 2 (idealnya 1-2 menit ≈ 150-280 kata).\n${spk.map(s=>`${s.p} Q: ${s.q}\nA: ${s.a||'(tidak dijawab)'}`).join('\n\n')}\nJSON saja: {"bands":{"FC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"bahasa Indonesia","kesalahan":[{"asli":"...","perbaikan":"...","penjelasan":"bahasa Indonesia"}],"saran":["..."]}`,{modelTier:'default'})];
+  if(SIM.W1)jobs.push(gradeW(1,SIM.W1,SIM.e1));
+  const r=await Promise.all(jobs);W2=r[0];Sx=r[1];W1=r[2]||null}catch(e){err=errMsg(e)}
  const num=x=>{const n=parseFloat(x);return isNaN(n)?null:Math.max(0,Math.min(9,Math.round(n*2)/2))};
- const WB=num(W.overall),SB=num(Sx.overall);
+ const w2=num(W2.overall),w1=W1?num(W1.overall):null;
+ const WB=w2==null?null:w1==null?w2:Math.round((w1+2*w2)/3*2)/2,SB=num(Sx.overall);
  const O=WB!=null&&SB!=null?roundOverall((LB+RB+WB+SB)/4):null;
- [W,Sx].forEach((r,k)=>(r.kesalahan||[]).slice(0,8).forEach((x,i)=>S.mist.unshift({t:Date.now()+100+k*10+i,l:'Simulasi '+(k?'Speaking':'Writing'),q:String(x.asli||''),you:String(x.asli||''),ans:String(x.perbaikan||''),e:String(x.penjelasan||''),ok:false})));
- S.total+=L.n+R.n;S.right+=L.c+R.c;S.xp+=50+(L.c+R.c)*5;S.days[dkey()]=(S.days[dkey()]||0)+L.n+R.n;if(S.mist.length>300)S.mist.length=300;save();
- if(O!=null){SH.unshift({t:Date.now(),L:LB,R:RB,W:WB,S:SB,O});try{localStorage.setItem('ielts85_sim',JSON.stringify(SH.slice(0,50)))}catch(e){}}
+ [W1,W2,Sx].forEach((r,k)=>((r&&r.kesalahan)||[]).slice(0,8).forEach((x,i)=>S.mist.unshift({t:Date.now()+1000+k*20+i,l:'Simulasi '+['Writing Task 1','Writing Task 2','Speaking'][k],q:String(x.asli||''),you:String(x.asli||''),ans:String(x.perbaikan||''),e:String(x.penjelasan||''),ok:false})));
+ S.total+=Ls.n+Rs.n;S.right+=Ls.c+Rs.c;S.xp+=(SIM.mode==='full'?120:50)+(Ls.c+Rs.c)*5;S.days[dkey()]=(S.days[dkey()]||0)+Ls.n+Rs.n;if(S.mist.length>300)S.mist.length=300;save();
+ if(O!=null){SH.unshift({t:Date.now(),mode:SIM.mode,L:LB,R:RB,W:WB,S:SB,O});try{localStorage.setItem('ielts85_sim',JSON.stringify(SH.slice(0,50)))}catch(e){}}
  SIM.on=false;
  const weakest=[['Listening',LB],['Reading',RB],['Writing',WB],['Speaking',SB]].filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1])[0];
- const rev=(R,sec)=>R.rev.map((r,i)=>`<div class="err"><b>${i+1}. ${esc(r.q.q)}</b><br>${r.ok?'<span style="color:var(--ok)">Benar</span>':`<span style="color:var(--red)">Jawabanmu: ${esc(r.you||'(kosong)')}</span> · Benar: <b>${esc(r.q.type==='fill'?r.q.a[0]:r.q.o[r.q.a])}</b>`}<br><span class="small">${esc(r.q.e)}</span></div>`).join('');
- $('simbody').innerHTML=`<div class="hero" style="border-radius:16px"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><p style="margin:0">Perkiraan band overall</p><div style="font:800 72px Archivo,sans-serif;line-height:1">${O??'–'}</div><p>${O==null?'Writing/Speaking belum bisa dinilai. '+esc(W.err||''):O>=8.5?'Level target tercapai di simulasi ini. Pertahankan dan ulangi dengan buku Cambridge.':'Kurang '+(8.5-O)+' dari target. Skill terlemah: '+weakest[0]+'.'}</p>
- <div class="crit">${[['Listening',LB,L.c+'/'+L.n],['Reading',RB,R.c+'/'+R.n],['Writing',WB,wc+' kata'],['Speaking',SB,'']].map(x=>`<div style="background:rgba(255,255,255,.12);border:0;color:#fff"><span class="small">${x[0]} ${x[2]}</span><b style="color:#fff">${x[1]??'–'}</b></div>`).join('')}</div></div></div></div>
- <div class="card" style="margin-top:16px"><h3>Writing</h3>${W.bands?critHTML(W,[['TR','Task Response'],['CC','Coherence & Cohesion'],['LR','Lexical Resource'],['GRA','Grammar']]):''}${feedbackHTML(W)}</div>
+ const tgt=O==null?'Writing/Speaking belum bisa dinilai. '+err:TARGETS.map(t=>O>=t?`Target ${t} tercapai!`:`Kurang ${t-O} dari ${t}.`).join(' ')+(O<8.5?' Skill terlemah: '+weakest[0]+'.':'');
+ const rev=R=>R.rev.map((r,i)=>`<div class="err"><b>${i+1}. ${esc(r.q.q)}</b><br>${r.ok?'<span style="color:var(--ok)">Benar</span>':`<span style="color:var(--red)">Jawabanmu: ${esc(r.you||'(kosong)')}</span> · Benar: <b>${esc(r.q.type==='fill'?r.q.a[0]:r.q.o[r.q.a])}</b>`}<br><span class="small">${esc(r.q.e)}</span></div>`).join('');
+ const wcard=(r,t)=>r?`<div class="card" style="margin-top:16px"><h3>${t}</h3>${r.bands?critHTML(r,[['TR',t.includes('1')?'Task Achievement':'Task Response'],['CC','Coherence & Cohesion'],['LR','Lexical Resource'],['GRA','Grammar']]):''}${feedbackHTML(r)}</div>`:'';
+ $('simbody').innerHTML=`<div class="hero" style="border-radius:16px"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><p style="margin:0">Perkiraan band overall · ${SIM.mode==='full'?'tes penuh':'tes ringkas'}</p><div style="font:800 72px Archivo,sans-serif;line-height:1">${O??'–'}</div><p>${esc(tgt)}</p>
+ <div class="crit">${[['Listening',LB,Ls.c+'/'+Ls.n],['Reading',RB,Rs.c+'/'+Rs.n],['Writing',WB,''],['Speaking',SB,'']].map(x=>`<div style="background:rgba(255,255,255,.12);border:0;color:#fff"><span class="small">${x[0]} ${x[2]}</span><b style="color:#fff">${x[1]??'–'}</b></div>`).join('')}</div></div></div></div>
+ ${wcard(W1,'Writing Task 1')}${wcard(W2,SIM.W1?'Writing Task 2':'Writing')}
  <div class="card" style="margin-top:16px"><h3>Speaking</h3>${Sx.bands?critHTML(Sx,[['FC','Fluency & Coherence'],['LR','Lexical Resource'],['GRA','Grammar']]):''}${feedbackHTML(Sx)}</div>
- <details class="card" style="margin-top:16px"><summary><b>Pembahasan Listening (${L.c}/${L.n})</b></summary>${rev(L)}<h3 style="margin-top:14px">Transkrip</h3>${SIM.L.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</details>
- <details class="card" style="margin-top:16px"><summary><b>Pembahasan Reading (${R.c}/${R.n})</b></summary>${rev(R)}</details>
+ <details class="card" style="margin-top:16px"><summary><b>Pembahasan Listening (${Ls.c}/${Ls.n})</b></summary>${rev(Ls)}<h3 style="margin-top:14px">Transkrip</h3>${SIM.Lp.map(p=>`<h3 style="font-size:16px;margin-top:12px">${esc(p.title)}</h3>`+p.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')).join('')}</details>
+ <details class="card" style="margin-top:16px"><summary><b>Pembahasan Reading (${Rs.c}/${Rs.n})</b></summary>${rev(Rs)}</details>
  <p class="notice">Semua kesalahan sudah masuk Buku kesalahan. Perkiraan AI dan konversi skala 40 soal, bukan skor resmi.</p>
- <div class="row"><button class="y" id="again">Tes simulasi baru</button><a class="btn alt" href="#kesalahan" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line)">Buka Buku kesalahan</a></div>`;
+ <div class="row"><button class="y" id="again">Kembali ke menu simulasi</button><a class="btn alt" href="#kesalahan" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line)">Buka Buku kesalahan</a></div>`;
  window.scrollTo(0,0);$('again').onclick=renderSim;renderHome();
 }
 
