@@ -685,8 +685,13 @@ function openLesson(id){
  <div class="content"><p class="muted small" style="margin-top:20px">${STAGES.find(s=>s.id===l.s).name}</p><h2>${l.t}</h2>${l.c}
  <h3 style="margin-top:28px">Kuis</h3><div id="quiz">${quizHTML(l.q,'base')}</div>
  <p id="qres" class="muted"></p>
- <div class="row"><a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line)" href="${yt(VQ[l.id])}" target="_blank" rel="noopener">▶ Video materi ini</a><button class="y" id="gen">Buat 5 soal baru (AI)</button><button class="alt" id="askT">Tanya tutor tentang materi ini</button></div>
- <div id="genbox"></div></div>`;
+ <div class="row"><a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line)" href="${yt(VQ[l.id])}" target="_blank" rel="noopener">▶ Video materi ini</a><button class="y" id="gen">Buat 5 soal baru</button><button class="alt" id="askT">Tanya tutor tentang materi ini</button></div>
+ <div id="genbox"></div>
+ <div class="row" style="margin-top:24px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px">${l.id==='daily'?'<button class="alt" id="prevL">← Semua materi</button><button id="nextL">Latihan harian lagi →</button>':(()=>{const i=L.findIndex(x=>x.id===l.id);return(i>0?`<button class="alt" id="prevL">← ${esc(L[i-1].t)}</button>`:'<span></span>')+(i<L.length-1?`<button id="nextL">Materi berikutnya: ${esc(L[i+1].t)} →</button>`:'<span></span>')})()}</div>
+ </div>`;
+ const nb=$('nextL'),pb=$('prevL');
+ if(l.id==='daily'){if(nb)nb.onclick=daily;if(pb)pb.onclick=()=>$('back').click()}
+ else{const i=L.findIndex(x=>x.id===l.id);if(nb)nb.onclick=()=>openLesson(L[i+1].id);if(pb)pb.onclick=()=>openLesson(L[i-1].id)}
  $('back').onclick=()=>{$('m-detail').hidden=true;$('m-list').hidden=false;renderList()};
  $('askT').onclick=()=>{location.hash='tutor';$('cin').value='Jelaskan lagi materi "'+l.t+'" dengan contoh lain, lalu beri aku 3 kalimat untuk aku perbaiki.';$('cin').focus()};
  $('gen').onclick=genQuiz;
@@ -703,8 +708,25 @@ $('m-detail').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!
  let bonus=0;if(b.dataset.pre==='base'){cur.ans++;if(ok)cur.score++;if(cur.ans===cur.l.q.length){if(cur.l.id!=='daily')S.done[cur.l.id]=Math.max(S.done[cur.l.id]||0,cur.score);bonus=30;$('qres').textContent='Skor: '+cur.score+'/'+cur.l.q.length+(cur.score===cur.l.q.length?'. Sempurna! +30 XP bonus.':'. +30 XP bonus. Kesalahanmu sudah masuk Buku kesalahan.')}}
  save();gain((ok?10:2)+bonus,true);renderHome();
 });
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let offSeen=new Set();
+function offlineQuiz(){
+ const box=$('genbox'),l=cur.l;
+ const same=l.id==='daily'?L.filter(x=>STAGES.findIndex(s=>s.id===x.s)<=STAGES.findIndex(s=>s.id===l.s)):[l].concat(L.filter(x=>x.s===l.s&&x.id!==l.id));
+ let pool=[];same.forEach((x,k)=>x.q.forEach(q=>pool.push({q,w:x.id===l.id?3:1})));
+ pool=shuf(pool).sort((a,b)=>b.w-a.w+(Math.random()-.5)*3).map(p=>p.q);
+ let pick=pool.filter(q=>!offSeen.has(q.q)).slice(0,5);
+ if(pick.length<5){offSeen=new Set();pick=pool.slice(0,5)}
+ pick.forEach(q=>offSeen.add(q.q));
+ const qs=pick.map(q=>{const idx=shuf(q.o.map((_,i)=>i));return{q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e,safe:q.safe}});
+ const start=extra.length;extra=extra.concat(qs);
+ const wrap=document.createElement('div');wrap.innerHTML=`<h3 style="margin-top:22px">Latihan tambahan</h3>${box.dataset.noted?'':'<p class="notice">Soal diambil acak dari bank soal (urutan jawaban diacak). Untuk soal yang benar-benar baru dari AI, buka versi claude.ai atau isi API key di tab Tutor.</p>'}`+quizHTML(qs,'x').replace(/data-i="(\d+)"/g,(m,n)=>`data-i="${+n+start}"`);
+ box.dataset.noted=1;box.appendChild(wrap);
+}
 async function genQuiz(){
- const btn=$('gen'),box=$('genbox');btn.disabled=true;btn.textContent='Membuat soal…';
+ const btn=$('gen'),box=$('genbox');
+ await aiReady;if(!sample&&!getKey()){offlineQuiz();return}
+ btn.disabled=true;btn.textContent='Membuat soal…';
  try{
   const prev=extra.map(q=>q.q).join(' | ');
   const r=await askJSON(`Buat 5 soal pilihan ganda baru untuk pelajar IELTS Indonesia tentang materi: "${cur.l.t}" (${cur.l.sum}). Tingkat: ${STAGES.find(s=>s.id===cur.l.s).lvl}. Soal dalam bahasa Inggris (boleh instruksi singkat bahasa Indonesia), 4 opsi, satu jawaban benar, variasikan posisi jawaban benar. Penjelasan "e" dalam bahasa Indonesia: kenapa jawaban benar, dan kenapa opsi pengecoh salah. Jangan ulangi soal ini: ${prev||'-'}. Balas JSON saja: {"questions":[{"q":"...","o":["...","...","...","..."],"a":0,"e":"..."}]}`,{modelTier:'default'});
@@ -714,7 +736,7 @@ async function genQuiz(){
   const wrap=document.createElement('div');wrap.innerHTML=`<h3 style="margin-top:22px">Soal tambahan</h3>`+quizHTML(qs,'x').replace(/data-i="(\d+)"/g,(m,n)=>`data-i="${+n+start}"`);
   box.appendChild(wrap);
  }catch(e){box.insertAdjacentHTML('beforeend',`<p class="notice">${esc(errMsg(e))}</p>`)}
- btn.disabled=false;btn.textContent='Buat 5 soal baru (AI)';
+ btn.disabled=false;btn.textContent='Buat 5 soal baru';
 }
 
 /* ===== latihan ===== */
