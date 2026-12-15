@@ -210,9 +210,20 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 </form>
 <p class="notice" id="tnote"></p>
 </div>
-<div class="card">
+<div><div class="card">
 <h3>Coba tanya</h3>
 <div class="opts" id="sugg"></div>
+</div>
+<div class="card" id="aiset" hidden style="margin-top:16px">
+<h3>Pengaturan AI</h3>
+<p class="small">Kamu membuka versi GitHub. Ada dua cara memakai tutor AI dan tes simulasi:</p>
+<p class="small"><b>1. Gratis:</b> buka <a href="https://claude.ai/artifact/G2gUemm2tnDnLQHCsi9r3U" target="_blank" rel="noopener">versi claude.ai</a> (pakai akun Claude kamu).</p>
+<p class="small"><b>2. API key sendiri:</b> buat key di <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> (berbayar per pemakaian, terpisah dari langganan claude.ai). Key hanya disimpan di browser ini dan dikirim langsung ke Claude.</p>
+<label class="small">API key<input id="kin" type="password" autocomplete="off" placeholder="sk-ant-..."></label>
+<label class="small" style="display:block;margin-top:8px">Model<select id="kmodel"><option value="claude-opus-5-5">Claude Opus 5.5 (paling pintar)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (lebih murah)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (paling murah)</option></select></label>
+<div class="row" style="margin-top:10px"><button id="ksave">Simpan</button><button class="alt" id="kdel">Hapus key</button></div>
+<p class="notice" id="kmsg"></p>
+</div>
 </div>
 </div>
 </div></section>
@@ -241,18 +252,40 @@ const $=id=>document.getElementById(id);
 
 /* ===== AI ===== */
 let sample=null;
-const aiReady=(async()=>{try{sample=await claude.use('sample')}catch(e){sample=null}return sample})();
-const TUTOR=`Kamu adalah tutor IELTS pribadi yang sabar untuk pelajar Indonesia yang mulai dari level dasar dan menargetkan band 8.5. Selalu jelaskan dalam bahasa Indonesia yang santai dan jelas; contoh kalimat tetap dalam bahasa Inggris. Kalau pelajar membuat kesalahan bahasa Inggris (dalam pertanyaannya juga), tunjukkan: kalimat asli, versi benar, dan alasan singkat kenapa salah. Gunakan kriteria resmi IELTS (Task Response/Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy, Fluency, Pronunciation) bila relevan. Format IELTS 2026: semua tes di komputer (paper-based berhenti pertengahan 2026), struktur dan penilaian tidak berubah. Jawaban ringkas, pakai poin-poin bila membantu, tanpa tabel.`;
+const ON_CLAUDE=typeof window.claude!=='undefined'&&window.claude&&typeof window.claude.use==='function';
+const aiReady=(async()=>{if(!ON_CLAUDE)return null;try{sample=await claude.use('sample')}catch(e){sample=null}return sample})();
+const ARTIFACT_URL='https://claude.ai/artifact/G2gUemm2tnDnLQHCsi9r3U';
+/* mode API key sendiri (untuk versi GitHub) */
+const getKey=()=>{try{return localStorage.getItem('ielts85_key')||''}catch(e){return''}};
+const getModel=()=>{try{return localStorage.getItem('ielts85_model')||'claude-opus-5-5'}catch(e){return'claude-opus-5-5'}};
+async function apiCall(messages,opts={}){
+  const key=getKey();
+  if(!key)throw{code:'none',message:'Fitur AI belum aktif di versi ini. Buka versi claude.ai, atau masukkan API key Claude kamu di tab Tutor → Pengaturan AI.'};
+  const body={model:getModel(),max_tokens:16000,messages,output_config:{effort:opts.modelTier==='complex'?'high':'low'}};
+  let res;
+  try{res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opts.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
+  catch(e){throw{message:'Tidak bisa terhubung ke server Claude. Cek internet kamu.'}}
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){const m=data&&data.error&&data.error.message||('HTTP '+res.status);throw{code:res.status===429?'rate_limited':res.status===401?'bad_key':'api',message:res.status===401?'API key salah atau sudah tidak berlaku. Cek lagi di Pengaturan AI.':res.status===429?'Terlalu banyak permintaan. Tunggu sebentar.':'Error dari Claude: '+m}}
+  if(data.stop_reason==='refusal')throw{message:'Claude menolak permintaan ini. Coba ubah kata-katanya.'};
+  const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+  if(opts.onText)opts.onText({text,delta:text});
+  return{text,truncated:data.stop_reason==='max_tokens'};
+}
+const toMsgs=input=>typeof input==='string'?[{role:'user',content:input}]:input;
+const parseJSON=t=>{const s=t.indexOf('{'),e=t.lastIndexOf('}');if(s<0||e<s)throw{message:'Jawaban AI tidak terbaca. Coba lagi.'};return JSON.parse(t.slice(s,e+1))};
 async function ask(input,opts={}){
   await aiReady;
-  if(!sample)throw {code:'none',message:'Tutor AI tidak tersedia di tampilan ini. Buka halaman ini di claude.ai untuk memakai fitur AI.'};
-  return sample(input,opts);
+  if(sample)return sample(input,opts);
+  return apiCall(toMsgs(input),opts);
 }
 async function askJSON(prompt,opts={}){
   await aiReady;
-  if(!sample)throw {code:'none',message:'Tutor AI tidak tersedia di tampilan ini. Buka halaman ini di claude.ai untuk memakai fitur AI.'};
-  return sample.json(prompt,opts);
+  if(sample)return sample.json(prompt,opts);
+  const r=await apiCall(toMsgs(prompt+'\n\nBalas HANYA dengan satu objek JSON valid, tanpa teks lain dan tanpa ```.'),opts);
+  try{return parseJSON(r.text)}catch(e){throw{message:'Jawaban AI tidak terbaca. Coba lagi.'}}
 }
+const TUTOR=`Kamu adalah tutor IELTS pribadi yang sabar untuk pelajar Indonesia yang mulai dari level dasar dan menargetkan band 8.5. Selalu jelaskan dalam bahasa Indonesia yang santai dan jelas; contoh kalimat tetap dalam bahasa Inggris. Kalau pelajar membuat kesalahan bahasa Inggris (dalam pertanyaannya juga), tunjukkan: kalimat asli, versi benar, dan alasan singkat kenapa salah. Gunakan kriteria resmi IELTS (Task Response/Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy, Fluency, Pronunciation) bila relevan. Format IELTS 2026: semua tes di komputer (paper-based berhenti pertengahan 2026), struktur dan penilaian tidak berubah. Jawaban ringkas, pakai poin-poin bila membantu, tanpa tabel.`;
 const errMsg=e=>e&&e.code==='rate_limited'?'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.':e&&e.code==='not_granted'?'Fitur AI belum diizinkan. Izinkan saat diminta, lalu coba lagi.':(e&&e.message)||'Ada gangguan. Coba lagi.';
 
 /* ===== data: stages & lessons ===== */
@@ -591,7 +624,36 @@ const SPK=[
 {p:'Part 3',q:['Why do some people find it difficult to learn new skills as adults?','Do you think technology makes people less social? Why or why not?','Should governments spend more on public transport or on roads?']}
 ];
 let ltab='reading',tts=null,dict=null;
-(async()=>{try{tts=await claude.use('tts')}catch(e){}try{dict=await claude.use('dictation')}catch(e){}if(ltab!=='reading')renderL()})();
+/* suara & dikte bawaan browser, dipakai kalau bukan di claude.ai */
+function browserTTS(){
+  if(!('speechSynthesis' in window))return null;
+  const ss=window.speechSynthesis;let cancelled=false;
+  const voices=()=>ss.getVoices().filter(v=>/^en/i.test(v.lang));
+  const one=(text,vi,rate)=>new Promise((ok,no)=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';const vs=voices();if(vs.length)u.voice=vs[vi%vs.length];u.rate=rate||0.95;u.onend=()=>ok();u.onerror=e=>no({code:'error'});ss.speak(u)});
+  return{
+    async speak(t,o={}){ss.cancel();cancelled=false;const lines=Array.isArray(t)?t:[{text:t}];const names=[];for(const l of lines){if(cancelled)throw{code:'viewer_stopped'};const v=l.voice||'';if(!names.includes(v))names.push(v);await one(l.text,names.indexOf(v)*3,o.rate)}},
+    stop(){cancelled=true;ss.cancel()}
+  };
+}
+function browserDict(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let rec=null,fin=[],st=[];
+  return{
+    onFinal(f){fin.push(f)},onPartial(){},onState(f){st.push(f)},
+    start(){return new Promise((ok,no)=>{rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=false;
+      rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const text=e.results[i][0].transcript;fin.forEach(f=>f({text}))}};
+      rec.onstart=()=>{st.forEach(f=>f({state:'listening'}));ok()};
+      rec.onend=()=>st.forEach(f=>f({state:'idle',reason:'stopped'}));
+      rec.onerror=e=>{st.forEach(f=>f({state:'idle',reason:e.error}));no({code:e.error==='not-allowed'?'not_granted':'error'})};
+      rec.start()})},
+    async stop(){if(rec)rec.stop()}
+  };
+}
+(async()=>{
+  if(ON_CLAUDE){try{tts=await claude.use('tts')}catch(e){}try{dict=await claude.use('dictation')}catch(e){}}
+  else{tts=browserTTS();dict=browserDict()}
+  if(ltab!=='reading')renderL();
+})();
 $('ltabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;ltab=b.dataset.t;[...$('ltabs').children].forEach(x=>x.classList.toggle('on',x===b));renderL()};
 function practiceQ(qs,pre){return qs.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p>${q.type==='fill'?`<div class="row"><input data-fill="${pre}-${i}" placeholder="Jawaban (maks 2 kata/angka)" style="flex:1 1 200px"><button class="alt" data-chk="${pre}-${i}">Cek</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-p="${pre}" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>`}<div class="expbox"></div></div>`).join('')}
 let PSETS={};
@@ -844,6 +906,13 @@ $('mexplain').onclick=async()=>{
  catch(e){box.innerHTML=`<p class="notice">${esc(errMsg(e))}</p>`}
  btn.disabled=false;
 };
+
+/* ===== pengaturan AI (versi GitHub) ===== */
+aiReady.then(sm=>{if(sm)return;$('aiset').hidden=false;$('kin').value=getKey();$('kmodel').value=getModel();
+ $('kmsg').textContent=getKey()?'API key tersimpan. Fitur AI aktif.':'Belum ada API key.';
+ if(!getKey())$('tnote').innerHTML='Fitur AI belum aktif di versi ini. Buka <a href="'+ARTIFACT_URL+'" target="_blank" rel="noopener">versi claude.ai</a> atau isi Pengaturan AI.';});
+$('ksave').onclick=()=>{const k=$('kin').value.trim();try{localStorage.setItem('ielts85_key',k);localStorage.setItem('ielts85_model',$('kmodel').value)}catch(e){}$('kmsg').textContent=k?'Tersimpan. Coba kirim pesan ke tutor.':'Key kosong.';$('tnote').textContent=''};
+$('kdel').onclick=()=>{try{localStorage.removeItem('ielts85_key')}catch(e){}$('kin').value='';$('kmsg').textContent='Key dihapus dari browser ini.'};
 
 /* ===== router ===== */
 const VIEWS=['beranda','materi','latihan','simulasi','video','tutor','kesalahan'];
