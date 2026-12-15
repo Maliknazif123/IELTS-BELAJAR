@@ -252,7 +252,7 @@ const $=id=>document.getElementById(id);
 
 /* ===== AI ===== */
 let sample=null;
-const ON_CLAUDE=typeof window.claude!=='undefined'&&window.claude&&typeof window.claude.use==='function';
+const ON_CLAUDE=!(location.protocol==='file:'||/github\.io$/i.test(location.hostname));
 const aiReady=(async()=>{if(!ON_CLAUDE)return null;try{sample=await claude.use('sample')}catch(e){sample=null}return sample})();
 const ARTIFACT_URL='https://claude.ai/artifact/G2gUemm2tnDnLQHCsi9r3U';
 /* mode API key sendiri (untuk versi GitHub) */
