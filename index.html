@@ -104,6 +104,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 #toast.on{transform:translate(-50%,0);opacity:1}
 .bar[data-go]{cursor:pointer;transition:transform .15s}.bar[data-go]:hover{transform:translateX(4px)}.bar[data-go]:focus-visible{outline:3px solid var(--yel)}
 @media(max-width:600px){.mot{grid-template-columns:minmax(0,1fr)}}
+.qtag{display:inline-block;font-size:12px;font-weight:600;background:var(--yel);color:#10142a;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.pool,.built{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.built{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px}
+.wchip{background:var(--blue2);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:6px 12px;font-weight:600}
+.vcard{text-align:center;padding:36px 18px;margin-top:12px}.vword{font:800 clamp(34px,7vw,52px) Archivo,sans-serif}.vmean{font:700 26px Archivo,sans-serif;color:var(--blue);margin-top:18px}.vex{font-style:italic;margin:8px 0 0}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
 .mic.on{background:var(--red)}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -116,7 +120,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <a class="logo" href="#beranda">IELTS <b>8.5</b></a>
 <span class="chip" id="mchip"></span>
 <nav id="nav">
-<a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#latihan">Latihan IELTS</a><a href="#simulasi">Tes simulasi</a><a href="#video">Video</a><a href="#tutor">Tutor</a><a href="#kesalahan">Buku kesalahan</a>
+<a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#latihan">Latihan IELTS</a><a href="#simulasi">Tes simulasi</a><a href="#kosakata">Kosakata</a><a href="#video">Video</a><a href="#tutor">Tutor</a><a href="#kesalahan">Buku kesalahan</a>
 </nav>
 </div></header>
 
@@ -202,6 +206,13 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <div id="simbody"></div>
 </div></section>
 
+<!-- KOSAKATA -->
+<section class="view" id="v-kosakata"><div class="wrap band">
+<h2>Kosakata</h2>
+<p class="muted">Kartu hafalan dengan pengulangan otomatis: 330 kata dari dasar sampai Academic Word List dan topik IELTS.</p>
+<div id="vocbody"></div>
+</div></section>
+
 <!-- VIDEO -->
 <section class="view" id="v-video"><div class="wrap band">
 <h2>Video tutorial</h2>
@@ -244,7 +255,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <section class="view" id="v-kesalahan"><div class="wrap band">
 <h2>Buku kesalahan</h2>
 <p class="muted">Setiap jawaban kuis yang salah tersimpan di sini beserta penjelasannya. Ulangi sampai kamu bisa, lalu tandai sudah paham.</p>
-<div class="row" style="margin-bottom:14px"><button class="alt" id="mexplain">Minta tutor jelaskan pola kesalahanku</button></div>
+<div class="row" style="margin-bottom:14px"><button class="y" id="mquiz">Kerjakan ulang sebagai kuis</button><button class="alt" id="mexplain">Minta tutor jelaskan pola kesalahanku</button></div>
 <div id="mbody"></div><div id="mai"></div>
 </div></section>
 </main>
@@ -583,8 +594,126 @@ p1:[{q:'"Governments should ___ the gap between rich and poor."',o:['close','bri
 p2:[{q:'"Only by investing in education ___ poverty."',o:['we can reduce','can we reduce','we reduce','reduce we'],a:1,e:'Inversion setelah "Only by…" → <b>can we reduce</b>.'},{q:'"It is the cost ___ concerns most people."',o:['what','that','who','where'],a:1,e:'Cleft "It is … that".'},{q:'"Had I known, I ___ earlier."',o:['would come','would have come','will come','came'],a:1,e:'Inversion third conditional: Had I known = If I had known → <b>would have come</b>.'}]
 };
 L.forEach(l=>{if(EXQ[l.id])l.q=l.q.concat(EXQ[l.id])});
+/* ===== bank soal tambahan (tipe ketik, susun, terjemah) ===== */
+const T=(q,ans,e)=>({t:'type',q,ans:[].concat(ans),e});
+const O=(s,e)=>({t:'order',q:'Susun kata menjadi kalimat yang benar.',w:s.replace(/[.?!]$/,'').split(' '),end:/[?!]$/.test(s)?s.slice(-1):'.',e});
+const TR=(id,ans,e)=>({t:'tr',q:'Terjemahkan ke bahasa Inggris: "'+id+'"',ans:[].concat(ans),e});
+const ZL2=[
+{id:'z6',s:'z',t:'Jamak dan this/that/these/those',sum:'Satu buku, dua buku: book → books.',
+c:`<ul><li>Umumnya tambah <b>-s</b>: book → books, car → cars</li><li>Akhiran s, sh, ch, x, o tambah <b>-es</b>: bus → buses, watch → watches, box → boxes, tomato → tomatoes</li><li>Konsonan + y → <b>-ies</b>: city → cities, baby → babies (tapi boy → boys)</li><li>Tidak beraturan: man → <b>men</b>, woman → <b>women</b>, child → <b>children</b>, person → <b>people</b>, foot → <b>feet</b>, tooth → <b>teeth</b></li></ul>
+<p><b>this</b> (ini, satu, dekat) · <b>these</b> (ini, banyak, dekat) · <b>that</b> (itu, satu, jauh) · <b>those</b> (itu, banyak, jauh)</p>
+<div class="ex"><span class="bad">I have two book.</span><br><span class="good">I have two books.</span><br>Kenapa: bahasa Indonesia tidak menandai jamak, bahasa Inggris wajib.</div>`,
+q:[
+{q:'Jamak dari "city":',o:['citys','cities','cityes','city'],a:1,e:'Konsonan + y → <b>-ies</b>: cities.'},
+{q:'Jamak dari "child":',o:['childs','childes','children','childrens'],a:2,e:'Tidak beraturan: <b>children</b>.'},
+{q:'"___ shoes are mine." (sepatu di dekatku)',o:['This','These','That','Those'],a:1,e:'Banyak + dekat → <b>These</b>.'},
+{q:'"Look at ___ bird in the sky!"',o:['these','this','that','those'],a:2,e:'Satu + jauh → <b>that</b>.'},
+{q:'Jamak dari "watch":',o:['watchs','watches','watchies','watch'],a:1,e:'Akhiran ch → <b>-es</b>.'},
+T('Jamak dari "box":','boxes','Akhiran x → -es: <b>boxes</b>.'),
+T('Jamak dari "woman":','women','Tidak beraturan: <b>women</b>.'),
+T('Jamak dari "person":','people','person → <b>people</b>.'),
+O('These books are very old.','These + jamak (books) + are.'),
+TR('Itu adalah mobil-mobil saya.',["those are my cars"],'Banyak + jauh → <b>Those are</b> my cars.')
+]},
+{id:'z7',s:'z',t:'There is / there are dan tempat',sum:'"Ada" dalam bahasa Inggris, plus in/on/under.',
+c:`<ul><li><b>There is</b> + satu benda: There is a cat in the garden.</li><li><b>There are</b> + banyak benda: There are three chairs.</li><li>Tanya: <b>Is there</b> a bank near here? · <b>Are there</b> any shops?</li></ul>
+<p>Preposisi tempat: <b>in</b> (di dalam) · <b>on</b> (di atas, menempel) · <b>under</b> (di bawah) · <b>next to</b> (di sebelah) · <b>between</b> (di antara) · <b>in front of</b> (di depan) · <b>behind</b> (di belakang) · <b>opposite</b> (di seberang)</p>
+<div class="ex"><span class="bad">In my room have a bed.</span><br><span class="good">There is a bed in my room.</span><br>Kenapa: "ada" bukan "have". Ini kesalahan sangat umum orang Indonesia.</div>
+<p>Di IELTS Listening Part 2 (peta), preposisi ini muncul terus.</p>`,
+q:[
+{q:'"___ two banks on this street."',o:['There is','There are','It has','Have'],a:1,e:'Dua (jamak) → <b>There are</b>.'},
+{q:'"___ a library near here?"',o:['Are there','Is there','Has it','Have'],a:1,e:'Satu benda, pertanyaan → <b>Is there</b>.'},
+{q:'"The keys are ___ the table." (di atas meja)',o:['in','on','under','at'],a:1,e:'Di atas permukaan → <b>on</b>.'},
+{q:'"The bank is ___ the café and the hotel."',o:['next to','between','behind','opposite'],a:1,e:'Di antara dua tempat → <b>between</b>.'},
+{q:'Mana yang benar?',o:['In the class have 30 students.','There are 30 students in the class.','There is 30 students in the class.','The class there are 30 students.'],a:1,e:'"ada" = <b>There are</b> (jamak).'},
+T('Lengkapi: "There ___ a lot of people at the party." (satu kata)','are','people jamak → <b>are</b>.'),
+T('Lengkapi: "The cat is ___ the bed." (di bawah, satu kata)','under','di bawah = <b>under</b>.'),
+O('There is a park opposite my house.','There is + benda tunggal + tempat.'),
+TR('Ada sebuah apotek di sebelah bank.',["there is a pharmacy next to the bank","there's a pharmacy next to the bank","there is a chemist next to the bank","there's a chemist next to the bank"],'<b>There is a pharmacy next to the bank.</b> (British: chemist)'),
+TR('Apakah ada toilet di sini?',["is there a toilet here","is there a bathroom here","is there a restroom here","is there a toilet here?"],'<b>Is there a toilet here?</b>')
+]},
+{id:'z8',s:'z',t:'Can / can\'t dan kata kerja harian',sum:'Bisa, tidak bisa, dan 30 kata kerja wajib.',
+c:`<p><b>can</b> + kata kerja dasar (tanpa to, tanpa -s): She <b>can swim</b>. I <b>can't</b> (cannot) drive.</p>
+<div class="ex"><span class="bad">He can speaks English.</span> <span class="bad">I can to cook.</span><br><span class="good">He can speak English. I can cook.</span></div>
+<p>Kata kerja harian: wake up, get up, have breakfast, take a shower, go to work, study, work, cook, clean, read, write, listen, watch, play, walk, run, drive, buy, pay, call, meet, visit, help, need, want, like, love, know, think, understand.</p>`,
+q:[
+{q:'"My sister can ___ three languages."',o:['speaks','speak','speaking','to speak'],a:1,e:'can + kata kerja dasar: <b>speak</b>.'},
+{q:'"___ you help me, please?"',o:['Do','Are','Can','Is'],a:2,e:'Minta tolong → <b>Can</b> you…?'},
+{q:'"I ___ swim. I never learned."',o:['can','can\'t','am not','don\'t can'],a:1,e:'Tidak bisa → <b>can\'t</b>.'},
+{q:'"Mandi" dalam bahasa Inggris (rutinitas):',o:['take a shower','make a shower','do a shower','have shower'],a:0,e:'<b>take a shower</b> (atau have a shower).'},
+{q:'"Sarapan":',o:['eat breakfast morning','have breakfast','make breakfast eat','breakfasting'],a:1,e:'<b>have breakfast</b>.'},
+T('Lengkapi: "He can ___ a car." (mengemudi)','drive','can + <b>drive</b> (tanpa -s).'),
+T('Bahasa Inggris dari "bangun tidur" (2 kata):',['wake up','get up'],'<b>wake up</b> (terjaga) / <b>get up</b> (bangun dari kasur).'),
+O('Can you speak English?','Pertanyaan: Can + subjek + kata kerja dasar.'),
+TR('Saya tidak bisa memasak.',["i can't cook","i cannot cook","i can not cook"],'<b>I can\'t cook.</b>'),
+TR('Dia bisa bermain gitar.',["he can play the guitar","she can play the guitar","he can play guitar","she can play guitar"],'<b>He/She can play the guitar.</b> (play + the + alat musik)')
+]},
+{id:'z9',s:'z',t:'Kata sifat dan urutannya',sum:'Kata sifat SEBELUM kata benda: a big house.',
+c:`<p>Bahasa Indonesia: rumah <b>besar</b>. Bahasa Inggris: a <b>big</b> house. Kata sifat di <b>depan</b> kata benda, dan tidak pernah jamak.</p>
+<div class="ex"><span class="bad">a house big</span> · <span class="bad">two bigs houses</span><br><span class="good">a big house · two big houses</span></div>
+<p>Setelah to be: The house <b>is big</b>. She <b>is happy</b>.</p>
+<p>Kata sifat penting: big/small, old/new/young, good/bad, easy/difficult, cheap/expensive, hot/cold, happy/sad, busy, tired, beautiful, important, interesting, boring, crowded, quiet.</p>
+<p>-ed vs -ing: I am <b>bored</b> (aku merasa bosan) vs The film is <b>boring</b> (filmnya membosankan).</p>`,
+q:[
+{q:'Mana yang benar?',o:['a car red','a red car','a reds car','red a car'],a:1,e:'Kata sifat di depan: <b>a red car</b>.'},
+{q:'"They are ___ students."',o:['goods','good','a good','goodly'],a:1,e:'Kata sifat tidak pernah jamak: <b>good</b> students.'},
+{q:'"The lesson was very ___. I almost fell asleep."',o:['bored','boring','bore','bores'],a:1,e:'Benda yang membuat bosan → <b>boring</b>.'},
+{q:'"I\'m ___ in history." (tertarik)',o:['interesting','interested','interest','interests'],a:1,e:'Perasaan orang → <b>interested</b>.'},
+{q:'Lawan kata "expensive":',o:['cheap','poor','small','low'],a:0,e:'expensive ↔ <b>cheap</b>.'},
+T('Lawan kata "difficult":','easy','difficult ↔ <b>easy</b>.'),
+T('Lawan kata "crowded" (sepi, satu kata):','quiet','crowded ↔ <b>quiet</b>.'),
+O('She has a beautiful old house.','Opini (beautiful) sebelum umur (old), lalu benda.'),
+TR('Kota ini sangat ramai.',["this city is very crowded","this town is very crowded","this city is very busy","this town is very busy"],'<b>This city is very crowded.</b>'),
+TR('Saya punya kucing kecil.',["i have a small cat","i have a little cat","i've got a small cat","i have got a small cat"],'<b>I have a small cat.</b>')
+]},
+{id:'z10',s:'z',t:'Kepemilikan: my, your, his, \'s',sum:'Punya siapa? my book, Andi\'s book.',
+c:`<ul><li>I → <b>my</b> · you → <b>your</b> · he → <b>his</b> · she → <b>her</b> · it → <b>its</b> · we → <b>our</b> · they → <b>their</b></li><li>Nama + <b>'s</b>: Rina's phone, my father's car</li><li>Jamak berakhiran s: my parents' house</li></ul>
+<div class="ex"><span class="bad">She is my friend. Him name is Budi.</span><br><span class="good">He is my friend. His name is Budi.</span></div>
+<div class="ex"><span class="bad">its</span> vs <span class="good">it's</span>: <b>its</b> = miliknya (benda), <b>it's</b> = it is.</div>
+<p>Hati-hati: orang Indonesia sering tertukar he/she karena "dia" untuk keduanya.</p>`,
+q:[
+{q:'"This is Sarah. ___ brother is a doctor."',o:['His','Her','She','Hers'],a:1,e:'Milik Sarah (perempuan) → <b>Her</b>.'},
+{q:'"We love ___ teacher."',o:['us','our','we','ours'],a:1,e:'Milik kami → <b>our</b>.'},
+{q:'"The dog is wagging ___ tail."',o:['it\'s','its','his','it'],a:1,e:'Milik benda/hewan → <b>its</b> (tanpa apostrof).'},
+{q:'"Mobil ayahku" =',o:['my father car','my father\'s car','my fathers car','car my father'],a:1,e:'Kepemilikan → <b>my father\'s car</b>.'},
+{q:'"They sold ___ house last year."',o:['there','their','they\'re','them'],a:1,e:'Milik mereka → <b>their</b>. there = di sana, they\'re = they are.'},
+T('Lengkapi: "John lost ___ wallet." (satu kata)','his','John laki-laki → <b>his</b>.'),
+T('Lengkapi: "Is this ___ bag?" (milikmu, satu kata)','your','milikmu → <b>your</b>.'),
+O('My sister\'s name is Dewi.','Kepemilikan dengan \'s.'),
+TR('Ini rumah orang tua saya.',["this is my parents' house","this is my parents house"],'<b>This is my parents\' house.</b> (jamak + apostrof)'),
+TR('Nama dia (laki-laki) adalah Andi.',["his name is andi"],'<b>His name is Andi.</b> Laki-laki → his.')
+]}
+];
+L.splice(L.findIndex(l=>l.id==='z5')+1,0,...ZL2);
+Object.assign(VQ,{z6:'singular plural nouns this that these those for beginners',z7:'there is there are prepositions of place for beginners',z8:'can cant ability english beginners daily routine verbs',z9:'adjectives order english for beginners',z10:'possessive adjectives my your his her apostrophe s for beginners'});
+const EXQ2={
+z1:[T('Dieja: "J-O-N-E-S". Tulis namanya:','jones','J-O-N-E-S = <b>Jones</b>.'),T('Dieja: "double-u, H, I, T, E". Tulis katanya:','white','double-u = W → <b>WHITE</b>.'),T('Dieja: "G-R-double-E-N". Tulis katanya:','green','double E = EE → <b>GREEN</b>.'),T('Dieja: "K-A-T-E". Tulis namanya:','kate','K-A-T-E = <b>Kate</b>.'),T('Huruf yang dibaca /dʒei/:','j','/dʒei/ = <b>J</b>.'),T('Huruf yang dibaca /ei/:','a','/ei/ = <b>A</b>.')],
+z2:[T('Tulis dalam angka: "thirteen"','13','thirteen = <b>13</b>.'),T('Tulis dalam angka: "seventy"','70','seventy = <b>70</b>.'),T('Tulis dalam angka: "one hundred and five"','105','<b>105</b>.'),T('Jam berapa "quarter past ten"? (format 10:15)','10:15','"past" = lewat → <b>10:15</b>.'),T('Bahasa Inggris dari angka 12 (satu kata):','twelve','12 = <b>twelve</b>.'),TR('Hari ini tanggal 5 Mei.',["today is the fifth of may","today is may the fifth","today is 5 may","today is may 5","today is 5th may","today is may 5th"],'<b>Today is the fifth of May.</b>')],
+z3:[T('Lengkapi: "I ___ a teacher." (satu kata)','am','I → <b>am</b>.'),T('Lengkapi: "We ___ from Indonesia." (satu kata)','are','We → <b>are</b>.'),O('My name is Rina and I am a student.','Dua kalimat sederhana disambung "and".'),O('I like reading books.','I like + -ing.'),TR('Saya berumur dua puluh tahun.',["i am twenty years old","i'm twenty years old","i am 20 years old","i'm 20 years old","i am twenty","i'm twenty"],'<b>I am twenty years old.</b> (bukan "I have 20 years")'),TR('Ini adik perempuan saya.',["this is my sister","this is my younger sister","this is my little sister"],'<b>This is my (younger) sister.</b>')],
+z4:[T('Hari sebelum Sunday:','saturday','<b>Saturday</b>.'),T('Bulan ke-8:','august','<b>August</b>.'),T('Bahasa Inggris "nenek" (satu kata):','grandmother','<b>grandmother</b> (grandma).'),T('Lengkapi: "I was born ___ 2004." (satu kata)','in','Tahun → <b>in</b>.'),O('My birthday is in October.','Bulan pakai in, huruf besar.'),TR('Saya pergi ke perpustakaan setiap hari Senin.',["i go to the library every monday","i go to the library on mondays"],'<b>I go to the library every Monday.</b>')],
+z5:[T('Kata tanya untuk "kapan":','when','<b>When</b>.'),T('Kata tanya untuk "yang mana":','which','<b>Which</b>.'),O('Where do you live?','Kata tanya + do + subjek + kata kerja.'),O('How long have you lived here?','How long + have + subjek + V3.'),TR('Apa pekerjaanmu?',["what do you do","what is your job","what's your job","what do you do for a living"],'<b>What do you do?</b> (paling natural)'),TR('Kenapa kamu belajar bahasa Inggris?',["why do you learn english","why are you learning english","why do you study english","why are you studying english"],'<b>Why are you learning English?</b>')],
+f1:[T('Lengkapi: "She ___ (watch) TV every night."','watches','she + -es → <b>watches</b>.'),T('Lengkapi: "He ___ (not / like) fish." (2 kata, pakai singkatan)',["doesn't like","does not like"],'<b>doesn\'t like</b>.'),T('Lengkapi: "___ they live here?" (satu kata)','do','They → <b>Do</b>.'),T('Lengkapi: "The sun ___ (rise) in the east."','rises','Fakta, tunggal → <b>rises</b>.'),O('Does your brother work in a bank?','Does + subjek + kata kerja dasar.'),O('My parents do not eat meat.','do not + kata kerja dasar.'),TR('Dia (perempuan) bekerja di rumah sakit.',["she works in a hospital","she works at a hospital"],'<b>She works in a hospital.</b> (works dengan -s)'),TR('Saya tidak suka kopi.',["i don't like coffee","i do not like coffee"],'<b>I don\'t like coffee.</b>')],
+f2:[T('Bentuk lampau "go":','went','go → <b>went</b>.'),T('Bentuk lampau "buy":','bought','buy → <b>bought</b>.'),T('Bentuk lampau "study":','studied','study → <b>studied</b>.'),T('Lengkapi: "They ___ (not / come) yesterday." (2 kata)',["didn't come","did not come"],'<b>didn\'t come</b>.'),O('I visited my grandmother last Sunday.','Past simple + keterangan waktu.'),O('Did you watch the match last night?','Did + subjek + kata kerja dasar.'),TR('Saya bertemu dia kemarin.',["i met him yesterday","i met her yesterday","yesterday i met him","yesterday i met her"],'meet → <b>met</b>: I met him/her yesterday.'),TR('Kami tidak pergi ke sekolah minggu lalu.',["we didn't go to school last week","we did not go to school last week"],'<b>We didn\'t go to school last week.</b>')],
+f3:[T('Lengkapi dengan a/an/the: "I need ___ umbrella."','an','umbrella bunyi vokal → <b>an</b>.'),T('Lengkapi dengan a/an/the: "___ Earth goes around the Sun."','the','Satu-satunya → <b>The</b>.'),T('Lengkapi dengan a/an/the: "She is ___ doctor."','a','Profesi → <b>a</b> doctor.'),T('Lengkapi dengan a/an/the: "It takes ___ hour."','an','hour, h tidak berbunyi → <b>an</b>.'),O('The government should build more schools.','"The government" selalu pakai the.'),TR('Saya membeli sebuah buku. Bukunya sangat menarik.',["i bought a book. the book is very interesting","i bought a book. the book was very interesting","i bought a book and the book is very interesting"],'<b>a</b> book (pertama), <b>the</b> book (kedua).'),TR('Pendidikan itu penting.',["education is important"],'Umum + uncountable → tanpa article: <b>Education is important.</b>')],
+f4:[T('Lengkapi: "How ___ water do you drink?" (satu kata)','much','water uncountable → <b>much</b>.'),T('Lengkapi: "How ___ brothers do you have?" (satu kata)','many','brothers countable → <b>many</b>.'),T('Perbaiki: "a lot of informations" → a lot of ___','information','information tidak pernah jamak.'),O('I need some advice about my studies.','advice uncountable, pakai some.'),O('There is too much traffic in Jakarta.','traffic uncountable → much + is.'),TR('Dia memberi saya banyak saran.',["he gave me a lot of advice","she gave me a lot of advice","he gave me lots of advice","she gave me lots of advice","he gave me much advice","she gave me much advice"],'<b>a lot of advice</b> (bukan advices).'),TR('Saya tidak punya banyak waktu.',["i don't have much time","i do not have much time","i haven't got much time"],'time uncountable → <b>much time</b>.')],
+f5:[T('Bentuk V3 dari "write":','written','write → wrote → <b>written</b>.'),T('Bentuk V3 dari "be":','been','be → was/were → <b>been</b>.'),T('Lengkapi: "She has ___ (live) here since 2020."','lived','has + V3 → <b>lived</b>.'),O('I have never been to Japan.','have + never + been.'),O('How long have you studied English?','How long + have + subjek + V3.'),TR('Saya sudah selesai mengerjakan PR saya.',["i have finished my homework","i've finished my homework","i have done my homework","i've done my homework"],'<b>I have finished my homework.</b>'),TR('Saya tinggal di Bandung sejak 2015.',["i have lived in bandung since 2015","i've lived in bandung since 2015","i have been living in bandung since 2015","i've been living in bandung since 2015"],'since + masih sampai sekarang → <b>have lived</b>.')],
+m1:[T('Lengkapi: "If it ___ (rain) tomorrow, I will stay home."','rains','First conditional: if + present → <b>rains</b>.'),T('Lengkapi: "If I had time, I ___ (help) you." (2 kata)','would help','Second conditional → <b>would help</b>.'),O('If I were rich, I would travel the world.','Second conditional.'),TR('Kalau kamu belajar keras, kamu akan lulus.',["if you study hard, you will pass","if you study hard you will pass","if you study hard, you'll pass","if you study hard you'll pass"],'<b>If you study hard, you will pass.</b>'),TR('Kalau aku jadi kamu, aku akan menerima tawaran itu.',["if i were you, i would accept the offer","if i were you i would accept the offer","if i were you, i'd accept the offer","if i were you i'd accept the offer","if i were you, i would accept that offer","if i were you, i would take the offer"],'<b>If I were you, I would accept the offer.</b>')],
+m2:[T('Lengkapi passive: "The letter ___ (send) yesterday." (2 kata)','was sent','Past passive → <b>was sent</b>.'),T('Lengkapi passive: "Rice ___ (grow) in Asia." (2 kata)','is grown','Present passive → <b>is grown</b>.'),O('The bridge was built in 1990.','Past passive + tahun.'),TR('Rumah itu dibangun oleh kakek saya.',["the house was built by my grandfather","that house was built by my grandfather"],'<b>The house was built by my grandfather.</b>'),TR('Bahasa Inggris digunakan di seluruh dunia.',["english is used all over the world","english is used around the world","english is used throughout the world","english is spoken all over the world"],'<b>English is used all over the world.</b>')],
+m3:[T('Lengkapi: "The woman ___ lives next door is a nurse." (satu kata)',['who','that'],'Orang → <b>who</b> (atau that).'),T('Lengkapi: "This is the house ___ I grew up." (satu kata)','where','Tempat → <b>where</b>.'),O('The book that I borrowed was very useful.','Relative clause "that I borrowed".'),TR('Saya punya teman yang tinggal di London.',["i have a friend who lives in london","i've got a friend who lives in london","i have a friend that lives in london"],'<b>I have a friend who lives in London.</b>'),TR('Ini kota tempat saya lahir.',["this is the city where i was born","this is the town where i was born","this is the city in which i was born"],'<b>This is the city where I was born.</b>')],
+m4:[T('Lengkapi: "___ it was raining, we went out." (satu kata, meskipun)',['although','though'],'<b>Although</b> + klausa.'),T('Lengkapi: "He was ill. ___, he stayed at home." (satu kata, oleh karena itu)',['therefore','consequently','so'],'<b>Therefore,</b>'),O('However, many people disagree with this view.','However di awal + koma.'),TR('Meskipun mahal, saya tetap membelinya.',["although it was expensive, i still bought it","although it was expensive i still bought it","even though it was expensive, i still bought it","although it was expensive, i bought it"],'<b>Although it was expensive, I (still) bought it.</b> Tanpa "but".'),TR('Karena hujan, pertandingan dibatalkan.',["because of the rain, the match was cancelled","because of the rain, the match was canceled","due to the rain, the match was cancelled","due to the rain, the match was canceled","because it rained, the match was cancelled","because it rained, the match was canceled"],'<b>Because of / Due to the rain, the match was cancelled.</b>')],
+i1:[T('Berapa menit total Reading?','60','<b>60 menit</b>.'),T('Berapa bagian (parts) di Speaking?','3','<b>3</b> bagian.')],
+i2:[T('Sinonim akademik "show" untuk grafik (satu kata, mulai dengan i):','illustrate','The graph <b>illustrates</b>…'),T('Ubah ke kata benda: "decide" →','decision','decide → <b>decision</b>.'),T('Ubah ke kata benda: "grow" →','growth','grow → <b>growth</b>.')],
+i3:[T('Kalau teks tidak menyebutkan informasinya sama sekali, jawabannya… (2 kata)','not given','<b>Not Given</b>.')],
+i4:[O('It is often argued that technology makes life easier.','Kalimat pembuka paraphrase.'),O('In conclusion, I firmly believe that education should be free.','Kalimat kesimpulan dengan posisi tegas.')],
+i5:[T('Lengkapi: "Sales rose ___ (sharp) in 2010."','sharply','Kata kerja + adverb → <b>sharply</b>.'),T('Lengkapi: "There was a ___ (dramatic) increase."','dramatic','Sebelum kata benda → adjective <b>dramatic</b>.'),O('Overall, the number of tourists increased significantly.','Overview diawali "Overall".')],
+i6:[O('Well, that is a difficult question to answer.','Kalimat pembuka natural di Part 3.'),T('Lengkapi: "I\'d like to talk ___ a trip I took last year." (satu kata)','about','talk <b>about</b>.')],
+p1:[T('Collocation: "___ a decision" (satu kata)','make','<b>make</b> a decision.'),T('Collocation: "___ research" (satu kata)','do','<b>do</b> research (atau conduct).'),T('Collocation: "___ a role in" (satu kata)','play','<b>play</b> a role in.')],
+p2:[O('Not only does it save money, but it also saves time.','Inversion setelah Not only.'),T('Lengkapi: "Had I ___ (know), I would have helped."','known','Had + V3 → <b>known</b>.')]
+};
+L.forEach(l=>{if(EXQ2[l.id])l.q=l.q.concat(EXQ2[l.id])});
+
 Object.assign(VQ,{z1:'english alphabet pronunciation spelling for IELTS listening',z2:'IELTS listening numbers dates times practice',z3:'belajar bahasa inggris dari nol perkenalan diri',z4:'kosakata bahasa inggris dasar hari bulan keluarga',z5:'belajar WH questions bahasa inggris pemula'});
-VQ.daily='english grammar practice for beginners';
+VQ.daily='english grammar practice for beginners';VQ.review='common english mistakes indonesian learners';
 const VIDS=[
 ['Resmi dan gratis',[['British Council: video persiapan IELTS','https://takeielts.britishcouncil.org/en-gb/prepare/ielts-preparation-materials/videos','Video resmi dari penyelenggara tes.'],['Contoh tes IELTS di komputer','https://www.youtube.com/results?search_query=computer+delivered+IELTS+familiarisation+test','Biasakan diri dengan tampilan layar tes komputer.'],['Contoh Speaking test asli (band 8–9)','https://www.youtube.com/results?search_query=IELTS+speaking+test+band+9+full+official','Dengarkan seperti apa jawaban band tinggi.']]],
 ['Dasar bahasa Inggris (bahasa Indonesia)',[['Grammar dasar untuk pemula','https://www.youtube.com/results?search_query=belajar+grammar+bahasa+inggris+dari+nol+untuk+pemula','Tenses, article, struktur kalimat.'],['Pronunciation untuk orang Indonesia','https://www.youtube.com/results?search_query=belajar+pronunciation+bahasa+inggris+orang+indonesia','Bunyi th, v, ending -ed dan -s.'],['Kosakata harian','https://www.youtube.com/results?search_query=kosakata+bahasa+inggris+sehari-hari+pemula','Mulai dari 1000 kata paling umum.']]],
@@ -672,11 +801,50 @@ $('cont').onclick=()=>{const l=nextLesson();location.hash='materi';setTimeout(()
 $('dailyH').onclick=daily;$('dailyM').onclick=daily;
 
 /* ===== materi ===== */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CONTR={"i'm":"i am","you're":"you are","he's":"he is","she's":"she is","it's":"it is","we're":"we are","they're":"they are","there's":"there is","what's":"what is","i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'd":"i would","you'd":"you would","i'll":"i will","you'll":"you will","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","can not":"cannot","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","won't":"will not","haven't":"have not","hasn't":"has not","wouldn't":"would not","couldn't":"could not","shouldn't":"should not"};
+const norm=s=>{let t=' '+String(s).toLowerCase().replace(/[’`‘]/g,"'").replace(/[.,!?;:"“”]/g,' ').replace(/\s+/g,' ').trim()+' ';for(const k in CONTR)t=t.split(' '+k+' ').join(' '+CONTR[k]+' ');return t.trim()};
+const qText=q=>q.safe?esc(q.q):q.q;
+function quizHTML(qs,pre){return qs.map((q,i)=>{let body;
+ if(q.t==='type'||q.t==='tr')body=`<div class="row"><input data-tin placeholder="${q.t==='tr'?'Tulis kalimat bahasa Inggris…':'Ketik jawaban…'}" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1 1 260px"><button class="alt" data-chk data-pre="${pre}" data-i="${i}">Cek</button></div>`;
+ else if(q.t==='order')body=`<div class="built" data-built></div><div class="pool">${shuf(q.w.map((w,k)=>k)).map(k=>`<button class="wchip" data-k="${k}">${esc(q.w[k])}</button>`).join('')}</div><div class="row"><button class="alt" data-reset>Ulangi susun</button><button class="alt" data-chk data-pre="${pre}" data-i="${i}">Cek</button></div>`;
+ else body=`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-pre="${pre}" data-i="${i}" data-j="${j}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div>`;
+ const tag=q.t==='tr'?'<span class="qtag">Terjemahkan</span>':q.t==='order'?'<span class="qtag">Susun kalimat</span>':q.t==='type'?'<span class="qtag">Ketik</span>':'';
+ return`<div class="q" data-qi="${i}"><p>${tag}${i+1}. ${qText(q)}</p>${body}<div class="expbox"></div></div>`}).join('')}
+function recordAns(box,q,ok,you,ansTxt,pre){
+ const ex=q.safe?esc(q.e):q.e;const mt=Date.now();
+ box.querySelector('.expbox').innerHTML=`<div class="exp ${ok?'r':'w'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${ok?'':'Jawaban kamu: <i>'+esc(you||'(kosong)')+'</i>. Yang benar: <b>'+esc(ansTxt)+'</b>.<br>'}${ex}${!ok&&q.t==='tr'?'<br><button class="alt" data-ovr style="margin-top:8px;min-height:36px;padding:6px 12px">Jawabanku sebenarnya juga benar</button>':''}</div>`;
+ box.dataset.mt=mt;
+ S.total++;if(ok)S.right++;
+ if(cur.l.id==='review'){const m=S.mist.find(x=>x.t===q.src);if(m){m.rc=ok?(m.rc||0)+1:0;if(m.rc>=2)m.ok=true}if(ok&&m&&m.ok)box.querySelector('.exp').insertAdjacentHTML('beforeend','<br><b>Benar 2x berturut-turut: ditandai sudah paham.</b>')}
+ else if(!ok)S.mist.unshift({t:mt,l:cur.l.t,q:String(q.q).replace(/<[^>]+>/g,''),you:String(you||'(kosong)'),ans:ansTxt,e:String(q.e).replace(/<[^>]+>/g,''),ok:false,o:q.o||null,a:q.o?q.a:null,acc:q.ans||(q.w?[q.w.join(' ')+(q.end||'')]:null)});
+ if(S.mist.length>300)S.mist.length=300;
+ let bonus=0;if(pre==='base'){cur.ans++;if(ok)cur.score++;if(cur.ans===cur.l.q.length){if(cur.l.id!=='daily'&&cur.l.id!=='review')S.done[cur.l.id]=Math.max(S.done[cur.l.id]||0,cur.score);bonus=30;$('qres').textContent='Skor: '+cur.score+'/'+cur.l.q.length+(cur.score===cur.l.q.length?'. Sempurna! +30 XP bonus.':'. +30 XP bonus. Kesalahanmu sudah masuk Buku kesalahan.')}}
+ save();gain((ok?10:2)+bonus,true);renderHome();
+}
+$('m-detail').addEventListener('click',e=>{
+ const t=e.target;
+ const wc=t.closest('.wchip');if(wc){const box=wc.closest('.q');if(box.dataset.done)return;const built=box.querySelector('[data-built]'),pool=box.querySelector('.pool');(wc.parentNode===pool?built:pool).appendChild(wc);return}
+ const rs=t.closest('[data-reset]');if(rs){const box=rs.closest('.q');if(box.dataset.done)return;const pool=box.querySelector('.pool');box.querySelectorAll('[data-built] .wchip').forEach(c=>pool.appendChild(c));return}
+ const ov=t.closest('[data-ovr]');if(ov){const box=ov.closest('.q');const mt=+box.dataset.mt;const k=S.mist.findIndex(m=>m.t===mt);if(k>=0)S.mist.splice(k,1);S.right++;if(cur.ans!=null)cur.score++;ov.parentNode.className='exp r';ov.replaceWith(Object.assign(document.createElement('b'),{textContent:' Oke, dianggap benar.'}));save();gain(8,false);renderHome();return}
+ const ck=t.closest('[data-chk]');
+ if(ck){const box=ck.closest('.q');if(box.dataset.done)return;const set=ck.dataset.pre==='base'?cur.l.q:extra;const q=set[+ck.dataset.i];
+  let you,ok,ans;
+  if(q.t==='order'){const ws=[...box.querySelectorAll('[data-built] .wchip')].map(c=>c.textContent);if(ws.length<q.w.length){box.querySelector('.expbox').innerHTML='<p class="notice">Pakai semua kata dulu.</p>';return}you=ws.join(' ')+q.end;ans=q.w.join(' ')+q.end;ok=ws.join(' ')===q.w.join(' ')}
+  else{const inp=box.querySelector('[data-tin]');you=inp.value.trim();if(!you){inp.focus();return}ans=q.ans[0];ok=q.ans.some(a=>norm(a)===norm(you));inp.disabled=true}
+  box.dataset.done=1;box.querySelectorAll('button:not([data-ovr])').forEach(b=>b.disabled=true);
+  recordAns(box,q,ok,you,ans.charAt(0).toUpperCase()+ans.slice(1),ck.dataset.pre);return}
+ const b=t.closest('.opt');if(!b)return;
+ const set=b.dataset.pre==='base'?cur.l.q:extra;const q=set[+b.dataset.i];const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;
+ const j=+b.dataset.j,ok=j===q.a;
+ box.querySelectorAll('.opt').forEach((x,k)=>{if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong');x.disabled=true});
+ recordAns(box,q,ok,q.o[j],q.o[q.a],b.dataset.pre);
+});
+$('m-detail').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-tin]')){e.preventDefault();const c=e.target.parentNode.querySelector('[data-chk]');if(c)c.click()}});
 function renderList(){
  $('stages').innerHTML=STAGES.map(st=>`<div class="stage-h" id="st-${st.id}"><h3 style="margin:0">${st.name}</h3><span>${st.lvl}</span></div><p class="muted small">${st.desc}</p><div class="grid">${L.filter(l=>l.s===st.id).map(l=>`<button class="lesson${S.done[l.id]?' done':''}" data-l="${l.id}"><b>${l.t}</b><span class="muted small">${l.sum}</span><br><span class="tag">${S.done[l.id]?'Selesai · '+S.done[l.id]+'/'+l.q.length+' benar':l.q.length+' soal'}</span></button>`).join('')}</div>`).join('');
 }
 $('stages').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openLesson(b.dataset.l)};
-function quizHTML(qs,pre){return qs.map((q,i)=>`<div class="q" data-qi="${i}"><p>${i+1}. ${q.safe?esc(q.q):q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-pre="${pre}" data-i="${i}" data-j="${j}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div><div class="expbox"></div></div>`).join('')}
 let cur=null,extra=[];
 function openLesson(id){
  const l=typeof id==='object'?id:L.find(x=>x.id===id);cur={l,score:0,ans:0};extra=[];
@@ -687,28 +855,16 @@ function openLesson(id){
  <p id="qres" class="muted"></p>
  <div class="row"><a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line)" href="${yt(VQ[l.id])}" target="_blank" rel="noopener">▶ Video materi ini</a><button class="y" id="gen">Buat 5 soal baru</button><button class="alt" id="askT">Tanya tutor tentang materi ini</button></div>
  <div id="genbox"></div>
- <div class="row" style="margin-top:24px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px">${l.id==='daily'?'<button class="alt" id="prevL">← Semua materi</button><button id="nextL">Latihan harian lagi →</button>':(()=>{const i=L.findIndex(x=>x.id===l.id);return(i>0?`<button class="alt" id="prevL">← ${esc(L[i-1].t)}</button>`:'<span></span>')+(i<L.length-1?`<button id="nextL">Materi berikutnya: ${esc(L[i+1].t)} →</button>`:'<span></span>')})()}</div>
+ <div class="row" style="margin-top:24px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px">${l.id==='daily'||l.id==='review'?'<button class="alt" id="prevL">← Semua materi</button><button id="nextL">'+(l.id==='daily'?'Latihan harian lagi →':'Ulangi 10 kesalahan lagi →')+'</button>':(()=>{const i=L.findIndex(x=>x.id===l.id);return(i>0?`<button class="alt" id="prevL">← ${esc(L[i-1].t)}</button>`:'<span></span>')+(i<L.length-1?`<button id="nextL">Materi berikutnya: ${esc(L[i+1].t)} →</button>`:'<span></span>')})()}</div>
  </div>`;
  const nb=$('nextL'),pb=$('prevL');
- if(l.id==='daily'){if(nb)nb.onclick=daily;if(pb)pb.onclick=()=>$('back').click()}
+ if(l.id==='daily'||l.id==='review'){if(nb)nb.onclick=l.id==='daily'?daily:reviewMistakes;if(pb)pb.onclick=()=>$('back').click()}
  else{const i=L.findIndex(x=>x.id===l.id);if(nb)nb.onclick=()=>openLesson(L[i+1].id);if(pb)pb.onclick=()=>openLesson(L[i-1].id)}
  $('back').onclick=()=>{$('m-detail').hidden=true;$('m-list').hidden=false;renderList()};
  $('askT').onclick=()=>{location.hash='tutor';$('cin').value='Jelaskan lagi materi "'+l.t+'" dengan contoh lain, lalu beri aku 3 kalimat untuk aku perbaiki.';$('cin').focus()};
  $('gen').onclick=genQuiz;
  window.scrollTo(0,0);
 }
-$('m-detail').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
- const set=b.dataset.pre==='base'?cur.l.q:extra;const q=set[+b.dataset.i];const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;
- const j=+b.dataset.j,ok=j===q.a;
- box.querySelectorAll('.opt').forEach((x,k)=>{if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong');x.disabled=true});
- const ex=q.safe?esc(q.e):q.e;
- box.querySelector('.expbox').innerHTML=`<div class="exp ${ok?'r':'w'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${ok?'':'Jawaban kamu: <i>'+esc(q.o[j])+'</i>. Yang benar: <b>'+esc(q.o[q.a])+'</b>.<br>'}${ex}</div>`;
- S.total++;if(ok)S.right++;else S.mist.unshift({t:Date.now(),l:cur.l.t,q:q.safe?q.q:q.q.replace(/<[^>]+>/g,''),you:q.o[j],ans:q.o[q.a],e:q.e.replace(/<[^>]+>/g,''),ok:false});
- if(S.mist.length>300)S.mist.length=300;
- let bonus=0;if(b.dataset.pre==='base'){cur.ans++;if(ok)cur.score++;if(cur.ans===cur.l.q.length){if(cur.l.id!=='daily')S.done[cur.l.id]=Math.max(S.done[cur.l.id]||0,cur.score);bonus=30;$('qres').textContent='Skor: '+cur.score+'/'+cur.l.q.length+(cur.score===cur.l.q.length?'. Sempurna! +30 XP bonus.':'. +30 XP bonus. Kesalahanmu sudah masuk Buku kesalahan.')}}
- save();gain((ok?10:2)+bonus,true);renderHome();
-});
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let offSeen=new Set();
 function offlineQuiz(){
  const box=$('genbox'),l=cur.l;
@@ -718,7 +874,7 @@ function offlineQuiz(){
  let pick=pool.filter(q=>!offSeen.has(q.q)).slice(0,5);
  if(pick.length<5){offSeen=new Set();pick=pool.slice(0,5)}
  pick.forEach(q=>offSeen.add(q.q));
- const qs=pick.map(q=>{const idx=shuf(q.o.map((_,i)=>i));return{q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e,safe:q.safe}});
+ const qs=pick.map(q=>{if(q.t)return q;const idx=shuf(q.o.map((_,i)=>i));return{q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e,safe:q.safe}});
  const start=extra.length;extra=extra.concat(qs);
  const wrap=document.createElement('div');wrap.innerHTML=`<h3 style="margin-top:22px">Latihan tambahan</h3>${box.dataset.noted?'':'<p class="notice">Soal diambil acak dari bank soal (urutan jawaban diacak). Untuk soal yang benar-benar baru dari AI, buka versi claude.ai atau isi API key di tab Tutor.</p>'}`+quizHTML(qs,'x').replace(/data-i="(\d+)"/g,(m,n)=>`data-i="${+n+start}"`);
  box.dataset.noted=1;box.appendChild(wrap);
@@ -1113,6 +1269,388 @@ async function simFinish(){
  window.scrollTo(0,0);$('again').onclick=renderSim;renderHome();
 }
 
+/* ===== kosakata: data (kata|arti|contoh) ===== */
+const DECKS=[
+['Orang dan keluarga','z',`father|ayah|My father works in a bank.
+mother|ibu|My mother cooks every morning.
+parents|orang tua|My parents live in Medan.
+brother|saudara laki-laki|My brother is older than me.
+sister|saudara perempuan|Her sister is a nurse.
+husband|suami|Her husband is a teacher.
+wife|istri|His wife is from Bali.
+son|anak laki-laki|They have one son.
+daughter|anak perempuan|Their daughter is five.
+uncle|paman|My uncle lives in Jakarta.
+aunt|bibi|My aunt makes great cakes.
+cousin|sepupu|I play football with my cousin.
+grandparents|kakek-nenek|I visit my grandparents every Eid.
+friend|teman|She is my best friend.
+neighbour|tetangga|Our neighbour is very kind.
+child|anak (children: jamak)|Every child needs education.
+adult|orang dewasa|Adults pay full price.
+baby|bayi|The baby is sleeping.
+man|laki-laki (men: jamak)|A man is waiting outside.
+woman|perempuan (women: jamak)|That woman is my teacher.
+people|orang-orang|Many people live in cities.
+boss|atasan|My boss is strict.
+colleague|rekan kerja|I had lunch with a colleague.
+guest|tamu|We have guests tonight.
+stranger|orang asing|Don't talk to strangers.`],
+['Rumah dan benda','z',`house|rumah|They live in a small house.
+room|kamar|My room is on the second floor.
+kitchen|dapur|We eat in the kitchen.
+bathroom|kamar mandi|The bathroom is upstairs.
+bedroom|kamar tidur|There are two bedrooms.
+door|pintu|Please close the door.
+window|jendela|Open the window, please.
+floor|lantai|The keys are on the floor.
+wall|dinding|There is a clock on the wall.
+table|meja|Put it on the table.
+chair|kursi|Sit on this chair.
+bed|tempat tidur|I go to bed at ten.
+key|kunci|I lost my key.
+phone|telepon|My phone is broken.
+computer|komputer|I use a computer at work.
+bag|tas|Her bag is heavy.
+book|buku|This book is interesting.
+pen|pulpen|Can I borrow your pen?
+clothes|pakaian|I need new clothes.
+shoes|sepatu|These shoes are comfortable.
+money|uang|I don't have much money.
+light|lampu; cahaya|Turn off the light.
+garden|kebun|My mother works in the garden.
+rent|sewa|The rent is very high.
+furniture|perabot|We bought new furniture.`],
+['Makanan dan minuman','z',`food|makanan|The food here is delicious.
+water|air|Drink more water.
+rice|nasi; beras|We eat rice every day.
+bread|roti|I have bread for breakfast.
+meat|daging|She doesn't eat meat.
+chicken|ayam|Chicken is cheap here.
+fish|ikan|Fish is good for your health.
+egg|telur|I'd like two eggs.
+vegetables|sayur|Eat more vegetables.
+fruit|buah|I buy fruit at the market.
+sugar|gula|No sugar, please.
+salt|garam|Add a little salt.
+coffee|kopi|I drink coffee every morning.
+tea|teh|Would you like some tea?
+milk|susu|Children need milk.
+breakfast|sarapan|Breakfast is at seven.
+lunch|makan siang|Let's have lunch together.
+dinner|makan malam|Dinner is ready.
+hungry|lapar|I'm very hungry.
+thirsty|haus|I'm thirsty.
+delicious|enak|This soup is delicious.
+spicy|pedas|Indonesian food is often spicy.
+sweet|manis|This cake is too sweet.
+restaurant|restoran|We ate at a restaurant.
+menu|menu|Can I see the menu?`],
+['Waktu dan cuaca','z',`today|hari ini|Today is Monday.
+tomorrow|besok|See you tomorrow.
+yesterday|kemarin|It rained yesterday.
+morning|pagi|I study in the morning.
+afternoon|siang/sore|The meeting is in the afternoon.
+evening|malam (awal)|We watch TV in the evening.
+night|malam|I can't sleep at night.
+week|minggu|I work five days a week.
+month|bulan|My rent is due every month.
+year|tahun|I was born in that year.
+weekend|akhir pekan|What do you do at the weekend?
+hour|jam (durasi)|The flight takes two hours.
+minute|menit|Wait a minute.
+early|awal; pagi-pagi|I get up early.
+late|terlambat|Don't be late.
+always|selalu|I always drink tea.
+usually|biasanya|I usually walk to school.
+sometimes|kadang-kadang|Sometimes I cook.
+never|tidak pernah|I never smoke.
+weather|cuaca|The weather is nice today.
+sunny|cerah|It's sunny today.
+rainy|hujan|The rainy season starts in November.
+hot|panas|It's very hot in Jakarta.
+cold|dingin|The water is cold.
+season|musim|Indonesia has two seasons.`],
+['Sekolah dan kerja','z',`school|sekolah|My school is near here.
+university|universitas|She studies at university.
+student|pelajar/mahasiswa|I am a student.
+teacher|guru|Our teacher is friendly.
+lesson|pelajaran|The lesson starts at eight.
+homework|PR|I finished my homework.
+exam|ujian|The exam is next week.
+subject|mata pelajaran|My favourite subject is maths.
+degree|gelar|She has a degree in law.
+scholarship|beasiswa|I want to get a scholarship.
+job|pekerjaan|He found a new job.
+office|kantor|The office opens at nine.
+company|perusahaan|She works for a big company.
+salary|gaji|The salary is good.
+meeting|rapat|I have a meeting at ten.
+busy|sibuk|I'm busy today.
+learn|belajar (memperoleh ilmu)|I want to learn English.
+study|belajar (mempelajari)|I study every night.
+teach|mengajar|She teaches maths.
+practise|berlatih|Practise speaking every day.
+skill|keterampilan|Writing is an important skill.
+experience|pengalaman|Do you have work experience?
+career|karier|I want a career in medicine.
+interview|wawancara|I have a job interview tomorrow.
+deadline|batas waktu|The deadline is Friday.`],
+['Kota dan perjalanan','z',`city|kota|Jakarta is a big city.
+village|desa|My grandparents live in a village.
+street|jalan|I live on this street.
+bridge|jembatan|There is a bridge over the river.
+station|stasiun|The station is near the hotel.
+airport|bandara|We arrived at the airport.
+hospital|rumah sakit|She works at a hospital.
+library|perpustakaan|I study at the library.
+bank|bank|The bank closes at three.
+shop|toko|The shop is open now.
+market|pasar|I buy fruit at the market.
+park|taman|Let's walk in the park.
+museum|museum|The museum is free on Sundays.
+hotel|hotel|We stayed in a cheap hotel.
+ticket|tiket|I bought a train ticket.
+bus|bus|I take the bus to work.
+train|kereta|The train is late.
+traffic|lalu lintas|The traffic is terrible.
+map|peta|Look at the map.
+left|kiri|Turn left here.
+right|kanan|The bank is on the right.
+straight|lurus|Go straight on.
+near|dekat|The school is near my house.
+far|jauh|Is it far from here?
+trip|perjalanan|We had a great trip.`],
+['Kata kerja penting','z',`go|pergi (went)|I go to school by bus.
+come|datang (came)|Come here, please.
+get|mendapat (got)|I got a message.
+make|membuat (made)|She made a cake.
+do|melakukan (did)|I did my homework.
+have|punya; makan (had)|I have a car.
+take|mengambil (took)|Take your umbrella.
+give|memberi (gave)|He gave me a gift.
+see|melihat (saw)|I saw a film.
+know|tahu (knew)|I know the answer.
+think|berpikir (thought)|I think you're right.
+say|berkata (said)|She said hello.
+tell|memberi tahu (told)|Tell me the truth.
+find|menemukan (found)|I found my keys.
+leave|pergi; meninggalkan (left)|I leave home at seven.
+feel|merasa (felt)|I feel tired.
+bring|membawa (brought)|Bring your passport.
+buy|membeli (bought)|I bought new shoes.
+pay|membayar (paid)|I paid by card.
+spend|menghabiskan (spent)|I spent all my money.
+meet|bertemu (met)|Nice to meet you.
+write|menulis (wrote)|Write your name here.
+speak|berbicara (spoke)|Do you speak English?
+understand|mengerti (understood)|I don't understand.
+choose|memilih (chose)|Choose one answer.`],
+['Kata sifat penting','z',`big|besar|They live in a big house.
+small|kecil|My room is small.
+new|baru|I have a new phone.
+old|tua; lama|This building is very old.
+young|muda|She is young and smart.
+good|baik; bagus|That's a good idea.
+bad|buruk|The weather is bad.
+easy|mudah|The test was easy.
+difficult|sulit|English grammar is difficult.
+cheap|murah|Food is cheap here.
+expensive|mahal|London is expensive.
+important|penting|Sleep is important.
+interesting|menarik|The book is interesting.
+boring|membosankan|The film was boring.
+happy|senang|I'm happy today.
+sad|sedih|Why are you sad?
+tired|lelah|I'm tired after work.
+beautiful|indah; cantik|Bali is beautiful.
+clean|bersih|Keep your room clean.
+dirty|kotor|The river is dirty.
+quiet|sepi; tenang|The library is quiet.
+crowded|ramai; padat|The market is crowded.
+healthy|sehat|Eat healthy food.
+different|berbeda|We are very different.
+popular|populer|Football is popular here.`],
+['Kesehatan dan perasaan','f',`health|kesehatan|Health is more important than money.
+ill|sakit|I feel ill today.
+headache|sakit kepala|I have a headache.
+fever|demam|The child has a fever.
+medicine|obat|Take this medicine twice a day.
+doctor|dokter|You should see a doctor.
+exercise|olahraga|Exercise is good for you.
+sleep|tidur|I need more sleep.
+stress|stres|Work causes a lot of stress.
+angry|marah|He was angry with me.
+afraid|takut|I'm afraid of dogs.
+worried|khawatir|I'm worried about the exam.
+excited|bersemangat|I'm excited about the trip.
+proud|bangga|My parents are proud of me.
+nervous|gugup|I'm nervous before speaking tests.
+confident|percaya diri|Be confident when you speak.
+lonely|kesepian|He feels lonely in the city.
+relaxed|santai|I feel relaxed at the beach.
+surprised|terkejut|I was surprised by the news.
+calm|tenang|Stay calm during the exam.`],
+['Academic Word List 1','i',`analyse|menganalisis|We need to analyse the data.
+approach|pendekatan|We need a new approach to this problem.
+area|area; bidang|Pollution is worse in urban areas.
+assess|menilai|Teachers assess students regularly.
+assume|berasumsi|Many people assume that money brings happiness.
+available|tersedia|Public transport is not available everywhere.
+benefit|manfaat|Exercise has many health benefits.
+concept|konsep|The concept of family is changing.
+consist|terdiri|The test consists of four parts.
+context|konteks|Words have different meanings in different contexts.
+create|menciptakan|Tourism creates jobs.
+data|data|The data shows a clear trend.
+define|mendefinisikan|It is hard to define success.
+economy|ekonomi|Tourism is important for the economy.
+environment|lingkungan|We must protect the environment.
+establish|mendirikan; menetapkan|The university was established in 1950.
+estimate|memperkirakan|It is estimated that 50% of people agree.
+evidence|bukti|There is little evidence for this claim.
+factor|faktor|Cost is an important factor.
+function|fungsi|The main function of schools is education.
+identify|mengidentifikasi|We need to identify the causes.
+income|pendapatan|Income levels have risen.
+indicate|menunjukkan|The figures indicate a decline.
+individual|individu|Every individual has rights.
+involve|melibatkan|The job involves a lot of travel.
+issue|masalah; isu|Climate change is a serious issue.
+major|utama; besar|Traffic is a major problem.
+method|metode|This method is very effective.
+occur|terjadi|Accidents often occur at night.
+percent|persen|Sales rose by ten percent.
+period|periode|Over the period, prices doubled.
+policy|kebijakan|The government changed its policy.
+principle|prinsip|Equality is an important principle.
+process|proses|The process takes three days.
+require|memerlukan|The job requires experience.
+research|penelitian|Recent research shows this is true.
+respond|merespons|How should governments respond?
+role|peran|Parents play a key role.
+significant|signifikan; penting|There was a significant increase.
+similar|mirip|The two graphs are similar.
+source|sumber|Coal is a major source of energy.
+specific|spesifik|Give a specific example.
+structure|struktur|The essay has a clear structure.
+theory|teori|This theory is widely accepted.
+vary|bervariasi|Prices vary from city to city.`],
+['Academic Word List 2','i',`achieve|mencapai|She achieved her goal.
+affect|memengaruhi|Pollution affects our health.
+aspect|aspek|Consider every aspect of the problem.
+challenge|tantangan|Unemployment is a major challenge.
+community|masyarakat; komunitas|Libraries serve the local community.
+conclude|menyimpulkan|We can conclude that both views have merit.
+consequence|akibat|This could have serious consequences.
+consume|mengonsumsi|We consume too much energy.
+contribute|berkontribusi|Cars contribute to air pollution.
+crucial|sangat penting|Education is crucial for development.
+decline|menurun; penurunan|There was a sharp decline in sales.
+demand|permintaan|Demand for housing is rising.
+decrease|menurun|The number of smokers decreased.
+encourage|mendorong|Governments should encourage recycling.
+ensure|memastikan|We must ensure everyone has access.
+enhance|meningkatkan|Technology can enhance learning.
+expand|memperluas|Cities continue to expand.
+global|global|Climate change is a global problem.
+impact|dampak|Social media has a huge impact.
+implement|menerapkan|The policy was implemented in 2020.
+increase|meningkat|Prices increased steadily.
+maintain|mempertahankan|It is hard to maintain good health.
+obtain|memperoleh|Students can obtain information online.
+outcome|hasil|The outcome was positive.
+potential|potensi|Solar energy has great potential.
+previous|sebelumnya|The previous year was better.
+promote|mempromosikan|The campaign promotes healthy eating.
+proportion|proporsi|A large proportion of people agreed.
+reduce|mengurangi|We should reduce plastic use.
+rely|bergantung|Many people rely on cars.
+resource|sumber daya|Water is a precious resource.
+significantly|secara signifikan|Costs rose significantly.
+solution|solusi|There is no easy solution.
+sufficient|cukup|There is not sufficient evidence.
+sustainable|berkelanjutan|We need sustainable energy.
+tend|cenderung|Young people tend to use social media more.
+trend|tren|There is an upward trend.
+urban|perkotaan|Urban areas are crowded.
+widespread|meluas|The use of smartphones is widespread.
+whereas|sedangkan|Men prefer X, whereas women prefer Y.`],
+['Topik IELTS','i',`pollution|polusi|Air pollution is a serious problem in big cities.
+climate change|perubahan iklim|Climate change affects everyone.
+renewable energy|energi terbarukan|Solar power is a renewable energy source.
+deforestation|penggundulan hutan|Deforestation destroys habitats.
+recycle|mendaur ulang|We should recycle plastic.
+unemployment|pengangguran|Youth unemployment is rising.
+crime rate|tingkat kejahatan|The crime rate has fallen.
+public transport|transportasi umum|Public transport reduces traffic.
+traffic congestion|kemacetan|Traffic congestion wastes time.
+globalisation|globalisasi|Globalisation has changed culture.
+tuition fees|biaya kuliah|Tuition fees are very high.
+curriculum|kurikulum|The curriculum should include life skills.
+academic performance|prestasi akademik|Sleep affects academic performance.
+online learning|pembelajaran daring|Online learning became common.
+social media|media sosial|Social media influences young people.
+privacy|privasi|Technology threatens our privacy.
+artificial intelligence|kecerdasan buatan|Artificial intelligence may replace some jobs.
+healthcare|layanan kesehatan|Healthcare should be free.
+obesity|obesitas|Obesity is linked to fast food.
+life expectancy|angka harapan hidup|Life expectancy has increased.
+ageing population|populasi menua|Japan has an ageing population.
+tourism|pariwisata|Tourism brings money to the region.
+cultural heritage|warisan budaya|We must protect cultural heritage.
+work-life balance|keseimbangan kerja-hidup|Remote work improves work-life balance.
+government funding|dana pemerintah|The arts need government funding.`]
+];
+const VOC=[];DECKS.forEach((d,di)=>d[2].trim().split('\n').forEach(l=>{const[w,m,ex]=l.split('|');VOC.push({w:w.trim(),m:m.trim(),ex:(ex||'').trim(),d:di})}));
+S.cards=S.cards||{};
+const dayNum=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const INT=[0,1,3,7,14,30,60];
+let VS={deck:-1,mode:'en',queue:[],i:0,show:false,done:0,newToday:0};
+const dueCards=deck=>VOC.filter(v=>(deck<0||v.d===deck)&&S.cards[v.w]&&S.cards[v.w].d<=dayNum());
+const newCards=deck=>VOC.filter(v=>(deck<0||v.d===deck)&&!S.cards[v.w]);
+function renderVocab(){
+ const due=dueCards(-1).length,learned=VOC.filter(v=>S.cards[v.w]&&S.cards[v.w].b>=3).length,seen=VOC.filter(v=>S.cards[v.w]).length;
+ $('vocbody').innerHTML=`<div class="grid" style="margin-bottom:16px">${[['Perlu diulang hari ini',due],['Sudah dipelajari',seen+' / '+VOC.length],['Sudah hafal (diulang 3x+)',learned]].map(x=>`<div class="card"><span class="small muted">${x[0]}</span><div class="big" style="font-size:40px">${x[1]}</div></div>`).join('')}</div>
+ <div class="row" style="margin-bottom:12px"><label class="small">Arah latihan <select id="vmode" style="width:auto"><option value="en">Inggris → arti</option><option value="id"${VS.mode==='id'?' selected':''}>Indonesia → ketik Inggris</option></select></label><button class="y" id="vgo">Mulai sesi: ${due} ulangan + kata baru</button></div>
+ <div class="grid">${DECKS.map((d,i)=>{const n=VOC.filter(v=>v.d===i).length,s=VOC.filter(v=>v.d===i&&S.cards[v.w]).length;return`<button class="lesson" data-deck="${i}"><b>${esc(d[0])}</b><span class="muted small">${STAGES.find(x=>x.id===d[1]).name.split(' · ')[0]} · ${n} kata</span><div class="pbar" style="background:var(--line)"><i style="width:${s/n*100}%;background:var(--blue)"></i></div><span class="tag">${s}/${n} dipelajari</span></button>`}).join('')}</div>
+ <p class="notice">Cara kerja: kata yang kamu ingat akan muncul lagi 1, 3, 7, 14, lalu 30 hari kemudian. Kata yang kamu lupa diulang besok. Cukup 10–15 menit sehari.</p>`;
+ $('vmode').onchange=e=>VS.mode=e.target.value;
+ $('vgo').onclick=()=>startVocab(-1);
+ $('vocbody').querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>startVocab(+b.dataset.deck));
+}
+function startVocab(deck){
+ const due=shuf(dueCards(deck)),nw=newCards(deck).slice(0,deck<0?10:15);
+ VS.queue=due.concat(nw);VS.i=0;VS.show=false;VS.done=0;VS.deck=deck;
+ if(!VS.queue.length){$('vocbody').insertAdjacentHTML('afterbegin','<p class="notice">Tidak ada kata untuk diulang sekarang. Pilih kelompok kata lain untuk kata baru.</p>');return}
+ cardView();
+}
+function cardView(){
+ const v=VS.queue[VS.i];
+ if(!v){$('vocbody').innerHTML=`<div class="card" style="text-align:center;padding:40px"><h2>Sesi selesai!</h2><p class="muted">${VS.done} kartu dilatih. Kembali lagi besok untuk ulangan berikutnya.</p><button class="y" id="vback">Kembali ke daftar</button></div>`;$('vback').onclick=renderVocab;return}
+ const st=S.cards[v.w];const isNew=!st;
+ const front=VS.mode==='en'?`<div class="vword">${esc(v.w)}</div>`:`<div class="vword" style="font-size:28px">${esc(v.m)}</div><input id="vin" placeholder="Ketik kata bahasa Inggrisnya" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:420px;margin:10px auto;display:block">`;
+ $('vocbody').innerHTML=`<div class="row" style="justify-content:space-between"><button class="alt" id="vback">← Daftar</button><span class="muted small">${VS.i+1} / ${VS.queue.length}${isNew?' · kata baru':''}</span></div>
+ <div class="card vcard">${front}${tts?`<button class="alt" id="vsay" style="margin-top:8px">▶ Dengar</button>`:''}
+ <div id="vback2" ${VS.show?'':'hidden'}><div class="vmean">${esc(VS.mode==='en'?v.m:v.w)}</div><p class="vex">${esc(v.ex)}</p><p class="small muted">${esc(DECKS[v.d][0])}</p></div>
+ <div class="row" style="justify-content:center;margin-top:16px" id="vbtns">${VS.show?`<button class="alt" data-r="0" style="border-color:var(--red)">Lupa</button><button class="alt" data-r="1">Ragu</button><button data-r="2">Ingat</button>`:`<button class="y" id="vshow">${VS.mode==='en'?'Tampilkan arti':'Cek'}</button>`}</div></div>`;
+ $('vback').onclick=renderVocab;
+ if(tts)$('vsay').onclick=()=>speakLines([['A',v.w+'. '+v.ex]]).catch(()=>{});
+ const sh=$('vshow');
+ if(sh){sh.onclick=()=>{let note='';if(VS.mode==='id'){const ok=norm($('vin').value)===norm(v.w);note=ok?'Benar!':'Jawabanmu: '+($('vin').value||'(kosong)')}VS.show=true;cardView();if(note)$('vback2').insertAdjacentHTML('afterbegin',`<p class="exp ${note==='Benar!'?'r':'w'}">${esc(note)}</p>`)};const vi=$('vin');if(vi){vi.focus();vi.onkeydown=e=>{if(e.key==='Enter')sh.click()}}}
+ $('vbtns').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=+b.dataset.r;const c=S.cards[v.w]||{b:0,d:0};
+  if(r===0){c.b=1;c.d=dayNum()+1;VS.queue.push(v)}else if(r===1){c.b=Math.max(1,c.b);c.d=dayNum()+1}else{c.b=Math.min(INT.length-1,c.b+1);c.d=dayNum()+INT[c.b]}
+  S.cards[v.w]=c;VS.done++;VS.i++;VS.show=false;save();gain(r===2?3:1,false);cardView()};
+}
+/* ===== ulangi kesalahan sebagai kuis ===== */
+function reviewMistakes(){
+ const open=S.mist.filter(m=>!m.ok&&((m.o&&m.a!=null)||(m.acc&&m.acc.length)));
+ if(!open.length){$('mai').innerHTML='<p class="notice">Belum ada kesalahan kuis yang bisa dikerjakan ulang. (Koreksi Writing/Speaking cukup dibaca.)</p>';return}
+ const qs=shuf(open).slice(0,10).map(m=>m.o?{q:m.q,o:m.o,a:m.a,e:m.e,safe:true,src:m.t}:{t:'type',q:m.q,ans:m.acc,e:m.e,safe:true,src:m.t});
+ location.hash='materi';
+ setTimeout(()=>openLesson({id:'review',s:'z',t:'Ulangi kesalahan',sum:'soal yang pernah kamu jawab salah',c:'<p>Soal yang pernah kamu jawab salah. Kalau benar 2 kali berturut-turut, soal itu otomatis ditandai <b>sudah paham</b> di Buku kesalahan.</p>',q:qs}),30);
+}
+
 /* ===== tutor ===== */
 
 let H=[];try{H=JSON.parse(localStorage.getItem('ielts85_chat')||'[]')}catch(e){}
@@ -1149,6 +1687,7 @@ function renderMist(){
  if(doneN)$('mbody').insertAdjacentHTML('beforeend',`<p class="notice">${doneN} kesalahan sudah kamu tandai paham.</p>`);
 }
 $('mbody').onclick=e=>{const b=e.target.closest('[data-ok]');if(!b)return;const m=S.mist.find(x=>!x.ok&&(x.t+'-'+esc(x.ans).slice(0,20))===b.dataset.ok);if(m){m.ok=true;save();renderMist();renderHome()}};
+$('mquiz').onclick=()=>reviewMistakes();
 $('mexplain').onclick=async()=>{
  const open=S.mist.filter(m=>!m.ok).slice(0,25);const box=$('mai'),btn=$('mexplain');
  if(!open.length){box.innerHTML='<p class="notice">Belum ada kesalahan untuk dianalisis.</p>';return}
@@ -1166,11 +1705,11 @@ $('ksave').onclick=()=>{const k=$('kin').value.trim();try{localStorage.setItem('
 $('kdel').onclick=()=>{try{localStorage.removeItem('ielts85_key')}catch(e){}$('kin').value='';$('kmsg').textContent='Key dihapus dari browser ini.'};
 
 /* ===== router ===== */
-const VIEWS=['beranda','materi','latihan','simulasi','video','tutor','kesalahan'];
+const VIEWS=['beranda','materi','latihan','simulasi','kosakata','video','tutor','kesalahan'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'beranda';
  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  [...$('nav').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
- if(v==='beranda')renderHome();if(v==='materi'&&!$('m-list').hidden)renderList();if(v==='latihan')renderL();if(v==='tutor')renderChat();if(v==='simulasi'&&!SIM.on)renderSim();if(v==='kesalahan')renderMist();
+ if(v==='beranda')renderHome();if(v==='materi'&&!$('m-list').hidden)renderList();if(v==='latihan')renderL();if(v==='tutor')renderChat();if(v==='kosakata'&&!VS.queue.length)renderVocab();if(v==='simulasi'&&!SIM.on)renderSim();if(v==='kesalahan')renderMist();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 renderHome();renderList();route();
