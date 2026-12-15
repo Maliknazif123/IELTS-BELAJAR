@@ -96,6 +96,14 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .passage{background:var(--card);border-radius:14px;padding:18px;max-height:420px;overflow-y:auto}
 .notice{font-size:14px;color:var(--mut);margin-top:10px}
 .mist{border-left:4px solid var(--red)}
+.pbar{height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;margin:6px 0}.pbar i{display:block;height:100%;background:var(--yel)}
+.mot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.mot>div{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;color:#dfe4ff}.mot b{display:block;color:#fff;font:800 20px Archivo,sans-serif;margin:2px 0}
+.chip{font:600 14px Inter,sans-serif;background:var(--yel);color:#10142a;padding:6px 10px;border-radius:20px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+.bar[data-go]{cursor:pointer;transition:transform .15s}.bar[data-go]:hover{transform:translateX(4px)}.bar[data-go]:focus-visible{outline:3px solid var(--yel)}
+@media(max-width:600px){.mot{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
 .mic.on{background:var(--red)}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -106,6 +114,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <body>
 <header><div class="wrap">
 <a class="logo" href="#beranda">IELTS <b>8.5</b></a>
+<span class="chip" id="mchip"></span>
 <nav id="nav">
 <a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#latihan">Latihan IELTS</a><a href="#simulasi">Tes simulasi</a><a href="#video">Video</a><a href="#tutor">Tutor</a><a href="#kesalahan">Buku kesalahan</a>
 </nav>
@@ -123,7 +132,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <div><b id="st-acc">–</b>akurasi kuis</div>
 <div><b id="st-mis">0</b>kesalahan untuk diulang</div>
 </div>
-<div class="row"><a class="btn y" href="#materi" style="text-decoration:none;display:inline-flex;align-items:center">Lanjut belajar</a><a class="btn alt" href="#tutor" style="text-decoration:none;display:inline-flex;align-items:center;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Tanya tutor</a></div>
+<div class="mot" id="mot"></div>
+<div class="row"><button class="y" id="cont">Lanjut belajar</button><button class="alt" id="dailyH" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Latihan harian</button></div>
+<p class="small" style="margin:14px 0 0;color:#c9d0ff">Klik salah satu tahap di samping untuk memilih mulai dari mana.</p>
 </div>
 <div class="road" id="road"></div>
 </div></div>
@@ -168,6 +179,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 <div id="m-list">
 <h2>Materi</h2>
 <p class="muted">Urut dari dasar. Tiap materi ada penjelasan, contoh, dan kuis. Tombol "Buat soal baru" membuat latihan tambahan tanpa batas.</p>
+<div class="row"><button class="y" id="dailyM">Latihan harian: 10 soal acak</button><span class="muted small">Soal diambil dari tahap kamu sekarang dan tahap sebelumnya.</span></div>
 <div id="stages"></div>
 </div>
 <div id="m-detail" hidden></div>
@@ -482,6 +494,97 @@ L.find(x=>x.id==='i1').q[1]={q:'L 8.5, R 8.5, W 7.5, S 8 → overall?',o:['7.5',
 /* ===== video ===== */
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const VQ={f1:'belajar present simple dan to be bahasa inggris untuk pemula',f2:'belajar simple past tense bahasa inggris pemula',f3:'articles a an the explained english grammar',f4:'countable and uncountable nouns explained',f5:'present perfect vs past simple explained',m1:'conditionals zero first second third explained',m2:'passive voice explained english grammar',m3:'relative clauses who which that whose where explained',m4:'IELTS linking words cohesion band 7',i1:'IELTS test format computer delivered explained',i2:'IELTS paraphrasing techniques',i3:'IELTS reading true false not given strategy',i4:'IELTS writing task 2 essay structure band 8',i5:'IELTS writing task 1 line graph band 8 overview',i6:'IELTS speaking part 1 2 3 band 8 tips',p1:'IELTS collocations band 8 vocabulary',p2:'advanced grammar inversion cleft sentences IELTS band 8'};
+/* ===== Tahap 0 + soal tambahan ===== */
+STAGES.unshift({id:'z',name:'Tahap 0 · Mulai dari nol',lvl:'Pre-A1 · band 0–3',desc:'Huruf, angka, kata pertama, dan kalimat paling sederhana.'});
+const ZL=[
+{id:'z1',s:'z',t:'Alfabet dan mengeja',sum:'Cara baca huruf A–Z, penting untuk Listening.',
+c:`<p>Di IELTS Listening Part 1, nama dan alamat sering <b>dieja huruf per huruf</b>. Salah satu huruf saja, jawaban dianggap salah.</p>
+<ul><li>A /ei/, E /ii/, I /ai/: sering tertukar oleh orang Indonesia</li><li>G /dʒii/ dan J /dʒei/</li><li>W dibaca "double-u", Y dibaca "wai"</li><li>"Double L" = LL, "double S" = SS</li></ul>
+<div class="ex">"My surname is Bell, B-E-double L." → <b>BELL</b></div>
+<p>Latihan: eja namamu sendiri dalam bahasa Inggris keras-keras setiap hari.</p>`,
+q:[
+{q:'Huruf yang dibaca /ai/ adalah…',o:['A','E','I','Y'],a:2,e:'Huruf <b>I</b> dibaca /ai/ seperti "eye". A dibaca /ei/.'},
+{q:'Huruf yang dibaca /ii/ adalah…',o:['I','E','A','Y'],a:1,e:'Huruf <b>E</b> dibaca /ii/ seperti "see".'},
+{q:'"G" dalam bahasa Inggris dibaca…',o:['/gee/ seperti Indonesia','/dʒii/','/dʒei/','/ei/'],a:1,e:'G = /dʒii/. J = /dʒei/. Dua huruf ini paling sering tertukar.'},
+{q:'"Double-u" adalah huruf…',o:['U','UU','W','V'],a:2,e:'<b>W</b> dibaca "double-u".'},
+{q:'Dieja: "S-M-I-T-H". Nama itu adalah…',o:['Smyth','Smith','Smit','Smeeth'],a:1,e:'S-M-I-T-H = <b>Smith</b>.'},
+{q:'"Double S" artinya…',o:['S dua kali: SS','S dan Z','Huruf S besar','Huruf C'],a:0,e:'"double" = dua kali. Contoh: "Cassie, C-A-double S-I-E".'},
+{q:'Huruf yang dibaca /wai/ adalah…',o:['W','I','Y','E'],a:2,e:'<b>Y</b> dibaca /wai/ seperti "why".'}
+]},
+{id:'z2',s:'z',t:'Angka, tanggal, dan jam',sum:'Muncul di hampir setiap tes Listening.',
+c:`<ul><li><b>13 vs 30</b>: thir<b>teen</b> (tekanan di belakang) vs <b>thir</b>ty (tekanan di depan). Begitu juga 14/40, 15/50, dst.</li><li>Tanggal: the 1st (first), 2nd (second), 3rd (third), 4th (fourth), 21st (twenty-first)</li><li>Jam: 7:30 = half past seven / seven thirty. 7:15 = quarter past seven. 7:45 = quarter to eight.</li><li>Uang: £12.50 = twelve pounds fifty</li><li>Nomor telepon: 0 dibaca "oh" atau "zero", 55 = "double five"</li></ul>`,
+q:[
+{q:'"Fifty" adalah angka…',o:['15','50','5','500'],a:1,e:'fif<b>ty</b> = 50. fif<b>teen</b> = 15.'},
+{q:'"Quarter to nine" adalah jam…',o:['9:15','8:45','9:45','8:15'],a:1,e:'"to" = kurang. Kurang seperempat ke jam 9 = <b>8:45</b>.'},
+{q:'"Half past six" adalah jam…',o:['6:30','5:30','6:50','6:15'],a:0,e:'"past" = lewat. Lewat setengah dari jam 6 = <b>6:30</b>.'},
+{q:'Tanggal 3 ditulis…',o:['3th','3rd','3nd','3st'],a:1,e:'1st, 2nd, <b>3rd</b>, lalu 4th, 5th, …'},
+{q:'"Double seven, oh, two" adalah…',o:['7702','77202','7072','702'],a:0,e:'double seven = 77, oh = 0, two = 2 → <b>7702</b>.'},
+{q:'Mana yang tekanannya di belakang (-TEEN)?',o:['Forty','Fourteen','Ninety','Thirty'],a:1,e:'four<b>TEEN</b> = 14, tekanan di belakang. Angka -ty tekanannya di depan.'},
+{q:'"Twenty-first of March" ditulis…',o:['21 March','20 March','1 March','31 March'],a:0,e:'twenty-first = <b>21st</b>.'}
+]},
+{id:'z3',s:'z',t:'Kalimat pertamaku',sum:'I am, this is, I have, I like.',
+c:`<p>Empat pola ini cukup untuk mulai bicara:</p>
+<ul><li><b>I am</b> + nama/umur/kerja: I am Rina. I am twenty years old. I am a student.</li><li><b>This is</b> + benda/orang: This is my book. This is my sister.</li><li><b>I have</b> + benda: I have a cat. I have two brothers.</li><li><b>I like</b> + kata benda / -ing: I like coffee. I like reading.</li></ul>
+<div class="ex"><span class="bad">I twenty years old.</span><br><span class="good">I am twenty years old.</span><br>Kenapa: kalimat bahasa Inggris wajib punya kata kerja; di sini "am".</div>
+<div class="ex"><span class="bad">I have 20 years.</span><br><span class="good">I am 20 years old.</span><br>Umur pakai "am … years old", bukan "have".</div>`,
+q:[
+{q:'"___ a student."',o:['I','I am','I have','Me'],a:1,e:'Butuh kata kerja: <b>I am</b> a student.'},
+{q:'Cara menyebut umur yang benar:',o:['I have 19 years.','I 19 years old.','I am 19 years old.','I am 19 years.'],a:2,e:'Pola: <b>I am + angka + years old</b>.'},
+{q:'"___ my mother." (memperkenalkan)',o:['This is','These is','This are','It are'],a:0,e:'Satu orang → <b>This is</b>.'},
+{q:'"I ___ two sisters."',o:['am','has','have','having'],a:2,e:'Subjek I → <b>have</b>. "has" untuk he/she/it.'},
+{q:'"I like ___." (hobi)',o:['swim','swimming','swims','to swimming'],a:1,e:'Setelah like, hobi pakai <b>-ing</b>: I like swimming. (I like to swim juga benar.)'},
+{q:'Mana yang benar?',o:['She a teacher.','She is a teacher.','She are a teacher.','She am a teacher.'],a:1,e:'She → <b>is</b>.'},
+{q:'"They ___ my friends."',o:['is','am','are','be'],a:2,e:'They → <b>are</b>.'}
+]},
+{id:'z4',s:'z',t:'Kata-kata dasar sehari-hari',sum:'Hari, bulan, keluarga, warna, tempat.',
+c:`<ul><li><b>Hari</b>: Monday, Tuesday, Wednesday (dibaca "wenz-dei"), Thursday, Friday, Saturday, Sunday</li><li><b>Bulan</b>: January … December. Huruf besar di awal!</li><li><b>Keluarga</b>: parents, siblings, uncle, aunt, cousin, grandparents</li><li><b>Tempat</b>: library, hospital, station, post office, supermarket</li><li><b>Preposisi waktu</b>: <b>on</b> Monday, <b>in</b> July / in 2026, <b>at</b> 7 o'clock</li></ul>
+<p>Target awal: 1000 kata paling umum. Hafalkan 15–20 kata per hari dan pakai dalam kalimat.</p>`,
+q:[
+{q:'Hari setelah Tuesday:',o:['Thursday','Wednesday','Monday','Friday'],a:1,e:'Monday → Tuesday → <b>Wednesday</b>.'},
+{q:'"Anak dari paman/bibi" dalam bahasa Inggris:',o:['nephew','cousin','sibling','niece'],a:1,e:'<b>cousin</b> = sepupu. sibling = saudara kandung.'},
+{q:'"I was born ___ May."',o:['on','at','in','to'],a:2,e:'Bulan pakai <b>in</b>.'},
+{q:'"See you ___ Friday."',o:['in','on','at','by'],a:1,e:'Hari pakai <b>on</b>.'},
+{q:'"The class starts ___ 8 a.m."',o:['in','on','at','for'],a:2,e:'Jam pakai <b>at</b>.'},
+{q:'Tempat meminjam buku:',o:['library','bookstore','laboratory','liberty'],a:0,e:'<b>library</b> = perpustakaan. bookstore = toko buku.'},
+{q:'Penulisan yang benar:',o:['january','January','JANuary','Januari'],a:1,e:'Nama bulan dan hari selalu diawali <b>huruf besar</b>, dan ejaannya harus tepat: January, bukan Januari. Di IELTS, ejaan salah berarti jawaban salah.'}
+]},
+{id:'z5',s:'z',t:'Kata tanya: what, where, when…',sum:'Memahami pertanyaan examiner.',
+c:`<ul><li><b>What</b> = apa · <b>Where</b> = di mana · <b>When</b> = kapan</li><li><b>Who</b> = siapa · <b>Why</b> = kenapa · <b>Which</b> = yang mana</li><li><b>How</b> = bagaimana · How many (berapa, bisa dihitung) · How much (berapa, uang/tak terhitung) · How often (seberapa sering) · How long (berapa lama)</li></ul>
+<p>Pola: kata tanya + do/does/is/are + subjek + kata kerja.</p>
+<div class="ex"><span class="bad">Where you live?</span><br><span class="good">Where do you live?</span></div>`,
+q:[
+{q:'"___ do you live?" — "In Surabaya."',o:['What','Where','When','Who'],a:1,e:'Jawabannya tempat → <b>Where</b>.'},
+{q:'"___ often do you exercise?" — "Twice a week."',o:['What','How','Which','When'],a:1,e:'<b>How often</b> = seberapa sering.'},
+{q:'"How ___ does it cost?"',o:['many','much','long','often'],a:1,e:'Harga/uang → <b>How much</b>.'},
+{q:'"___ is your favourite teacher?" — "Mr Budi."',o:['Who','What','Where','Why'],a:0,e:'Jawabannya orang → <b>Who</b>.'},
+{q:'Pertanyaan yang benar:',o:['What you do?','What do you do?','What you are do?','What does you do?'],a:1,e:'what + <b>do</b> + you + do. "What do you do?" = Apa pekerjaanmu? (sering di Speaking Part 1)'},
+{q:'"___ did you choose this major?" — "Because I love science."',o:['Why','How','When','Which'],a:0,e:'Jawabannya alasan (because) → <b>Why</b>.'},
+{q:'"How ___ brothers do you have?"',o:['much','many','long','old'],a:1,e:'brothers bisa dihitung → <b>How many</b>.'}
+]}
+];
+L.unshift(...ZL);
+const EXQ={
+f1:[{q:'"Water ___ at 100°C."',o:['boil','boils','is boil','boiling'],a:1,e:'Fakta umum + subjek tunggal → <b>boils</b>.'},{q:'"We ___ happy today."',o:['is','am','are','be'],a:2,e:'We → <b>are</b>.'},{q:'"My parents ___ in a village."',o:['lives','live','is live','living'],a:1,e:'parents jamak → <b>live</b> tanpa -s.'}],
+f2:[{q:'"She ___ at home last night."',o:['is','was','were','has been'],a:1,e:'last night + she → <b>was</b>.'},{q:'"We ___ the film yesterday."',o:['see','seen','saw','seed'],a:2,e:'see → <b>saw</b> → seen.'},{q:'"Where ___ you go last weekend?"',o:['do','did','does','was'],a:1,e:'Pertanyaan masa lalu → <b>did</b>.'}],
+f3:[{q:'"___ moon goes around the Earth."',o:['A','The','An','–'],a:1,e:'Satu-satunya → <b>The</b> moon.'},{q:'"She wants to be ___ engineer."',o:['a','an','the','–'],a:1,e:'engineer diawali bunyi vokal → <b>an</b>.'},{q:'"I play ___ guitar."',o:['a','–','the','an'],a:2,e:'Alat musik → <b>the</b> guitar. (Olahraga tanpa article: play football.)'}],
+f4:[{q:'"How ___ money do you need?"',o:['many','much','few','number'],a:1,e:'money uncountable → <b>much</b>.'},{q:'"We bought new ___."',o:['furnitures','furniture','a furniture','furnitures pieces'],a:1,e:'furniture uncountable → <b>furniture</b>.'},{q:'"There ___ a lot of traffic today."',o:['are','is','were','have'],a:1,e:'traffic uncountable → <b>is</b>.'}],
+f5:[{q:'"I ___ my homework. Look!"',o:['finished','have finished','finish','am finish'],a:1,e:'Hasilnya terlihat sekarang → <b>have finished</b>.'},{q:'"How long ___ you known her?"',o:['did','do','have','are'],a:2,e:'How long + sampai sekarang → <b>have</b> you known.'},{q:'"When ___ you arrive?"',o:['have','did','has','do'],a:1,e:'When menanyakan waktu spesifik → past simple <b>did</b>.'}],
+m1:[{q:'"If you mix red and blue, you ___ purple."',o:['get','will got','would get','got'],a:0,e:'Fakta (zero conditional) → <b>get</b>.'},{q:'"I would buy a house if I ___ rich."',o:['am','were','will be','had been'],a:1,e:'Second conditional → <b>were</b>.'},{q:'"Unless you study, you ___ fail."',o:['would','will','had','did'],a:1,e:'unless = if not, first conditional → <b>will</b>.'}],
+m2:[{q:'"English ___ all over the world."',o:['speaks','is spoken','is speak','spoken'],a:1,e:'Passive present → <b>is spoken</b>.'},{q:'"The results ___ next week."',o:['will announce','will be announced','are announce','announced'],a:1,e:'Future passive → <b>will be announced</b>.'},{q:'"The car is ___ now." (sedang diperbaiki)',o:['repairing','being repaired','repaired being','repair'],a:1,e:'Present continuous passive → <b>being repaired</b>.'}],
+m3:[{q:'"The book ___ I read was boring."',o:['who','which','whose','where'],a:1,e:'Benda → <b>which</b> (atau that).'},{q:'"That\'s the girl ___ won the prize."',o:['which','who','whom','whose'],a:1,e:'Orang sebagai subjek → <b>who</b>.'},{q:'"2020 was the year ___ everything changed."',o:['which','when','where','who'],a:1,e:'Waktu → <b>when</b>.'}],
+m4:[{q:'"She was tired. ___, she kept working."',o:['Therefore','Nevertheless','Because','So'],a:1,e:'Kontras → <b>Nevertheless</b>.'},{q:'"Many countries, ___ Japan and Korea, have ageing populations."',o:['for instance','such as','for example,','like as'],a:1,e:'Contoh sebelum kata benda tanpa koma → <b>such as</b>.'},{q:'"___, cities offer more jobs." (menambah poin)',o:['However','In addition','Whereas','Although'],a:1,e:'Menambah → <b>In addition</b>.'}],
+i1:[{q:'Berapa soal di Listening?',o:['30','40','50','60'],a:1,e:'Listening dan Reading masing-masing <b>40 soal</b>.'},{q:'Writing Task 1 minimal…',o:['100 kata','150 kata','200 kata','250 kata'],a:1,e:'Task 1 minimal <b>150 kata</b>.'},{q:'Sejak pertengahan 2026, tes IELTS…',o:['hanya di kertas','semua di komputer','hanya online dari rumah','tanpa Speaking'],a:1,e:'Paper-based dihentikan; semua tes <b>di komputer</b>.'}],
+i2:[{q:'Paraphrase "people are living longer":',o:['life expectancy is increasing','people live long','long people living','people are longer'],a:0,e:'<b>life expectancy is increasing</b>: ganti kata dan struktur, makna sama.'},{q:'Sinonim "children" yang akademik:',o:['kids','youngsters','babies','teens'],a:1,e:'<b>youngsters</b> atau young people. "kids" informal.'},{q:'"Due to" bisa diganti…',o:['because of','because','so','although'],a:0,e:'Keduanya + kata benda: <b>because of</b>.'}],
+i3:[{q:'Teks: "The museum is open daily." Soal: "The museum opens on Sundays."',o:['True','False','Not Given'],a:0,e:'daily = setiap hari, termasuk Minggu → <b>True</b>.'},{q:'Teks: "Prices rarely change." Soal: "Prices change frequently."',o:['True','False','Not Given'],a:1,e:'rarely ≠ frequently → <b>False</b>.'},{q:'Teks: "The author grew up in Kenya." Soal: "The author speaks Swahili."',o:['True','False','Not Given'],a:2,e:'Tumbuh di Kenya tidak berarti pasti bisa Swahili, dan teks tidak menyebut → <b>Not Given</b>.'}],
+i4:[{q:'"To what extent do you agree?" artinya…',o:['Jelaskan dua sisi saja','Nyatakan seberapa setuju + alasan','Beri solusi','Ceritakan pengalaman'],a:1,e:'Opinion essay: nyatakan <b>posisi yang jelas</b> dan pertahankan.'},{q:'Kesimpulan sebaiknya…',o:['Menambah ide baru','Mengulang posisi dengan kata lain','Kosong','Bertanya ke pembaca'],a:1,e:'Kesimpulan <b>merangkum posisi</b>, tidak menambah ide baru.'},{q:'Contoh dalam esai sebaiknya…',o:['Data palsu yang sangat spesifik','Contoh umum yang masuk akal','Tidak perlu','Kutipan panjang'],a:1,e:'Contoh <b>umum dan logis</b> sudah cukup; tidak perlu statistik.'}],
+i5:[{q:'"The figure doubled" artinya…',o:['naik 2 kali lipat','turun setengah','naik 2%','tetap'],a:0,e:'doubled = <b>menjadi dua kali lipat</b>.'},{q:'"Remained ___ at 20%."',o:['stable','stably','stability','stabled'],a:0,e:'remain + adjective → <b>stable</b>.'},{q:'Proses (diagram) paling banyak memakai…',o:['Passive voice','Conditional','Opini','Future'],a:0,e:'Diagram proses → <b>passive voice</b> (is heated, is collected).'}],
+i6:[{q:'Part 1 jawaban ideal panjangnya…',o:['1 kata','2–3 kalimat','2 menit','1 paragraf panjang'],a:1,e:'Part 1: <b>2–3 kalimat</b> yang natural.'},{q:'Kalimat pembuka Part 3 yang natural:',o:['I don\'t know.','That\'s a tricky question, but I\'d say…','Next question please.','Yes.'],a:1,e:'Memberi waktu berpikir sambil tetap lancar.'},{q:'Pronunciation dinilai dari…',o:['Aksen British','Kejelasan dan intonasi','Kecepatan','Volume suara'],a:1,e:'Bukan aksen, tapi <b>mudah dipahami</b>, intonasi, dan penekanan kata.'}],
+p1:[{q:'"Governments should ___ the gap between rich and poor."',o:['close','bridge','make','fill up'],a:1,e:'Collocation: <b>bridge the gap</b> (narrow the gap juga benar).'},{q:'"This policy could have ___ consequences."',o:['far-reaching','far-going','long-reach','wide-going'],a:0,e:'<b>far-reaching consequences</b>.'},{q:'"Air pollution ___ a serious threat to health."',o:['makes','poses','does','gives'],a:1,e:'<b>pose a threat</b>.'}],
+p2:[{q:'"Only by investing in education ___ poverty."',o:['we can reduce','can we reduce','we reduce','reduce we'],a:1,e:'Inversion setelah "Only by…" → <b>can we reduce</b>.'},{q:'"It is the cost ___ concerns most people."',o:['what','that','who','where'],a:1,e:'Cleft "It is … that".'},{q:'"Had I known, I ___ earlier."',o:['would come','would have come','will come','came'],a:1,e:'Inversion third conditional: Had I known = If I had known → <b>would have come</b>.'}]
+};
+L.forEach(l=>{if(EXQ[l.id])l.q=l.q.concat(EXQ[l.id])});
+Object.assign(VQ,{z1:'english alphabet pronunciation spelling for IELTS listening',z2:'IELTS listening numbers dates times practice',z3:'belajar bahasa inggris dari nol perkenalan diri',z4:'kosakata bahasa inggris dasar hari bulan keluarga',z5:'belajar WH questions bahasa inggris pemula'});
+VQ.daily='english grammar practice for beginners';
 const VIDS=[
 ['Resmi dan gratis',[['British Council: video persiapan IELTS','https://takeielts.britishcouncil.org/en-gb/prepare/ielts-preparation-materials/videos','Video resmi dari penyelenggara tes.'],['Contoh tes IELTS di komputer','https://www.youtube.com/results?search_query=computer+delivered+IELTS+familiarisation+test','Biasakan diri dengan tampilan layar tes komputer.'],['Contoh Speaking test asli (band 8–9)','https://www.youtube.com/results?search_query=IELTS+speaking+test+band+9+full+official','Dengarkan seperti apa jawaban band tinggi.']]],
 ['Dasar bahasa Inggris (bahasa Indonesia)',[['Grammar dasar untuk pemula','https://www.youtube.com/results?search_query=belajar+grammar+bahasa+inggris+dari+nol+untuk+pemula','Tenses, article, struktur kalimat.'],['Pronunciation untuk orang Indonesia','https://www.youtube.com/results?search_query=belajar+pronunciation+bahasa+inggris+orang+indonesia','Bunyi th, v, ending -ed dan -s.'],['Kosakata harian','https://www.youtube.com/results?search_query=kosakata+bahasa+inggris+sehari-hari+pemula','Mulai dari 1000 kata paling umum.']]],
@@ -490,9 +593,34 @@ const VIDS=[
 ];
 $('vidbody').innerHTML=VIDS.map(g=>`<h3 style="margin-top:28px">${g[0]}</h3><div class="grid">${g[1].map(v=>`<a class="card" href="${v[1]}" target="_blank" rel="noopener" style="text-decoration:none;display:block"><b>▶ ${v[0]}</b><p class="small muted" style="margin:6px 0 0">${v[2]}</p></a>`).join('')}</div>`).join('')+`<h3 style="margin-top:28px">Video per materi</h3><div class="grid">${L.map(l=>`<a class="card" href="${yt(VQ[l.id])}" target="_blank" rel="noopener" style="text-decoration:none;display:block"><b>▶ ${l.t}</b><p class="small muted" style="margin:6px 0 0">${STAGES.find(s=>s.id===l.s).name}</p></a>`).join('')}</div><p class="notice">Buku resmi Cambridge IELTS 1–19 (dengan audio) tetap sumber latihan terbaik untuk tes penuh.</p>`;
 
+/* ===== motivasi: XP, streak, target harian ===== */
+const dkey=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+S.xp=S.xp||0;S.days=S.days||{};
+const GOAL=20;
+const LEVELS=['Pemula','Penjelajah','Pembelajar','Rajin','Mahir','Tangguh','Ahli','Calon 8.5','Juara IELTS'];
+const lvlOf=xp=>{const n=Math.floor(Math.sqrt(xp/50));return{n:n+1,name:LEVELS[Math.min(n,LEVELS.length-1)],cur:50*n*n,next:50*(n+1)*(n+1)}};
+function streak(){let d=new Date(),c=0;if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){c++;d.setDate(d.getDate()-1)}return c}
+let toastT=null;
+function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600)}
+function gain(xp,answered){
+ const before=lvlOf(S.xp).n;S.xp+=xp;
+ if(answered){const k=dkey();const was=S.days[k]||0;S.days[k]=was+1;if(was+1===GOAL)setTimeout(()=>toast('Target harian tercapai! Streak '+streak()+' hari'),900)}
+ const after=lvlOf(S.xp);toast(after.n>before?'Naik level! Level '+after.n+' · '+after.name:'+'+xp+' XP');
+ save();renderMot();
+}
+function renderMot(){
+ const L0=lvlOf(S.xp),st=streak(),td=S.days[dkey()]||0;
+ const chip=$('mchip');if(chip)chip.textContent='Streak '+st+' · '+S.xp+' XP';
+ const m=$('mot');if(!m)return;
+ m.innerHTML=`<div><span class="small">Level ${L0.n}</span><b>${L0.name}</b><div class="pbar"><i style="width:${Math.min(100,(S.xp-L0.cur)/(L0.next-L0.cur)*100)}%"></i></div><span class="small">${S.xp} / ${L0.next} XP</span></div>
+ <div><span class="small">Streak</span><b>${st} hari</b><span class="small">${st?'Jangan putus, belajar lagi besok!':'Jawab 1 soal hari ini untuk mulai streak'}</span></div>
+ <div><span class="small">Target hari ini</span><b>${Math.min(td,GOAL)}/${GOAL} soal</b><div class="pbar"><i style="width:${Math.min(100,td/GOAL*100)}%"></i></div></div>`;
+}
+
 /* ===== home ===== */
 const WEEKS=[
-['Minggu 1–4','Tahap 1 Fondasi: tenses dasar, article, countable. 15 kata baru per hari. Dengarkan podcast pemula 15 menit.'],
+['Minggu 1–2','Tahap 0 Mulai dari nol: alfabet, angka, kalimat pertama, kata tanya. Latihan harian tiap hari untuk menjaga streak.'],
+['Minggu 3–4','Tahap 1 Fondasi: tenses dasar, article, countable. 15 kata baru per hari. Dengarkan podcast pemula 15 menit.'],
 ['Minggu 5–8','Tahap 2 Menengah: conditional, passive, relative clause, linking words. Mulai tulis paragraf 100 kata dan cek di Tutor.'],
 ['Minggu 9–12','Tahap 3: format IELTS, paraphrasing, Reading T/F/NG, Listening. Mulai Writing Task 1 dan 2 seminggu 2 kali.'],
 ['Minggu 13–16','Latihan per skill tiap hari. Speaking 3 bagian dengan rekam suara. Catat semua kesalahan di Buku kesalahan.'],
@@ -510,26 +638,46 @@ const avg=v.reduce((a,b)=>a+ +b,0)/4;const r=Math.floor(avg*4+1e-9)/4;let o=Math
 $('cOut').textContent=o;$('cNote').textContent='rata-rata '+avg.toFixed(3)+(o>=8.5?' · target tercapai':' · kurang '+(8.5-o)+' dari 8.5')}
 calc();
 
+function curStage(){if(S.focus&&STAGES.some(x=>x.id===S.focus))return S.focus;const st=STAGES.find(st=>L.filter(l=>l.s===st.id).some(l=>!S.done[l.id]));return st?st.id:'p'}
 function renderHome(){
- const done=Object.keys(S.done).length;
+ const done=Object.keys(S.done).filter(k=>L.some(l=>l.id===k)).length;
  $('st-done').textContent=done+'/'+L.length;
  $('st-acc').textContent=S.total?Math.round(S.right/S.total*100)+'%':'–';
  $('st-mis').textContent=S.mist.filter(m=>!m.ok).length;
- let cur=STAGES.findIndex(st=>L.filter(l=>l.s===st.id).some(l=>!S.done[l.id]));if(cur<0)cur=3;
- const rows=[{lab:'Band 0',n:'Mulai dari nol',sub:'Kamu di sini',pct:100,start:true}].concat(STAGES.map((st,i)=>{const ls=L.filter(l=>l.s===st.id);const d=ls.filter(l=>S.done[l.id]).length;return{lab:st.lvl.split('· band ')[1],n:st.name.split('· ')[1],sub:d+'/'+ls.length+' materi',pct:d/ls.length*100,cur:i===cur}}));
- rows.push({lab:'Band 8.5',n:'Target kamu',sub:'C1+ · siap kuliah di luar negeri',pct:0});
- $('road').innerHTML=rows.reverse().map(r=>`<div class="step"><div class="lab">${r.lab}</div><div class="bar${r.cur?' cur':''}"><div class="fill" style="width:${r.pct}%"></div><span>${r.n}<small>${r.sub}</small></span></div></div>`).join('');
+ const cs=curStage();
+ const rows=STAGES.map(st=>{const ls=L.filter(l=>l.s===st.id);const d=ls.filter(l=>S.done[l.id]).length;return{go:st.id,lab:st.lvl.split('· band ')[1],n:st.name.split('· ')[1],sub:(st.id===cs?'Kamu di sini · ':'')+d+'/'+ls.length+' materi',pct:d/ls.length*100,cur:st.id===cs}});
+ rows.push({go:'sim',lab:'Band 8.5',n:'Target kamu',sub:'Uji dengan tes simulasi',pct:0});
+ $('road').innerHTML=rows.reverse().map(r=>`<div class="step"><div class="lab">${r.lab}</div><div class="bar${r.cur?' cur':''}" data-go="${r.go}" role="button" tabindex="0"><div class="fill" style="width:${r.pct}%"></div><span>${r.n}<small>${r.sub}</small></span></div></div>`).join('');
+ renderMot();
 }
+function goStage(id){
+ if(id==='sim'){location.hash='simulasi';return}
+ S.focus=id;save();renderHome();
+ location.hash='materi';$('m-detail').hidden=true;$('m-list').hidden=false;renderList();
+ setTimeout(()=>{const e=$('st-'+id);if(e)e.scrollIntoView({behavior:'smooth'})},60);
+}
+$('road').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStage(b.dataset.go)});
+$('road').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('[data-go]');if(b){e.preventDefault();goStage(b.dataset.go)}}});
+function nextLesson(){const order=STAGES.map(x=>x.id);const from=order.indexOf(curStage());for(let k=from;k<order.length;k++){const l=L.find(l=>l.s===order[k]&&!S.done[l.id]);if(l)return l}return L.find(l=>!S.done[l.id])||L[0]}
+function daily(){
+ const order=STAGES.map(x=>x.id);const upto=order.indexOf(curStage());
+ const pool=[];L.filter(l=>order.indexOf(l.s)<=upto).forEach(l=>l.q.forEach(q=>pool.push(q)));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ location.hash='materi';
+ setTimeout(()=>openLesson({id:'daily',s:curStage(),t:'Latihan harian',sum:'soal campuran dari materi yang sudah kamu pelajari',c:'<p>10 soal acak dari tahap kamu sekarang dan sebelumnya. Kerjakan setiap hari untuk menjaga streak. Setiap jawaban benar +10 XP, selesai semua +30 XP.</p>',q:pool.slice(0,10)}),30);
+}
+$('cont').onclick=()=>{const l=nextLesson();location.hash='materi';setTimeout(()=>openLesson(l.id),30)};
+$('dailyH').onclick=daily;$('dailyM').onclick=daily;
 
 /* ===== materi ===== */
 function renderList(){
- $('stages').innerHTML=STAGES.map(st=>`<div class="stage-h"><h3 style="margin:0">${st.name}</h3><span>${st.lvl}</span></div><p class="muted small">${st.desc}</p><div class="grid">${L.filter(l=>l.s===st.id).map(l=>`<button class="lesson${S.done[l.id]?' done':''}" data-l="${l.id}"><b>${l.t}</b><span class="muted small">${l.sum}</span><br><span class="tag">${S.done[l.id]?'Selesai · '+S.done[l.id]+'/'+l.q.length+' benar':l.q.length+' soal'}</span></button>`).join('')}</div>`).join('');
+ $('stages').innerHTML=STAGES.map(st=>`<div class="stage-h" id="st-${st.id}"><h3 style="margin:0">${st.name}</h3><span>${st.lvl}</span></div><p class="muted small">${st.desc}</p><div class="grid">${L.filter(l=>l.s===st.id).map(l=>`<button class="lesson${S.done[l.id]?' done':''}" data-l="${l.id}"><b>${l.t}</b><span class="muted small">${l.sum}</span><br><span class="tag">${S.done[l.id]?'Selesai · '+S.done[l.id]+'/'+l.q.length+' benar':l.q.length+' soal'}</span></button>`).join('')}</div>`).join('');
 }
 $('stages').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openLesson(b.dataset.l)};
 function quizHTML(qs,pre){return qs.map((q,i)=>`<div class="q" data-qi="${i}"><p>${i+1}. ${q.safe?esc(q.q):q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-pre="${pre}" data-i="${i}" data-j="${j}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div><div class="expbox"></div></div>`).join('')}
 let cur=null,extra=[];
 function openLesson(id){
- const l=L.find(x=>x.id===id);cur={l,score:0,ans:0};extra=[];
+ const l=typeof id==='object'?id:L.find(x=>x.id===id);cur={l,score:0,ans:0};extra=[];
  $('m-list').hidden=true;const d=$('m-detail');d.hidden=false;
  d.innerHTML=`<button class="alt" id="back">← Semua materi</button>
  <div class="content"><p class="muted small" style="margin-top:20px">${STAGES.find(s=>s.id===l.s).name}</p><h2>${l.t}</h2>${l.c}
@@ -550,8 +698,8 @@ $('m-detail').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!
  box.querySelector('.expbox').innerHTML=`<div class="exp ${ok?'r':'w'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${ok?'':'Jawaban kamu: <i>'+esc(q.o[j])+'</i>. Yang benar: <b>'+esc(q.o[q.a])+'</b>.<br>'}${ex}</div>`;
  S.total++;if(ok)S.right++;else S.mist.unshift({t:Date.now(),l:cur.l.t,q:q.safe?q.q:q.q.replace(/<[^>]+>/g,''),you:q.o[j],ans:q.o[q.a],e:q.e.replace(/<[^>]+>/g,''),ok:false});
  if(S.mist.length>300)S.mist.length=300;
- if(b.dataset.pre==='base'){cur.ans++;if(ok)cur.score++;if(cur.ans===cur.l.q.length){S.done[cur.l.id]=cur.score;$('qres').textContent='Skor: '+cur.score+'/'+cur.l.q.length+(cur.score===cur.l.q.length?'. Sempurna!':'. Kesalahanmu sudah masuk Buku kesalahan.')}}
- save();renderHome();
+ let bonus=0;if(b.dataset.pre==='base'){cur.ans++;if(ok)cur.score++;if(cur.ans===cur.l.q.length){if(cur.l.id!=='daily')S.done[cur.l.id]=Math.max(S.done[cur.l.id]||0,cur.score);bonus=30;$('qres').textContent='Skor: '+cur.score+'/'+cur.l.q.length+(cur.score===cur.l.q.length?'. Sempurna! +30 XP bonus.':'. +30 XP bonus. Kesalahanmu sudah masuk Buku kesalahan.')}}
+ save();gain((ok?10:2)+bonus,true);renderHome();
 });
 async function genQuiz(){
  const btn=$('gen'),box=$('genbox');btn.disabled=true;btn.textContent='Membuat soal…';
@@ -702,7 +850,7 @@ $('lbody').addEventListener('click',e=>{
  if(t.closest('[data-stop]')&&tts){tts.stop();return}
  const tr=t.closest('[data-tr]');if(tr){const d=$('tr'+tr.dataset.tr);d.hidden=!d.hidden;tr.textContent=d.hidden?'Tampilkan transkrip':'Sembunyikan transkrip'}
 });
-function logP(ok,q,you,ans,p){S.total++;if(ok)S.right++;else{S.mist.unshift({t:Date.now(),l:(p[0]==='l'?'Listening':'Reading')+' latihan',q:q.q,you:String(you),ans:String(ans),e:q.e,ok:false});if(S.mist.length>300)S.mist.length=300}save();renderHome()}
+function logP(ok,q,you,ans,p){gain(ok?10:2,true);S.total++;if(ok)S.right++;else{S.mist.unshift({t:Date.now(),l:(p[0]==='l'?'Listening':'Reading')+' latihan',q:q.q,you:String(you),ans:String(ans),e:q.e,ok:false});if(S.mist.length>300)S.mist.length=300}save();renderHome()}
 async function genReading(){
  const btn=$('genR'),box=$('genRbox');btn.disabled=true;btn.textContent='Membuat passage…';
  try{
@@ -731,7 +879,7 @@ async function gradeWriting(){
  btn.disabled=true;btn.textContent='Menilai… (± 30 detik)';box.innerHTML='';
  try{
   const r=await askJSON(`${TUTOR}\n\nNilai esai IELTS Writing berikut secara jujur dan ketat seperti examiner resmi, memakai band descriptors publik IELTS. ${t1?'Ini Task 1 Academic (kriteria TA = Task Achievement).':'Kriteria TR = Task Response.'} Perhatikan jumlah kata (Task 1 min 150, Task 2 min 250). Band per kriteria 0–9 kelipatan 0.5. Overall = rata-rata 4 kriteria dibulatkan ke bawah ke 0.5 terdekat.\n\nSOAL:\n${prompt}\n\nESAI:\n${essay}\n\nBalas JSON saja: {"bands":{"TR":0,"CC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"2-3 kalimat bahasa Indonesia tentang kekuatan dan kelemahan utama","kesalahan":[{"asli":"kutipan persis dari esai","perbaikan":"versi benar","penjelasan":"alasan dalam bahasa Indonesia"}],"saran":["langkah konkret bahasa Indonesia"],"kosakata":["frasa/collocation bahasa Inggris yang cocok + arti"],"contoh":"satu paragraf yang ditulis ulang ke level band 8-9"}. Cantumkan sampai 10 kesalahan terpenting.`,{modelTier:'complex'});
-  box.innerHTML=`<div class="ai">${critHTML(r,[['TR',t1?'Task Achievement':'Task Response'],['CC','Coherence & Cohesion'],['LR','Lexical Resource'],['GRA','Grammar']])}${feedbackHTML(r)}<p class="notice">Perkiraan AI untuk latihan, bukan skor resmi.</p></div>`;
+  gain(25,true);box.innerHTML=`<div class="ai">${critHTML(r,[['TR',t1?'Task Achievement':'Task Response'],['CC','Coherence & Cohesion'],['LR','Lexical Resource'],['GRA','Grammar']])}${feedbackHTML(r)}<p class="notice">Perkiraan AI untuk latihan, bukan skor resmi.</p></div>`;
   (r.kesalahan||[]).slice(0,10).forEach(x=>S.mist.unshift({t:Date.now(),l:'Writing',q:String(x.asli||''),you:String(x.asli||''),ans:String(x.perbaikan||''),e:String(x.penjelasan||''),ok:false}));save();renderHome();
  }catch(e){box.innerHTML=`<p class="notice">${esc(errMsg(e))}</p>`}
  btn.disabled=false;btn.textContent='Nilai esaiku';
@@ -846,7 +994,7 @@ async function simFinish(){
  const WB=num(W.overall),SB=num(Sx.overall);
  const O=WB!=null&&SB!=null?roundOverall((LB+RB+WB+SB)/4):null;
  [W,Sx].forEach((r,k)=>(r.kesalahan||[]).slice(0,8).forEach((x,i)=>S.mist.unshift({t:Date.now()+100+k*10+i,l:'Simulasi '+(k?'Speaking':'Writing'),q:String(x.asli||''),you:String(x.asli||''),ans:String(x.perbaikan||''),e:String(x.penjelasan||''),ok:false})));
- S.total+=L.n+R.n;S.right+=L.c+R.c;if(S.mist.length>300)S.mist.length=300;save();
+ S.total+=L.n+R.n;S.right+=L.c+R.c;S.xp+=50+(L.c+R.c)*5;S.days[dkey()]=(S.days[dkey()]||0)+L.n+R.n;if(S.mist.length>300)S.mist.length=300;save();
  if(O!=null){SH.unshift({t:Date.now(),L:LB,R:RB,W:WB,S:SB,O});try{localStorage.setItem('ielts85_sim',JSON.stringify(SH.slice(0,50)))}catch(e){}}
  SIM.on=false;
  const weakest=[['Listening',LB],['Reading',RB],['Writing',WB],['Speaking',SB]].filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1])[0];
