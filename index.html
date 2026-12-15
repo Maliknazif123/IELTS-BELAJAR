@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS 8.5 dari nol</title>
+<meta name="claude:search" content="Web belajar IELTS pribadi dari nol sampai band 8.5, dengan materi grammar dan kosakata bahasa Inggris, kuis yang menjelaskan kesalahan dalam bahasa Indonesia, latihan Reading, Listening, Writing dan Speaking, serta tutor AI. Tampilan biru terang dengan kuning, peta perjalanan level, buku kesalahan, dan kalkulator band. Mirip aplikasi kursus bahasa atau platform persiapan tes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1028);--ink:light-dark(#10142a,#eef0fb);--mut:light-dark(#4b5170,#a9afcf);
+--blue:light-dark(#2040ff,#2a44e8);--blue2:light-dark(#e9edff,#161d45);--yel:#ffd23f;--red:light-dark(#d62839,#ff6b78);--ok:light-dark(#0f7a4a,#4fd69a);
+--card:light-dark(#f5f6fb,#131939);--line:light-dark(#dcdfee,#262e5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:clamp(26px,4vw,36px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em}a{color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;background:var(--blue2);padding:1px 5px;border-radius:4px}
+html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 19px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{background:var(--yel);color:#10142a;padding:2px 8px;border-radius:6px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;color:var(--mut)}
+nav a.on{background:var(--blue);color:#fff}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.y{background:var(--yel);color:#10142a}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+textarea,input,select{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+section.view{display:none}section.view.on{display:block}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;padding-block:44px;align-items:center}
+.hero p{color:#dfe4ff;font-size:17px;max-width:34em}
+.hero .stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
+.hero .stats div{font-size:14px;color:#c9d0ff}.hero .stats b{display:block;font:800 34px Archivo,sans-serif;color:#fff}
+.road{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center}
+.step .lab{font:700 14px Archivo,sans-serif;color:#dfe4ff;text-align:right}
+.bar{background:rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.22)}
+.bar.cur{background:var(--yel);color:#10142a}.bar.cur .fill{background:rgba(0,0,0,.08)}
+.bar span{position:relative;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.bar small{font-weight:500;opacity:.85}
+.band{padding-block:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-bottom:6px}
+.muted{color:var(--mut)}.small{font-size:14px}
+.weeks{display:grid;gap:6px}
+.wk{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wk b{font-family:Archivo,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mut)}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.big{font:800 52px Archivo,sans-serif;color:var(--blue)}
+.yband{background:var(--yel);color:#10142a}.yband .muted{color:#4a4320}
+.stage-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 12px}
+.stage-h span{font-weight:600;color:var(--mut)}
+.lesson{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;display:block;width:100%;font-weight:500}
+.lesson b{display:block;font:700 17px Archivo,sans-serif;margin-bottom:4px}
+.lesson .tag{display:inline-block;font-size:13px;margin-top:8px;padding:2px 8px;border-radius:20px;background:var(--blue2)}
+.lesson.done .tag{background:var(--ok);color:#fff}
+.content{max-width:760px}
+.content ul{padding-left:1.2em}.content li{margin:.3em 0}
+.ex{border-left:4px solid var(--blue);background:var(--blue2);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.ex .bad{color:var(--red);text-decoration:line-through}.ex .good{color:var(--ok);font-weight:600}
+.q{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px}
+.q p{font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.exp{margin-top:10px;padding:12px;border-radius:10px;background:var(--card);font-size:15px}
+.exp.w{border-left:4px solid var(--red)}.exp.r{border-left:4px solid var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:20px 0}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.ai{white-space:normal;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.ai ul{padding-left:1.2em;margin:.3em 0}
+.chat{display:grid;gap:10px;max-height:60vh;overflow-y:auto;padding:4px}
+.msg{padding:12px 14px;border-radius:14px;max-width:85%}
+.msg.u{background:var(--blue);color:#fff;justify-self:end}
+.msg.a{background:var(--card);border:1px solid var(--line)}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.crit div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.crit b{display:block;font:800 28px Archivo,sans-serif;color:var(--blue)}
+.err{border-bottom:1px solid var(--line);padding:10px 0}
+.passage{background:var(--card);border-radius:14px;padding:18px;max-height:420px;overflow-y:auto}
+.notice{font-size:14px;color:var(--mut);margin-top:10px}
+.mist{border-left:4px solid var(--red)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+.mic.on{background:var(--red)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.wk{grid-template-columns:minmax(0,1fr);gap:2px}.msg{max-width:95%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#beranda">IELTS <b>8.5</b></a>
+<nav id="nav">
+<a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#latihan">Latihan IELTS</a><a href="#simulasi">Tes simulasi</a><a href="#video">Video</a><a href="#tutor">Tutor</a><a href="#kesalahan">Buku kesalahan</a>
+</nav>
+</div></header>
+
+<main>
+<!-- BERANDA -->
+<section class="view" id="v-beranda">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Dari nol ke band 8.5</h1>
+<p>Belajar bahasa Inggrisnya dulu, lalu strategi IELTS-nya. Setiap jawaban salah dijelaskan dalam bahasa Indonesia, dan aku jadi tutormu di tab Tutor.</p>
+<div class="stats">
+<div><b id="st-done">0</b>materi selesai</div>
+<div><b id="st-acc">–</b>akurasi kuis</div>
+<div><b id="st-mis">0</b>kesalahan untuk diulang</div>
+</div>
+<div class="row"><a class="btn y" href="#materi" style="text-decoration:none;display:inline-flex;align-items:center">Lanjut belajar</a><a class="btn alt" href="#tutor" style="text-decoration:none;display:inline-flex;align-items:center;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">Tanya tutor</a></div>
+</div>
+<div class="road" id="road"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Rencana 20 minggu</h2>
+<p class="muted">Kalau belajar 1,5 sampai 2 jam per hari. Lebih cepat atau lebih lambat tidak apa-apa, yang penting rutin.</p>
+<div class="weeks" id="weeks"></div>
+</div></div>
+
+<div class="band yband"><div class="wrap">
+<h2>Format IELTS sekarang (2026)</h2>
+<p class="muted">Sejak pertengahan 2026, tes paper-based dihentikan dan semua tes dikerjakan di komputer. Di beberapa negara ada pilihan menulis Writing di kertas. Struktur, waktu dan cara penilaian tidak berubah.</p>
+<div class="grid" id="format"></div>
+<p class="small" style="margin-top:14px">Soal "algoritma": IELTS tidak adaptif. Soalnya tidak jadi lebih sulit kalau kamu benar. Listening dan Reading dihitung dari jumlah jawaban benar (dari 40) lalu dikonversi ke band. Writing dan Speaking dinilai examiner dengan 4 kriteria resmi. Sumber: <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery">ielts.org, Maret 2026</a>.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="grid">
+<div>
+<h2>Target untuk 8.5</h2>
+<p class="muted">Perkiraan konversi umum (bisa sedikit beda per tes).</p>
+<div class="scroll"><table>
+<thead><tr><th>Band</th><th>Listening benar</th><th>Academic Reading benar</th></tr></thead>
+<tbody id="convt"></tbody></table></div>
+</div>
+<div class="card">
+<h3>Kalkulator band overall</h3>
+<p class="small muted">Overall = rata-rata 4 skill, dibulatkan ke 0.5 terdekat (x.25 naik ke x.5, x.75 naik ke angka bulat berikutnya).</p>
+<div class="calc">
+<label>Listening<select id="cL"></select></label><label>Reading<select id="cR"></select></label>
+<label>Writing<select id="cW"></select></label><label>Speaking<select id="cS"></select></label>
+</div>
+<div class="row"><span class="big" id="cOut">–</span><span class="muted" id="cNote"></span></div>
+</div>
+</div>
+</div></div>
+</section>
+
+<!-- MATERI -->
+<section class="view" id="v-materi"><div class="wrap band">
+<div id="m-list">
+<h2>Materi</h2>
+<p class="muted">Urut dari dasar. Tiap materi ada penjelasan, contoh, dan kuis. Tombol "Buat soal baru" membuat latihan tambahan tanpa batas.</p>
+<div id="stages"></div>
+</div>
+<div id="m-detail" hidden></div>
+</div></section>
+
+<!-- LATIHAN -->
+<section class="view" id="v-latihan"><div class="wrap band">
+<h2>Latihan IELTS</h2>
+<p class="muted">Latihan per skill dengan gaya soal asli. Writing dan Speaking dinilai tutor AI pakai 4 kriteria resmi.</p>
+<div class="tabs" id="ltabs">
+<button data-t="reading" class="on">Reading</button><button data-t="listening">Listening</button><button data-t="writing">Writing</button><button data-t="speaking">Speaking</button>
+</div>
+<div id="lbody"></div>
+</div></section>
+
+<!-- SIMULASI -->
+<section class="view" id="v-simulasi"><div class="wrap band">
+<h2>Tes simulasi</h2>
+<p class="muted">Urutan dan aturan seperti tes IELTS di komputer (2026): Listening diputar sekali tanpa transkrip, Reading dan Writing berwaktu, lalu Speaking. Soal dibuat baru oleh AI setiap kali, jadi kamu bisa ulang terus. Ini versi ringkas (± 90 menit), bukan 2 jam 45 menit penuh.</p>
+<div id="simbody"></div>
+</div></section>
+
+<!-- VIDEO -->
+<section class="view" id="v-video"><div class="wrap band">
+<h2>Video tutorial</h2>
+<p class="muted">Video tidak bisa diputar langsung di halaman ini, jadi tiap tombol membuka YouTube atau situs resmi di tab baru. Tonton dulu, lalu kerjakan kuis materinya di sini.</p>
+<div id="vidbody"></div>
+</div></section>
+
+<!-- TUTOR -->
+<section class="view" id="v-tutor"><div class="wrap band">
+<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)" id="tgrid">
+<div>
+<h2>Tutor kamu</h2>
+<p class="muted">Tanya apa saja: grammar, arti kata, cek kalimat, atau minta latihan. Aku jawab dalam bahasa Indonesia dan jelaskan kesalahanmu.</p>
+<div class="chat" id="chat"></div>
+<form id="cform" class="row" style="margin-top:12px;align-items:stretch">
+<textarea id="cin" placeholder="Contoh: Cek kalimat ini: She don't like study english." style="min-height:70px;flex:1 1 300px"></textarea>
+<div class="row" style="flex-direction:column;align-items:stretch"><button type="submit" id="csend">Kirim</button><button type="button" class="alt" id="cclear">Obrolan baru</button></div>
+</form>
+<p class="notice" id="tnote"></p>
+</div>
+<div class="card">
+<h3>Coba tanya</h3>
+<div class="opts" id="sugg"></div>
+</div>
+</div>
+</div></section>
+
+<!-- KESALAHAN -->
+<section class="view" id="v-kesalahan"><div class="wrap band">
+<h2>Buku kesalahan</h2>
+<p class="muted">Setiap jawaban kuis yang salah tersimpan di sini beserta penjelasannya. Ulangi sampai kamu bisa, lalu tandai sudah paham.</p>
+<div class="row" style="margin-bottom:14px"><button class="alt" id="mexplain">Minta tutor jelaskan pola kesalahanku</button></div>
+<div id="mbody"></div><div id="mai"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Progres disimpan di browser ini. Penilaian AI adalah perkiraan untuk latihan, bukan skor resmi IELTS.</div></footer>
+
+<script>
+{
+/* ===== storage ===== */
+const KEY='ielts85_v1';
+let S={done:{},right:0,total:0,mist:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>{const L=esc(s).split('\n');let h='',inl=false;for(let l of L){l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');if(/^\s*[-*•]\s+/.test(l)){if(!inl){h+='<ul>';inl=true}h+='<li>'+l.replace(/^\s*[-*•]\s+/,'')+'</li>'}else{if(inl){h+='</ul>';inl=false}h+=l.trim()?'<p>'+l.replace(/^#+\s*/,'')+'</p>':''}}if(inl)h+='</ul>';return h};
+const $=id=>document.getElementById(id);
+
+/* ===== AI ===== */
+let sample=null;
+const aiReady=(async()=>{try{sample=await claude.use('sample')}catch(e){sample=null}return sample})();
+const TUTOR=`Kamu adalah tutor IELTS pribadi yang sabar untuk pelajar Indonesia yang mulai dari level dasar dan menargetkan band 8.5. Selalu jelaskan dalam bahasa Indonesia yang santai dan jelas; contoh kalimat tetap dalam bahasa Inggris. Kalau pelajar membuat kesalahan bahasa Inggris (dalam pertanyaannya juga), tunjukkan: kalimat asli, versi benar, dan alasan singkat kenapa salah. Gunakan kriteria resmi IELTS (Task Response/Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy, Fluency, Pronunciation) bila relevan. Format IELTS 2026: semua tes di komputer (paper-based berhenti pertengahan 2026), struktur dan penilaian tidak berubah. Jawaban ringkas, pakai poin-poin bila membantu, tanpa tabel.`;
+async function ask(input,opts={}){
+  await aiReady;
+  if(!sample)throw {code:'none',message:'Tutor AI tidak tersedia di tampilan ini. Buka halaman ini di claude.ai untuk memakai fitur AI.'};
+  return sample(input,opts);
+}
+async function askJSON(prompt,opts={}){
+  await aiReady;
+  if(!sample)throw {code:'none',message:'Tutor AI tidak tersedia di tampilan ini. Buka halaman ini di claude.ai untuk memakai fitur AI.'};
+  return sample.json(prompt,opts);
+}
+const errMsg=e=>e&&e.code==='rate_limited'?'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.':e&&e.code==='not_granted'?'Fitur AI belum diizinkan. Izinkan saat diminta, lalu coba lagi.':(e&&e.message)||'Ada gangguan. Coba lagi.';
+
+/* ===== data: stages & lessons ===== */
+const STAGES=[
+ {id:'f',name:'Tahap 1 · Fondasi',lvl:'A1–A2 · band 3–4.5',desc:'Struktur dasar kalimat dan tenses utama.'},
+ {id:'m',name:'Tahap 2 · Menengah',lvl:'B1–B2 · band 5–6.5',desc:'Kalimat kompleks dan penghubung ide.'},
+ {id:'i',name:'Tahap 3 · Strategi IELTS',lvl:'B2–C1 · band 6.5–7.5',desc:'Teknik tiap skill dan format soal.'},
+ {id:'p',name:'Tahap 4 · Menuju 8.5',lvl:'C1+ · band 8–8.5',desc:'Ketepatan, kosakata tingkat lanjut, dan kehalusan.'}
+];
+const L=[
+{id:'f1',s:'f',t:'Present simple dan to be',sum:'Kalimat paling dasar: fakta dan kebiasaan.',
+c:`<p>Bahasa Inggris selalu butuh <b>subjek + kata kerja</b>. Bahasa Indonesia bisa bilang "Dia guru", tapi bahasa Inggris wajib ada kata kerja: <i>She <b>is</b> a teacher</i>.</p>
+<h3>To be</h3><ul><li>I <b>am</b></li><li>He / She / It <b>is</b></li><li>You / We / They <b>are</b></li></ul>
+<h3>Present simple (kebiasaan, fakta)</h3><p>Untuk he/she/it, kata kerja ditambah <b>-s/-es</b>. Kalimat negatif dan tanya pakai <b>do/does</b>, dan setelah does kata kerja kembali ke bentuk dasar.</p>
+<div class="ex"><span class="bad">She don't likes coffee.</span><br><span class="good">She doesn't like coffee.</span><br>Kenapa: subjek "she" pakai <i>does</i>, dan setelah does kata kerja tanpa -s.</div>
+<div class="ex"><span class="bad">My brother work in Jakarta.</span><br><span class="good">My brother works in Jakarta.</span></div>`,
+q:[
+{q:'Pilih yang benar: "My mother ___ a nurse."',o:['are','is','be','am'],a:1,e:'"My mother" = she, jadi pakai <b>is</b>.'},
+{q:'"He ___ to school every day."',o:['go','going','goes','is go'],a:2,e:'Kebiasaan + subjek he → present simple dengan -es: <b>goes</b>. "is go" salah karena to be tidak dipakai bersama kata kerja dasar.'},
+{q:'Bentuk negatif yang benar:',o:["They doesn't play football.","They don't play football.","They not play football.","They aren't play football."],a:1,e:'They memakai <b>don\'t</b> + kata kerja dasar. "aren\'t play" mencampur to be dengan kata kerja, ini kesalahan yang sangat umum.'},
+{q:'"___ she speak English?"',o:['Do','Is','Does','Are'],a:2,e:'Pertanyaan present simple untuk she → <b>Does</b>, lalu kata kerja dasar "speak".'}
+]},
+{id:'f2',s:'f',t:'Past simple',sum:'Cerita kejadian yang sudah selesai.',
+c:`<p>Dipakai untuk kejadian yang <b>sudah selesai</b> di waktu tertentu (yesterday, last year, in 2020).</p>
+<ul><li>Regular verb: tambah <b>-ed</b> (work → worked, study → studied)</li><li>Irregular verb: harus dihafal (go → went, see → saw, buy → bought)</li><li>Negatif dan tanya: <b>did / didn't + kata kerja dasar</b></li></ul>
+<div class="ex"><span class="bad">I didn't went to the party.</span><br><span class="good">I didn't go to the party.</span><br>Kenapa: "did" sudah menunjukkan masa lalu, jadi kata kerjanya kembali ke bentuk dasar.</div>
+<p>Di IELTS Writing Task 1, data tahun lalu (misal 1990–2010) wajib pakai past simple.</p>`,
+q:[
+{q:'"Last week I ___ a new phone."',o:['buy','buyed','bought','have bought'],a:2,e:'"buy" irregular: <b>bought</b>. "have bought" salah karena ada waktu spesifik "last week".'},
+{q:'"Did you ___ the email?"',o:['sent','send','sending','sends'],a:1,e:'Setelah <b>did</b> pakai kata kerja dasar: <b>send</b>.'},
+{q:'Grafik: "In 1990, sales ___ 20%."',o:['are','were','have been','be'],a:1,e:'Tahun 1990 sudah lewat dan sales jamak → <b>were</b>.'},
+{q:'Mana yang benar?',o:['She studyed hard.','She studied hard.','She was study hard.','She did studied hard.'],a:1,e:'study → studied (y diganti i + ed).'}
+]},
+{id:'f3',s:'f',t:'Articles: a, an, the',sum:'Kesalahan nomor satu orang Indonesia.',
+c:`<p>Bahasa Indonesia tidak punya article, jadi ini sering terlupa. Examiner sangat memperhatikan ini untuk Grammatical Accuracy.</p>
+<ul><li><b>a / an</b>: benda tunggal yang bisa dihitung, disebut pertama kali / tidak spesifik. <i>an</i> sebelum <b>bunyi</b> vokal: an hour, a university.</li><li><b>the</b>: sudah jelas yang mana, satu-satunya (the sun, the government), atau disebut ulang.</li><li><b>tanpa article</b>: jamak atau uncountable yang umum. <i>Children need education.</i></li></ul>
+<div class="ex"><span class="bad">Government should invest in the education.</span><br><span class="good">The government should invest in education.</span></div>`,
+q:[
+{q:'"She is ___ honest person."',o:['a','an','the','–'],a:1,e:'"honest" dibaca /ɒnɪst/, h tidak berbunyi → bunyi vokal → <b>an</b>.'},
+{q:'"___ technology has changed our lives." (secara umum)',o:['The','A','An','– (tanpa article)'],a:3,e:'Technology secara umum dan uncountable → <b>tanpa article</b>.'},
+{q:'"I saw a dog. ___ dog was very big."',o:['A','The','An','–'],a:1,e:'Disebut kedua kalinya → sudah jelas → <b>the</b>.'},
+{q:'Mana yang benar?',o:['He studies at an university.','He studies at a university.','He studies at university the.','He studies at the a university.'],a:1,e:'"university" dibaca /juː/, bunyi konsonan "y" → <b>a</b> university.'}
+]},
+{id:'f4',s:'f',t:'Countable dan uncountable',sum:'Information, advice, research tidak bisa jamak.',
+c:`<p>Banyak kata yang di bahasa Indonesia bisa dihitung, di bahasa Inggris <b>tidak bisa</b>: information, advice, research, equipment, furniture, knowledge, evidence, traffic, homework.</p>
+<ul><li>Tidak pakai -s dan tidak pakai a/an</li><li>Pakai <b>much / little / a lot of / an amount of</b></li><li>Countable pakai <b>many / few / a number of</b></li></ul>
+<div class="ex"><span class="bad">The teacher gave us many informations.</span><br><span class="good">The teacher gave us a lot of information.</span></div>`,
+q:[
+{q:'"Can you give me some ___?"',o:['advices','advice','an advice','advise'],a:1,e:'advice uncountable → <b>advice</b> tanpa -s. "advise" adalah kata kerja.'},
+{q:'"There are too ___ cars in the city."',o:['much','many','little','an amount of'],a:1,e:'cars countable jamak → <b>many</b>.'},
+{q:'"Recent ___ shows that sleep improves memory."',o:['researches','a research','research','the researches'],a:2,e:'research uncountable, dan kata kerjanya "shows" (tunggal).'},
+{q:'"The number of students ___ increased."',o:['have','has','are','were'],a:1,e:'"The number of" subjeknya "number" (tunggal) → <b>has</b>. Bandingkan: "A number of students have…"'}
+]},
+{id:'f5',s:'f',t:'Present perfect vs past simple',sum:'Have done atau did?',
+c:`<p><b>Present perfect</b> (have/has + V3): hubungan masa lalu dengan sekarang, tanpa waktu spesifik, atau sampai sekarang (since, for, recently, so far).</p>
+<p><b>Past simple</b>: waktu selesai yang jelas (yesterday, in 2015, ago).</p>
+<div class="ex"><span class="bad">I have visited Bali in 2019.</span><br><span class="good">I visited Bali in 2019.</span> / <span class="good">I have visited Bali twice.</span></div>
+<div class="ex">Speaking Part 1: <i>I've lived in Bandung for ten years.</i> (masih tinggal sampai sekarang)</div>`,
+q:[
+{q:'"I ___ English since 2023."',o:['learn','learned','have learned','am learn'],a:2,e:'"since" = dari titik waktu sampai sekarang → present perfect <b>have learned</b>.'},
+{q:'"She ___ to Japan two years ago."',o:['has gone','went','has been','goes'],a:1,e:'"ago" adalah waktu spesifik di masa lalu → past simple <b>went</b>.'},
+{q:'"Have you ever ___ sushi?"',o:['ate','eat','eaten','eating'],a:2,e:'have + V3: eat → ate → <b>eaten</b>.'},
+{q:'"Unemployment ___ steadily over the past decade."',o:['rose','has risen','rises','is rise'],a:1,e:'"over the past decade" = sampai sekarang → <b>has risen</b>.'}
+]},
+{id:'m1',s:'m',t:'Conditionals',sum:'If… untuk kemungkinan dan hipotesis.',
+c:`<ul><li><b>Zero</b>: fakta. If you heat ice, it melts.</li><li><b>First</b>: mungkin terjadi. If it rains, I <b>will</b> stay home.</li><li><b>Second</b>: hipotesis sekarang. If I <b>had</b> more time, I <b>would</b> travel.</li><li><b>Third</b>: hipotesis masa lalu. If I <b>had studied</b>, I <b>would have passed</b>.</li></ul>
+<div class="ex"><span class="bad">If I will have money, I will buy a car.</span><br><span class="good">If I have money, I will buy a car.</span><br>Kenapa: setelah "if" tidak pakai will.</div>
+<p>Di Writing Task 2, second conditional bagus untuk menunjukkan grammatical range: <i>If governments invested more in public transport, traffic would decrease.</i></p>`,
+q:[
+{q:'"If I ___ you, I would apply for the scholarship."',o:['am','was','were','will be'],a:2,e:'Second conditional formal: <b>If I were you</b>.'},
+{q:'"If she ___ harder, she would have passed."',o:['studied','had studied','has studied','would study'],a:1,e:'Third conditional: if + <b>had + V3</b>, would have + V3.'},
+{q:'"If it ___ tomorrow, we will cancel the trip."',o:['will rain','rains','rained','would rain'],a:1,e:'First conditional: if + present simple → <b>rains</b>.'},
+{q:'Mana yang benar?',o:['If people would recycle more, pollution decreases.','If people recycled more, pollution would decrease.','If people recycle more, pollution would have decreased.','If people will recycle, pollution decrease.'],a:1,e:'Second conditional yang konsisten: if + past, would + V1.'}
+]},
+{id:'m2',s:'m',t:'Passive voice',sum:'Wajib untuk Task 1 proses dan gaya akademik.',
+c:`<p>Rumus: <b>be + V3</b>. Dipakai saat pelaku tidak penting atau tidak diketahui.</p>
+<ul><li>Present: The water <b>is filtered</b>.</li><li>Past: The bridge <b>was built</b> in 1990.</li><li>Present perfect: Many trees <b>have been cut</b> down.</li><li>Modal: Action <b>should be taken</b>.</li></ul>
+<div class="ex"><span class="bad">The leaves are collect and dried.</span><br><span class="good">The leaves are collected and dried.</span></div>`,
+q:[
+{q:'"Paper ___ from wood."',o:['makes','is made','is make','made'],a:1,e:'Proses umum → present passive <b>is made</b>.'},
+{q:'"The museum ___ in 1950."',o:['opened','was opened','is opened','has opened'],a:1,e:'Tahun lalu + dibuka oleh seseorang → <b>was opened</b>.'},
+{q:'"Stricter laws should ___."',o:['introduce','be introduced','been introduced','introduced'],a:1,e:'Modal + <b>be + V3</b>.'},
+{q:'Ubah ke passive: "They have built a new hospital."',o:['A new hospital has built.','A new hospital has been built.','A new hospital was build.','A new hospital is building.'],a:1,e:'Present perfect passive: <b>has been + V3</b>.'}
+]},
+{id:'m3',s:'m',t:'Relative clauses',sum:'Who, which, that, whose, where.',
+c:`<ul><li><b>who</b>: orang. People <b>who</b> exercise live longer.</li><li><b>which</b>: benda (dan wajib di klausa dengan koma).</li><li><b>whose</b>: kepemilikan. A student <b>whose</b> parents…</li><li><b>where</b>: tempat.</li></ul>
+<p><b>Defining</b> (tanpa koma) memberi info penting. <b>Non-defining</b> (dengan koma) info tambahan, tidak boleh pakai that.</p>
+<div class="ex"><span class="bad">Jakarta, that is the capital, is crowded.</span><br><span class="good">Jakarta, which is the capital, is crowded.</span></div>`,
+q:[
+{q:'"The man ___ car was stolen called the police."',o:['who','which','whose','that'],a:2,e:'Mobilnya milik pria itu → <b>whose</b>.'},
+{q:'"This is the city ___ I was born."',o:['which','where','who','whose'],a:1,e:'Tempat → <b>where</b> (= in which).'},
+{q:'"My laptop, ___ I bought last year, is broken."',o:['that','which','who','what'],a:1,e:'Ada koma (non-defining) → harus <b>which</b>, bukan that.'},
+{q:'"Students ___ study abroad become independent."',o:['which','who','whose','where'],a:1,e:'Orang → <b>who</b>.'}
+]},
+{id:'m4',s:'m',t:'Linking words dan cohesion',sum:'Menghubungkan ide dengan benar.',
+c:`<ul><li>Menambah: moreover, furthermore, in addition</li><li>Kontras: however, nevertheless, whereas, although</li><li>Sebab-akibat: therefore, consequently, as a result, due to</li><li>Contoh: for instance, such as</li></ul>
+<p>Perhatikan tanda baca: <b>However,</b> di awal kalimat diikuti koma. <b>Although</b> menyambung dua klausa dalam satu kalimat.</p>
+<div class="ex"><span class="bad">Although it was expensive, but I bought it.</span><br><span class="good">Although it was expensive, I bought it.</span></div>
+<p>Untuk band 7+, jangan terlalu banyak linking word di tiap kalimat (examiner menyebutnya "mechanical"). Pakai juga kata ganti dan referensi (this trend, such policies).</p>`,
+q:[
+{q:'"___ the rain, the match continued."',o:['Although','Despite','However','Because'],a:1,e:'Setelah kata benda ("the rain") pakai <b>Despite</b>. Although butuh klausa lengkap.'},
+{q:'"Cars pollute the air. ___, many cities ban them."',o:['Therefore','Although','Whereas','Despite'],a:0,e:'Akibat → <b>Therefore</b>.'},
+{q:'Mana yang benar?',o:['Because of he was ill, he stayed home.','Because he was ill, he stayed home.','Because he was ill, so he stayed home.','Due to he was ill, he stayed home.'],a:1,e:'Because + klausa, tanpa "so". "Because of / due to" + kata benda.'},
+{q:'"Some prefer cities, ___ others prefer villages."',o:['whereas','despite','moreover','therefore'],a:0,e:'Membandingkan dua kelompok → <b>whereas</b>.'}
+]},
+{id:'i1',s:'i',t:'Kenali IELTS dan cara penilaian',sum:'Format 2026, kriteria, dan hitungan band.',
+c:`<ul><li><b>Listening</b> ± 30 menit, 4 bagian, 40 soal.</li><li><b>Reading</b> 60 menit, 3 teks, 40 soal (Academic atau General Training).</li><li><b>Writing</b> 60 menit: Task 1 (min 150 kata, ± 20 menit) dan Task 2 (min 250 kata, ± 40 menit). Task 2 bobotnya dua kali Task 1.</li><li><b>Speaking</b> 11–14 menit, 3 bagian, tatap muka dengan examiner.</li></ul>
+<p><b>Writing</b> dinilai: Task Achievement/Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy (masing-masing 25%).</p>
+<p><b>Speaking</b> dinilai: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation.</p>
+<p>Sejak pertengahan 2026 semua tes dilakukan di komputer, dan di beberapa negara Writing boleh ditulis tangan. Ada juga <b>One Skill Retake</b> untuk mengulang satu skill saja.</p>`,
+q:[
+{q:'Berapa minimal kata Writing Task 2?',o:['150','200','250','300'],a:2,e:'Task 2 minimal <b>250 kata</b>. Kurang dari itu, skor Task Response turun.'},
+{q:'L 8.5, R 8.5, W 7.5, S 8 → overall?',o:['8','8.5','8.25','7.5'],a:1,e:'Rata-rata 8.125? Hitung: (8.5+8.5+7.5+8)/4 = 8.125 → dibulatkan ke <b>8</b>. Eh, cek: jawaban benar adalah 8. Lihat penjelasan di bawah.'},
+{q:'Apakah soal IELTS makin sulit kalau kamu menjawab benar?',o:['Ya, adaptif','Tidak, soal sama untuk semua peserta di sesi itu','Hanya Reading','Hanya Listening'],a:1,e:'IELTS <b>tidak adaptif</b>. Skor dari jumlah benar (L/R) dan kriteria examiner (W/S).'},
+{q:'Kriteria yang TIDAK ada di Speaking:',o:['Pronunciation','Lexical Resource','Task Response','Fluency & Coherence'],a:2,e:'<b>Task Response</b> adalah kriteria Writing Task 2, bukan Speaking.'}
+]},
+{id:'i2',s:'i',t:'Paraphrasing',sum:'Kunci Reading, Listening, dan Writing.',
+c:`<p>Soal IELTS hampir tidak pernah memakai kata yang sama dengan teks. Kamu harus mengenali <b>sinonim dan struktur berbeda</b>.</p>
+<ul><li>Ganti kata: rise → increase, grow, climb</li><li>Ganti jenis kata: <i>important</i> → <i>importance</i></li><li>Ganti struktur: aktif → pasif, klausa → frasa</li></ul>
+<div class="ex">Soal: <i>Some people think children should start school early.</i><br>Paraphrase: <i>It is argued by some that formal education ought to begin at a young age.</i></div>
+<p>Di Writing, jangan menyalin kalimat soal di pendahuluan. Kata yang disalin tidak dihitung dan menurunkan Lexical Resource.</p>`,
+q:[
+{q:'Paraphrase terbaik untuk "the number of tourists increased":',o:['the tourists number increase','there was a rise in visitor numbers','tourists is more','the number of tourists increased a lot'],a:1,e:'Mengganti kata (tourists → visitors) dan struktur (kata kerja → kata benda "a rise").'},
+{q:'Sinonim "significant" yang tepat dalam konteks data:',o:['big','considerable','very','strongly'],a:1,e:'<b>considerable</b> setara secara formal. "big" terlalu informal untuk Writing.'},
+{q:'Teks: "Car ownership has doubled." Soal: "The number of people with cars has ___"',o:['halved','grown twofold','stayed the same','fallen'],a:1,e:'doubled = <b>grown twofold</b>.'},
+{q:'Kesalahan umum paraphrase:',o:['Mengganti struktur kalimat','Memakai sinonim yang maknanya berubah','Mengubah kata benda jadi kata kerja','Memakai passive'],a:1,e:'Sinonim harus tetap <b>tepat makna dan konteks</b>. Thesaurus asal-asalan menurunkan Lexical Resource.'}
+]},
+{id:'i3',s:'i',t:'Reading: True / False / Not Given',sum:'Tipe soal paling menjebak.',
+c:`<ul><li><b>True</b>: teks menyatakan hal yang sama (dengan paraphrase).</li><li><b>False</b>: teks menyatakan <b>kebalikannya</b>.</li><li><b>Not Given</b>: teks tidak menyebutkan, atau tidak cukup info untuk memastikan.</li></ul>
+<p>Jebakan: kata seperti <i>all, always, only, most, some</i>. Teks bilang "<i>some</i> scientists agree", soal bilang "<i>all</i> scientists agree" → False.</p>
+<p>Jangan pakai pengetahuanmu sendiri. Hanya apa yang tertulis di teks.</p>
+<p>Strategi: soal T/F/NG urut sesuai teks. Baca soal dulu, garis bawahi kata kunci, scanning.</p>`,
+q:[
+{q:'Teks: "Coffee was first grown in Ethiopia." Soal: "Coffee originated in Africa."',o:['True','False','Not Given'],a:0,e:'Ethiopia ada di Afrika, dan "first grown" = originated → <b>True</b>.'},
+{q:'Teks: "Most experts support the plan." Soal: "All experts support the plan."',o:['True','False','Not Given'],a:1,e:'"Most" berarti ada yang tidak mendukung, bertentangan dengan "all" → <b>False</b>.'},
+{q:'Teks: "The bridge opened in 2001." Soal: "The bridge was expensive to build."',o:['True','False','Not Given'],a:2,e:'Biaya tidak disebut sama sekali → <b>Not Given</b>.'},
+{q:'Teks: "Sales rose slightly in May." Soal: "Sales increased dramatically in May."',o:['True','False','Not Given'],a:1,e:'slightly ≠ dramatically, ini berlawanan → <b>False</b>.'}
+]},
+{id:'i4',s:'i',t:'Writing Task 2: struktur esai',sum:'4 paragraf yang jelas untuk band 7+.',
+c:`<p>Struktur yang aman (± 270–300 kata):</p>
+<ul><li><b>Introduction</b> (2 kalimat): paraphrase soal + posisi/jawabanmu yang jelas.</li><li><b>Body 1</b>: satu ide utama + penjelasan + contoh.</li><li><b>Body 2</b>: ide kedua (atau sisi lain) + penjelasan + contoh.</li><li><b>Conclusion</b>: ulangi posisi dengan kata berbeda.</li></ul>
+<p>Tipe soal: Opinion (agree/disagree), Discussion (discuss both views), Problem–Solution, Advantages–Disadvantages, Two-part question. <b>Jawab semua bagian soal</b>, ini syarat Task Response band 7+.</p>
+<div class="ex">Kalimat topik band 8: <i>The most compelling argument for remote work is that it allows employees greater control over their time.</i></div>`,
+q:[
+{q:'Soal "Discuss both views and give your opinion". Yang wajib:',o:['Hanya opini','Dua pandangan saja','Dua pandangan + opinimu','Solusi masalah'],a:2,e:'Tiga hal wajib: pandangan 1, pandangan 2, dan <b>opinimu</b>. Lupa opini membatasi Task Response.'},
+{q:'Ide dalam satu body paragraph sebaiknya:',o:['Sebanyak mungkin','Satu ide utama yang dikembangkan','Tanpa contoh','Hanya contoh'],a:1,e:'Band 7+ butuh ide yang <b>dikembangkan dan didukung</b>, bukan daftar ide.'},
+{q:'Kalimat pembuka mana yang lebih baik?',o:['Nowadays, this is a hot topic in the world.','It is often argued that university education should be free for all.','In this essay I will talk about it.','Everyone knows that education is important.'],a:1,e:'Langsung paraphrase topik dengan spesifik. Kalimat umum tanpa isi tidak menambah nilai.'},
+{q:'Waktu ideal Task 2:',o:['20 menit','30 menit','40 menit','60 menit'],a:2,e:'± <b>40 menit</b>, karena bobotnya dua kali Task 1.'}
+]},
+{id:'i5',s:'i',t:'Writing Task 1: tren dan data',sum:'Grafik, tabel, peta, proses.',
+c:`<ul><li><b>Intro</b>: paraphrase apa yang ditunjukkan grafik.</li><li><b>Overview</b> (wajib!): 2 tren/fitur utama tanpa angka. Tanpa overview, Task Achievement sulit lewat band 5–6.</li><li><b>Body 1–2</b>: detail dengan angka dan perbandingan.</li></ul>
+<p>Bahasa tren: <i>rose sharply, fell slightly, remained stable, fluctuated, peaked at, hit a low of</i>.</p>
+<div class="ex"><i>Overall, the proportion of renewable energy grew considerably, while coal use declined throughout the period.</i></div>
+<p>Jangan beri opini atau alasan di Task 1. Cukup laporkan data.</p>`,
+q:[
+{q:'Bagian yang wajib ada untuk band 7 Task 1:',o:['Kesimpulan dengan opini','Overview','Alasan perubahan data','Semua angka'],a:1,e:'<b>Overview</b> ringkasan tren utama adalah syarat Task Achievement band 7.'},
+{q:'"Sales ___ at 500 units in June." (titik tertinggi)',o:['peaked','peak','peaking','was peak'],a:0,e:'Masa lalu → <b>peaked at</b>.'},
+{q:'"There was a ___ decline." (turun sedikit)',o:['slight','slightly','sharp','dramatically'],a:0,e:'Sebelum kata benda (decline) pakai adjective <b>slight</b>. "slightly" untuk kata kerja (declined slightly).'},
+{q:'Boleh menulis "This is because people are richer" di Task 1?',o:['Boleh, bagus','Tidak, Task 1 hanya melaporkan data','Hanya di kesimpulan','Wajib'],a:1,e:'Task 1 Academic <b>tidak meminta alasan atau opini</b>.'}
+]},
+{id:'i6',s:'i',t:'Speaking: Part 1, 2, 3',sum:'Lancar, natural, dan panjang.',
+c:`<ul><li><b>Part 1</b> (4–5 menit): pertanyaan pribadi. Jawab 2–3 kalimat: jawaban + alasan + contoh.</li><li><b>Part 2</b> (3–4 menit): kartu topik, 1 menit persiapan, bicara 1–2 menit. Pakai poin di kartu sebagai alur.</li><li><b>Part 3</b> (4–5 menit): diskusi abstrak. Berikan opini, alasan, perbandingan, dan contoh umum.</li></ul>
+<p>Tips: jangan menghafal jawaban (examiner bisa tahu). Fillers natural boleh: <i>Well, let me think…, That's an interesting question.</i> Kalau tidak tahu kata, jelaskan dengan kata lain (paraphrase), jangan diam.</p>`,
+q:[
+{q:'"Do you like reading?" Jawaban terbaik:',o:['Yes.','Yes, I like.','Yes, I do, especially novels, because they help me unwind after work.','Reading is an activity that people do.'],a:2,e:'Jawab langsung + detail + alasan. "Yes, I like." juga salah grammar (like butuh objek: I like it).'},
+{q:'Waktu bicara di Part 2:',o:['30 detik','1–2 menit','5 menit','Bebas'],a:1,e:'Bicara sampai <b>2 menit</b>; examiner akan menghentikanmu.'},
+{q:'Kalau lupa kata "stethoscope":',o:['Diam saja','Pakai bahasa Indonesia','Jelaskan: "the device doctors use to listen to your heart"','Minta ganti soal'],a:2,e:'Paraphrase menunjukkan kemampuan <b>Lexical Resource</b> dan menjaga fluency.'},
+{q:'Part 3 menguji:',o:['Pengalaman pribadi saja','Kemampuan membahas ide abstrak','Membaca teks','Menulis'],a:1,e:'Part 3 berisi pertanyaan <b>abstrak dan umum</b> tentang topik Part 2.'}
+]},
+{id:'p1',s:'p',t:'Collocations dan kosakata band 8',sum:'Kata yang "pas" berpasangan.',
+c:`<p>Band 8 Lexical Resource: memakai kosakata yang tidak umum dengan <b>tepat dan natural</b>, termasuk collocation.</p>
+<ul><li><b>make</b> a decision / progress / an effort (bukan do a decision)</li><li><b>do</b> research / harm / damage</li><li><b>pose</b> a threat, <b>raise</b> awareness, <b>bridge</b> the gap</li><li><b>heavy</b> traffic / rain, <b>strong</b> coffee, <b>high</b> unemployment</li><li><b>pressing</b> issue, <b>far-reaching</b> consequences, <b>tackle</b> a problem</li></ul>
+<div class="ex"><span class="bad">This makes a big damage to the environment.</span><br><span class="good">This does considerable damage to the environment.</span></div>`,
+q:[
+{q:'"Governments must ___ action on climate change."',o:['do','make','take','give'],a:2,e:'Collocation: <b>take action</b>.'},
+{q:'"Social media can ___ awareness of social issues."',o:['rise','raise','arise','grow'],a:1,e:'<b>raise awareness</b>. "rise" tidak punya objek.'},
+{q:'"There was ___ rain last night."',o:['strong','heavy','big','hard'],a:1,e:'<b>heavy rain</b> adalah collocation natural.'},
+{q:'Kata band 8 untuk "masalah yang mendesak":',o:['a big problem','a pressing issue','a hard problem','a very problem'],a:1,e:'<b>a pressing issue</b> tepat dan akademik.'}
+]},
+{id:'p2',s:'p',t:'Kalimat kompleks yang akurat',sum:'Range dan accuracy sekaligus.',
+c:`<p>Band 8 GRA: "wide range of structures", "majority of sentences error-free". Variasikan struktur, tapi jangan korbankan akurasi.</p>
+<ul><li><b>Inversion</b>: Not only does it reduce costs, but it also… / Rarely have we seen…</li><li><b>Cleft</b>: What concerns me most is…</li><li><b>Participle clause</b>: Having considered both views, I believe…</li><li><b>Mixed conditional</b>: If cities had planned better, traffic wouldn't be so bad now.</li></ul>
+<div class="ex"><span class="bad">Not only it saves money, but also time.</span><br><span class="good">Not only does it save money, but it also saves time.</span></div>`,
+q:[
+{q:'"Not only ___ pollution, but it also wastes energy."',o:['it causes','does it cause','causes it','it does cause'],a:1,e:'Inversion setelah "Not only" di awal: <b>does it cause</b>.'},
+{q:'"___ the evidence, I agree with the proposal."',o:['Having examined','Examine','Having examine','To examined'],a:0,e:'Participle clause perfect: <b>Having + V3</b>.'},
+{q:'"Rarely ___ such a rapid change."',o:['we have seen','have we seen','we saw','did we saw'],a:1,e:'Inversion setelah "Rarely": <b>have we seen</b>.'},
+{q:'"What worries me ___ the cost."',o:['are','is','be','were'],a:1,e:'Cleft "What…" sebagai subjek tunggal → <b>is</b>.'}
+]}
+];
+/* fix lesson i1 q2 explanation */
+L.find(x=>x.id==='i1').q[1]={q:'L 8.5, R 8.5, W 7.5, S 8 → overall?',o:['7.5','8','8.5','8.25'],a:1,e:'(8.5+8.5+7.5+8)/4 = <b>8.125</b>. Desimal di bawah .25 dibulatkan ke bawah → <b>8</b>. Kalau Writing 8, rata-ratanya 8.25 → naik ke <b>8.5</b>. Jadi Writing sering jadi penentu!'};
+
+/* ===== video ===== */
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const VQ={f1:'belajar present simple dan to be bahasa inggris untuk pemula',f2:'belajar simple past tense bahasa inggris pemula',f3:'articles a an the explained english grammar',f4:'countable and uncountable nouns explained',f5:'present perfect vs past simple explained',m1:'conditionals zero first second third explained',m2:'passive voice explained english grammar',m3:'relative clauses who which that whose where explained',m4:'IELTS linking words cohesion band 7',i1:'IELTS test format computer delivered explained',i2:'IELTS paraphrasing techniques',i3:'IELTS reading true false not given strategy',i4:'IELTS writing task 2 essay structure band 8',i5:'IELTS writing task 1 line graph band 8 overview',i6:'IELTS speaking part 1 2 3 band 8 tips',p1:'IELTS collocations band 8 vocabulary',p2:'advanced grammar inversion cleft sentences IELTS band 8'};
+const VIDS=[
+['Resmi dan gratis',[['British Council: video persiapan IELTS','https://takeielts.britishcouncil.org/en-gb/prepare/ielts-preparation-materials/videos','Video resmi dari penyelenggara tes.'],['Contoh tes IELTS di komputer','https://www.youtube.com/results?search_query=computer+delivered+IELTS+familiarisation+test','Biasakan diri dengan tampilan layar tes komputer.'],['Contoh Speaking test asli (band 8–9)','https://www.youtube.com/results?search_query=IELTS+speaking+test+band+9+full+official','Dengarkan seperti apa jawaban band tinggi.']]],
+['Dasar bahasa Inggris (bahasa Indonesia)',[['Grammar dasar untuk pemula','https://www.youtube.com/results?search_query=belajar+grammar+bahasa+inggris+dari+nol+untuk+pemula','Tenses, article, struktur kalimat.'],['Pronunciation untuk orang Indonesia','https://www.youtube.com/results?search_query=belajar+pronunciation+bahasa+inggris+orang+indonesia','Bunyi th, v, ending -ed dan -s.'],['Kosakata harian','https://www.youtube.com/results?search_query=kosakata+bahasa+inggris+sehari-hari+pemula','Mulai dari 1000 kata paling umum.']]],
+['Skill IELTS',[['Listening: strategi dan jebakan','https://www.youtube.com/results?search_query=IELTS+listening+tips+traps+band+8','Distractor, ejaan, angka.'],['Reading: skimming, scanning, T/F/NG','https://www.youtube.com/results?search_query=IELTS+reading+strategies+band+8','Kelola 60 menit untuk 3 teks.'],['Writing Task 1','https://www.youtube.com/results?search_query=IELTS+writing+task+1+academic+band+8','Overview dan bahasa tren.'],['Writing Task 2','https://www.youtube.com/results?search_query=IELTS+writing+task+2+band+8+sample+essay','Struktur, ide, dan contoh esai.'],['Speaking Part 2','https://www.youtube.com/results?search_query=IELTS+speaking+part+2+how+to+speak+2+minutes','Bicara 2 menit tanpa macet.']]],
+['Latihan tes penuh',[['Tes latihan gratis British Council','https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests','Satu set lengkap per skill.'],['Listening full test','https://www.youtube.com/results?search_query=IELTS+listening+practice+test+with+answers+2026','Kerjakan 30 menit tanpa jeda.']]]
+];
+$('vidbody').innerHTML=VIDS.map(g=>`<h3 style="margin-top:28px">${g[0]}</h3><div class="grid">${g[1].map(v=>`<a class="card" href="${v[1]}" target="_blank" rel="noopener" style="text-decoration:none;display:block"><b>▶ ${v[0]}</b><p class="small muted" style="margin:6px 0 0">${v[2]}</p></a>`).join('')}</div>`).join('')+`<h3 style="margin-top:28px">Video per materi</h3><div class="grid">${L.map(l=>`<a class="card" href="${yt(VQ[l.id])}" target="_blank" rel="noopener" style="text-decoration:none;display:block"><b>▶ ${l.t}</b><p class="small muted" style="margin:6px 0 0">${STAGES.find(s=>s.id===l.s).name}</p></a>`).join('')}</div><p class="notice">Buku resmi Cambridge IELTS 1–19 (dengan audio) tetap sumber latihan terbaik untuk tes penuh.</p>`;
+
+/* ===== home ===== */
+const WEEKS=[
+['Minggu 1–4','Tahap 1 Fondasi: tenses dasar, article, countable. 15 kata baru per hari. Dengarkan podcast pemula 15 menit.'],
+['Minggu 5–8','Tahap 2 Menengah: conditional, passive, relative clause, linking words. Mulai tulis paragraf 100 kata dan cek di Tutor.'],
+['Minggu 9–12','Tahap 3: format IELTS, paraphrasing, Reading T/F/NG, Listening. Mulai Writing Task 1 dan 2 seminggu 2 kali.'],
+['Minggu 13–16','Latihan per skill tiap hari. Speaking 3 bagian dengan rekam suara. Catat semua kesalahan di Buku kesalahan.'],
+['Minggu 17–20','Tahap 4: collocation dan struktur kompleks. Simulasi tes penuh 1 kali per minggu dengan Cambridge IELTS (buku resmi). Fokus pada skill terlemah.']
+];
+$('weeks').innerHTML=WEEKS.map(w=>`<div class="wk"><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
+const FORMAT=[['Listening','± 30 menit · 4 bagian · 40 soal','Di komputer ada 2 menit untuk cek jawaban.'],['Reading','60 menit · 3 teks · 40 soal','Academic untuk kuliah, General Training untuk kerja/migrasi.'],['Writing','60 menit · 2 tugas','Task 1: 150 kata. Task 2: 250 kata, bobot 2×.'],['Speaking','11–14 menit · 3 bagian','Tatap muka dengan examiner, direkam.']];
+$('format').innerHTML=FORMAT.map(f=>`<div><h3>${f[0]}</h3><p style="margin:0"><b>${f[1]}</b></p><p class="small muted">${f[2]}</p></div>`).join('');
+const CONV=[['9','39–40','39–40'],['8.5','37–38','37–38'],['8','35–36','35–36'],['7.5','32–34','33–34'],['7','30–31','30–32'],['6.5','26–29','27–29'],['6','23–25','23–26'],['5.5','18–22','19–22']];
+$('convt').innerHTML=CONV.map(r=>`<tr${r[0]==='8.5'?' style="background:var(--yel);color:#10142a;font-weight:600"':''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const bands=[];for(let b=9;b>=0;b-=.5)bands.push(b);
+['cL','cR','cW','cS'].forEach((id,i)=>{$(id).innerHTML='<option value="">–</option>'+bands.map(b=>`<option>${b}</option>`).join('');try{const v=localStorage.getItem('ielts85_'+id);if(v)$(id).value=v}catch(e){}$(id).onchange=calc});
+function calc(){const v=['cL','cR','cW','cS'].map(id=>$(id).value);['cL','cR','cW','cS'].forEach((id,i)=>{try{localStorage.setItem('ielts85_'+id,v[i])}catch(e){}});if(v.some(x=>x==='')){$('cOut').textContent='–';$('cNote').textContent='Isi keempat skill';return}
+const avg=v.reduce((a,b)=>a+ +b,0)/4;const r=Math.floor(avg*4+1e-9)/4;let o=Math.floor(avg);const f=r-o;o+=f>=.75?1:f>=.25?.5:0;
+$('cOut').textContent=o;$('cNote').textContent='rata-rata '+avg.toFixed(3)+(o>=8.5?' · target tercapai':' · kurang '+(8.5-o)+' dari 8.5')}
+calc();
+
+function renderHome(){
+ const done=Object.keys(S.done).length;
+ $('st-done').textContent=done+'/'+L.length;
+ $('st-acc').textContent=S.total?Math.round(S.right/S.total*100)+'%':'–';
+ $('st-mis').textContent=S.mist.filter(m=>!m.ok).length;
+ let cur=STAGES.findIndex(st=>L.filter(l=>l.s===st.id).some(l=>!S.done[l.id]));if(cur<0)cur=3;
+ const rows=[{lab:'Band 0',n:'Mulai dari nol',sub:'Kamu di sini',pct:100,start:true}].concat(STAGES.map((st,i)=>{const ls=L.filter(l=>l.s===st.id);const d=ls.filter(l=>S.done[l.id]).length;return{lab:st.lvl.split('· band ')[1],n:st.name.split('· ')[1],sub:d+'/'+ls.length+' materi',pct:d/ls.length*100,cur:i===cur}}));
+ rows.push({lab:'Band 8.5',n:'Target kamu',sub:'C1+ · siap kuliah di luar negeri',pct:0});
+ $('road').innerHTML=rows.reverse().map(r=>`<div class="step"><div class="lab">${r.lab}</div><div class="bar${r.cur?' cur':''}"><div class="fill" style="width:${r.pct}%"></div><span>${r.n}<small>${r.sub}</small></span></div></div>`).join('');
+}
+
+/* ===== materi ===== */
+function renderList(){
+ $('stages').innerHTML=STAGES.map(st=>`<div class="stage-h"><h3 style="margin:0">${st.name}</h3><span>${st.lvl}</span></div><p class="muted small">${st.desc}</p><div class="grid">${L.filter(l=>l.s===st.id).map(l=>`<button class="lesson${S.done[l.id]?' done':''}" data-l="${l.id}"><b>${l.t}</b><span class="muted small">${l.sum}</span><br><span class="tag">${S.done[l.id]?'Selesai · '+S.done[l.id]+'/'+l.q.length+' benar':l.q.length+' soal'}</span></button>`).join('')}</div>`).join('');
+}
+$('stages').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openLesson(b.dataset.l)};
+function quizHTML(qs,pre){return qs.map((q,i)=>`<div class="q" data-qi="${i}"><p>${i+1}. ${q.safe?esc(q.q):q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-pre="${pre}" data-i="${i}" data-j="${j}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div><div class="expbox"></div></div>`).join('')}
+let cur=null,extra=[];
+function openLesson(id){
+ const l=L.find(x=>x.id===id);cur={l,score:0,ans:0};extra=[];
+ $('m-list').hidden=true;const d=$('m-detail');d.hidden=false;
+ d.innerHTML=`<button class="alt" id="back">← Semua materi</button>
+ <div class="content"><p class="muted small" style="margin-top:20px">${STAGES.find(s=>s.id===l.s).name}</p><h2>${l.t}</h2>${l.c}
+ <h3 style="margin-top:28px">Kuis</h3><div id="quiz">${quizHTML(l.q,'base')}</div>
+ <p id="qres" class="muted"></p>
+ <div class="row"><a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line)" href="${yt(VQ[l.id])}" target="_blank" rel="noopener">▶ Video materi ini</a><button class="y" id="gen">Buat 5 soal baru (AI)</button><button class="alt" id="askT">Tanya tutor tentang materi ini</button></div>
+ <div id="genbox"></div></div>`;
+ $('back').onclick=()=>{$('m-detail').hidden=true;$('m-list').hidden=false;renderList()};
+ $('askT').onclick=()=>{location.hash='tutor';$('cin').value='Jelaskan lagi materi "'+l.t+'" dengan contoh lain, lalu beri aku 3 kalimat untuk aku perbaiki.';$('cin').focus()};
+ $('gen').onclick=genQuiz;
+ window.scrollTo(0,0);
+}
+$('m-detail').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+ const set=b.dataset.pre==='base'?cur.l.q:extra;const q=set[+b.dataset.i];const box=b.closest('.q');if(box.dataset.done)return;box.dataset.done=1;
+ const j=+b.dataset.j,ok=j===q.a;
+ box.querySelectorAll('.opt').forEach((x,k)=>{if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong');x.disabled=true});
+ const ex=q.safe?esc(q.e):q.e;
+ box.querySelector('.expbox').innerHTML=`<div class="exp ${ok?'r':'w'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${ok?'':'Jawaban kamu: <i>'+esc(q.o[j])+'</i>. Yang benar: <b>'+esc(q.o[q.a])+'</b>.<br>'}${ex}</div>`;
+ S.total++;if(ok)S.right++;else S.mist.unshift({t:Date.now(),l:cur.l.t,q:q.safe?q.q:q.q.replace(/<[^>]+>/g,''),you:q.o[j],ans:q.o[q.a],e:q.e.replace(/<[^>]+>/g,''),ok:false});
+ if(S.mist.length>300)S.mist.length=300;
+ if(b.dataset.pre==='base'){cur.ans++;if(ok)cur.score++;if(cur.ans===cur.l.q.length){S.done[cur.l.id]=cur.score;$('qres').textContent='Skor: '+cur.score+'/'+cur.l.q.length+(cur.score===cur.l.q.length?'. Sempurna!':'. Kesalahanmu sudah masuk Buku kesalahan.')}}
+ save();renderHome();
+});
+async function genQuiz(){
+ const btn=$('gen'),box=$('genbox');btn.disabled=true;btn.textContent='Membuat soal…';
+ try{
+  const prev=extra.map(q=>q.q).join(' | ');
+  const r=await askJSON(`Buat 5 soal pilihan ganda baru untuk pelajar IELTS Indonesia tentang materi: "${cur.l.t}" (${cur.l.sum}). Tingkat: ${STAGES.find(s=>s.id===cur.l.s).lvl}. Soal dalam bahasa Inggris (boleh instruksi singkat bahasa Indonesia), 4 opsi, satu jawaban benar, variasikan posisi jawaban benar. Penjelasan "e" dalam bahasa Indonesia: kenapa jawaban benar, dan kenapa opsi pengecoh salah. Jangan ulangi soal ini: ${prev||'-'}. Balas JSON saja: {"questions":[{"q":"...","o":["...","...","...","..."],"a":0,"e":"..."}]}`,{modelTier:'default'});
+  const qs=(r&&r.questions||[]).filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a<q.o.length).map(q=>({q:String(q.q),o:q.o.map(String),a:q.a,e:String(q.e||''),safe:true}));
+  if(!qs.length)throw{message:'Soal tidak terbaca. Coba lagi.'};
+  const start=extra.length;extra=extra.concat(qs);
+  const wrap=document.createElement('div');wrap.innerHTML=`<h3 style="margin-top:22px">Soal tambahan</h3>`+quizHTML(qs,'x').replace(/data-i="(\d+)"/g,(m,n)=>`data-i="${+n+start}"`);
+  box.appendChild(wrap);
+ }catch(e){box.insertAdjacentHTML('beforeend',`<p class="notice">${esc(errMsg(e))}</p>`)}
+ btn.disabled=false;btn.textContent='Buat 5 soal baru (AI)';
+}
+
+/* ===== latihan ===== */
+const READ=[
+{title:'Urban beekeeping',text:`Over the past two decades, beekeeping has spread from the countryside into some of the world's largest cities. Rooftops in London, Paris and New York now host thousands of hives, many of them managed by hotels, offices and private enthusiasts. Supporters argue that urban hives help to offset the decline in bee populations recorded across Europe and North America.
+
+However, a number of ecologists have urged caution. Their research suggests that honeybees, which are domesticated, may compete with wild bee species for a limited supply of flowers. In districts where the density of hives is particularly high, wild bees appear to have become less common, although scientists have not yet established a direct causal link.
+
+City authorities have responded in different ways. Some now require beekeepers to register their hives, while others have launched programmes to plant more flowering trees and shrubs. Most researchers agree that increasing the quantity of flowers is more beneficial to pollinators than simply adding more hives.`,
+q:[
+{q:'Urban beekeeping began in the last twenty years.',o:['True','False','Not Given'],a:2,e:'Teks bilang beekeeping "spread… into cities" dalam dua dekade terakhir, artinya menyebar ke kota, bukan dimulai. Kapan pertama kali dimulai tidak disebut → Not Given.'},
+{q:'Some ecologists believe honeybees may reduce the resources available to wild bees.',o:['True','False','Not Given'],a:0,e:'"compete with wild bee species for a limited supply of flowers" = mengurangi sumber daya → True.'},
+{q:'Scientists have proved that urban hives cause a decline in wild bees.',o:['True','False','Not Given'],a:1,e:'"scientists have not yet established a direct causal link" = belum terbukti → bertentangan → False.'},
+{q:'All cities now require beekeepers to register their hives.',o:['True','False','Not Given'],a:1,e:'"Some now require" artinya tidak semua → False. Perhatikan kata "All".'},
+{q:'According to most researchers, the best way to help pollinators is to',o:['add more hives','plant more flowers','register beekeepers','ban honeybees'],a:1,e:'"increasing the quantity of flowers is more beneficial… than simply adding more hives" → plant more flowers.'}
+]},
+{title:'The four-day working week',text:`In recent years, several companies and governments have experimented with a four-day working week, in which employees work fewer hours without a reduction in pay. One of the largest trials, conducted in the United Kingdom in 2022, involved around sixty organisations and nearly three thousand workers.
+
+At the end of the six-month trial, the vast majority of participating companies chose to continue with the shorter week. Employees reported lower levels of stress and burnout, and many said they found it easier to balance work with family responsibilities. Revenue at the participating firms remained broadly stable during the trial period.
+
+Critics point out that the organisations which volunteered for the trial may not be representative of the economy as a whole. Businesses that operate around the clock, such as hospitals and factories, face particular difficulties in reducing working hours without hiring additional staff. Nevertheless, advocates maintain that productivity gains could make the model viable in a wider range of industries.`,
+q:[
+{q:'In the UK trial, workers received less money for working fewer hours.',o:['True','False','Not Given'],a:1,e:'Teks: "fewer hours without a reduction in pay" → gaji tidak berkurang → False.'},
+{q:'Most companies in the trial decided to keep the four-day week.',o:['True','False','Not Given'],a:0,e:'"the vast majority… chose to continue" = most decided to keep → True.'},
+{q:'The trial caused company revenue to increase significantly.',o:['True','False','Not Given'],a:1,e:'"remained broadly stable" = tetap stabil, bukan naik signifikan → False.'},
+{q:'Hospitals took part in the UK trial.',o:['True','False','Not Given'],a:2,e:'Hospital disebut sebagai contoh bisnis yang kesulitan, tapi tidak dikatakan ikut atau tidak ikut trial → Not Given.'},
+{q:'What concern do critics raise?',o:['Workers became more stressed','The participating firms may not represent all businesses','Revenue fell sharply','The trial was too long'],a:1,e:'"may not be representative of the economy as a whole" → jawaban B.'}
+]}
+];
+const LISTEN=[
+{title:'Part 1: Booking a gym membership',lines:[['Receptionist','Good morning, Riverside Fitness Centre. How can I help?'],['Caller','Hi, I would like to join the gym. Could you tell me about the membership options?'],['Receptionist','Of course. We have a standard membership at thirty-five pounds a month, and a premium one at fifty-two pounds, which includes the swimming pool.'],['Caller','I think the premium one. Can I have your name for the form? Sorry, I mean, you need my name?'],['Receptionist','Yes please. Your surname?'],['Caller','It is Hartley. H, A, R, T, L, E, Y.'],['Receptionist','Thank you. And when would you like to start?'],['Caller','Next Monday, the fourteenth, if possible.'],['Receptionist','No problem. Please bring a photo and proof of address when you come in. Our induction session for new members is at six thirty in the evening.']],
+q:[
+{q:'Monthly cost of the premium membership: £___',type:'fill',a:['52','fifty-two','fifty two'],e:'Receptionist: "a premium one at fifty-two pounds". Jebakan: 35 adalah harga standard.'},
+{q:'Surname of the caller:',type:'fill',a:['hartley'],e:'Dieja H-A-R-T-L-E-Y. Di IELTS, ejaan yang salah dianggap salah.'},
+{q:'Start date: Monday the ___',type:'fill',a:['14','14th','fourteenth'],e:'"Next Monday, the fourteenth".'},
+{q:'The caller must bring a photo and proof of ___',type:'fill',a:['address'],e:'"bring a photo and proof of address".'},
+{q:'Induction session time:',o:['6.00 pm','6.30 pm','7.30 pm'],a:1,e:'"at six thirty in the evening" = 6.30 pm.'}
+]},
+{title:'Part 4: A lecture on sleep and memory',lines:[['Lecturer','Today I want to look at the relationship between sleep and memory. For a long time, scientists assumed that sleep was simply a period of rest for the brain. We now know this is far from the case.'],['Lecturer','During deep sleep, the brain replays information it has learned during the day, transferring it from short-term storage in the hippocampus to longer-term storage in the cortex.'],['Lecturer','In one well-known study, students who slept after learning a list of words remembered around twenty percent more than those who stayed awake. Interestingly, the benefit was greatest for words with an emotional meaning.'],['Lecturer','So what are the practical implications? Firstly, reviewing material shortly before sleep appears to be more effective than reviewing it in the morning. Secondly, staying up all night to revise is likely to be counterproductive.']],
+q:[
+{q:'During deep sleep, information moves from the hippocampus to the ___',type:'fill',a:['cortex'],e:'"from short-term storage in the hippocampus to longer-term storage in the cortex".'},
+{q:'Students who slept remembered about ___ percent more words.',type:'fill',a:['20','twenty'],e:'"remembered around twenty percent more".'},
+{q:'The benefit was greatest for words that were',o:['short','emotional','difficult'],a:1,e:'"the benefit was greatest for words with an emotional meaning".'},
+{q:'The lecturer recommends reviewing material',o:['in the morning','just before sleep','all night'],a:1,e:'"reviewing material shortly before sleep appears to be more effective".'}
+]}
+];
+const WTASKS=[
+{t:'Task 2 · Opinion',p:'Some people believe that university education should be free for all students. To what extent do you agree or disagree?'},
+{t:'Task 2 · Discussion',p:'Some people think that the best way to reduce crime is to give longer prison sentences. Others, however, believe there are better alternative ways of reducing crime. Discuss both views and give your opinion.'},
+{t:'Task 2 · Problem–Solution',p:'In many cities, traffic congestion is becoming a serious problem. What are the causes of this problem, and what measures could be taken to solve it?'},
+{t:'Task 2 · Advantages–Disadvantages',p:'More and more people are working from home rather than in an office. Do the advantages of this trend outweigh the disadvantages?'},
+{t:'Task 1 · Line graph (deskripsi)',p:'The graph shows the percentage of households with internet access in three countries (A, B, C) from 2000 to 2020. Country A rose from 40% to 95%, Country B from 10% to 80% with the fastest growth after 2010, Country C stayed low at 5–15% until 2015 then reached 45% in 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.'}
+];
+const SPK=[
+{p:'Part 1',q:['Do you work or are you a student?','What do you like most about your hometown?','How often do you use your phone? What for?','Do you prefer mornings or evenings? Why?']},
+{p:'Part 2',q:['Describe a skill you would like to learn. You should say: what the skill is, why you want to learn it, how you would learn it, and explain how it would change your life.','Describe a place you visited that you found interesting. You should say: where it was, when you went there, what you did there, and explain why you found it interesting.']},
+{p:'Part 3',q:['Why do some people find it difficult to learn new skills as adults?','Do you think technology makes people less social? Why or why not?','Should governments spend more on public transport or on roads?']}
+];
+let ltab='reading',tts=null,dict=null;
+(async()=>{try{tts=await claude.use('tts')}catch(e){}try{dict=await claude.use('dictation')}catch(e){}if(ltab!=='reading')renderL()})();
+$('ltabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;ltab=b.dataset.t;[...$('ltabs').children].forEach(x=>x.classList.toggle('on',x===b));renderL()};
+function practiceQ(qs,pre){return qs.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p>${q.type==='fill'?`<div class="row"><input data-fill="${pre}-${i}" placeholder="Jawaban (maks 2 kata/angka)" style="flex:1 1 200px"><button class="alt" data-chk="${pre}-${i}">Cek</button></div>`:`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-p="${pre}" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>`}<div class="expbox"></div></div>`).join('')}
+let PSETS={};
+function renderL(){
+ const b=$('lbody');
+ if(ltab==='reading'){
+  b.innerHTML=READ.map((r,k)=>{PSETS['r'+k]=r.q;return`<div class="card" style="margin-bottom:20px"><h3>Passage ${k+1}: ${esc(r.title)}</h3><div class="passage">${r.text.split('\n\n').map(p=>'<p>'+esc(p)+'</p>').join('')}</div><p class="small muted" style="margin-top:12px">Soal 1–4: True / False / Not Given. Soal 5: pilih jawaban.</p>${practiceQ(r.q,'r'+k)}</div>`}).join('')+`<div class="card"><h3>Passage baru dari AI</h3><p class="muted small">Teks akademik ± 350 kata dengan soal gaya IELTS dan penjelasan bahasa Indonesia.</p><button class="y" id="genR">Buat passage baru</button><div id="genRbox"></div></div>`;
+  $('genR').onclick=genReading;
+ }else if(ltab==='listening'){
+  b.innerHTML=(tts?'':'<p class="notice">Suara tidak tersedia di tampilan ini. Kamu tetap bisa latihan dengan membaca transkrip, tapi untuk latihan asli dengarkan juga materi resmi IELTS.</p>')+LISTEN.map((r,k)=>{PSETS['l'+k]=r.q;return`<div class="card" style="margin-bottom:20px"><h3>${esc(r.title)}</h3><p class="small muted">Baca soal dulu (seperti di tes), lalu putar sekali saja. Jawaban isian maksimal dua kata dan/atau satu angka.</p><div class="row">${tts?`<button data-play="${k}">▶ Putar audio</button><button class="alt" data-stop>■ Stop</button>`:''}<button class="alt" data-tr="${k}">Tampilkan transkrip</button></div><div id="tr${k}" hidden class="passage" style="margin-top:12px">${r.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>${practiceQ(r.q,'l'+k)}</div>`}).join('');
+ }else if(ltab==='writing'){
+  b.innerHTML=`<div class="card"><label><b>Pilih soal</b><select id="wsel">${WTASKS.map((w,i)=>`<option value="${i}">${esc(w.t)}</option>`).join('')}<option value="c">Soal sendiri…</option></select></label>
+  <p id="wprompt" style="margin:14px 0;font-weight:500"></p><textarea id="wcustom" hidden placeholder="Tempel soal IELTS kamu di sini"></textarea>
+  <textarea id="wtext" placeholder="Tulis esaimu di sini…" style="min-height:280px;margin-top:10px"></textarea>
+  <div class="row" style="margin-top:10px"><span class="muted small" id="wcount">0 kata</span><span class="muted small" id="wtimer"></span><button class="alt" id="wtime">Mulai timer</button><button id="wgrade">Nilai esaiku</button></div>
+  <div id="wres"></div></div>`;
+  const sel=$('wsel'),pr=$('wprompt'),txt=$('wtext');
+  let draft={};try{draft=JSON.parse(localStorage.getItem('ielts85_wdraft')||'{}')}catch(e){}
+  const up=()=>{const c=sel.value==='c';$('wcustom').hidden=!c;pr.textContent=c?'':WTASKS[+sel.value].p;txt.value=draft[sel.value]||'';cnt()};
+  const cnt=()=>{const n=(txt.value.match(/[A-Za-z0-9'’-]+/g)||[]).length;const min=sel.value!=='c'&&WTASKS[+sel.value].t.startsWith('Task 1')?150:250;$('wcount').textContent=n+' kata (min '+min+')'};
+  sel.onchange=up;txt.oninput=()=>{cnt();draft[sel.value]=txt.value;try{localStorage.setItem('ielts85_wdraft',JSON.stringify(draft))}catch(e){}};up();
+  let tm=null;$('wtime').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('wtime').textContent='Mulai timer';$('wtimer').textContent='';return}const isT1=sel.value!=='c'&&WTASKS[+sel.value].t.startsWith('Task 1');let s=(isT1?20:40)*60;$('wtime').textContent='Stop timer';tm=setInterval(()=>{s--;$('wtimer').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(tm);tm=null;$('wtimer').textContent='Waktu habis!';$('wtime').textContent='Mulai timer'}},1000)};
+  $('wgrade').onclick=gradeWriting;
+ }else{
+  b.innerHTML=`<div class="card"><label><b>Bagian</b><select id="spart">${SPK.map((s,i)=>`<option value="${i}">${s.p}</option>`).join('')}</select></label>
+  <div class="row" style="margin:14px 0"><p id="sq" style="font-weight:600;flex:1 1 300px;margin:0"></p><button class="alt" id="snext">Pertanyaan lain</button>${tts?'<button class="alt" id="ssay">▶ Dengar pertanyaan</button>':''}</div>
+  <textarea id="sans" placeholder="${dict?'Tekan Bicara lalu jawab dengan suara, atau ketik jawabanmu.':'Ketik jawabanmu seperti kamu bicara.'}"></textarea>
+  <div class="row" style="margin-top:10px">${dict?'<button class="mic" id="smic">🎙 Bicara</button>':''}<button id="sgrade">Nilai jawabanku</button><button class="alt" id="smodel">Contoh jawaban band 8</button></div>
+  <p class="notice">Pronunciation tidak bisa dinilai dari teks. Penilaian fokus ke Fluency & Coherence, Lexical Resource, dan Grammar.</p><div id="sres"></div></div>`;
+  let qi=0;const show=()=>{const s=SPK[+$('spart').value];$('sq').textContent=s.q[qi%s.q.length];$('sans').value=''};
+  $('spart').onchange=()=>{qi=0;show()};$('snext').onclick=()=>{qi++;show()};show();
+  if(tts)$('ssay').onclick=()=>tts.speak($('sq').textContent,{language:'en'}).catch(()=>{});
+  if(dict){const m=$('smic');let on=false;dict.onFinal(({text})=>{const a=$('sans');if(a)a.value=(a.value+' '+text).trim()});dict.onState(({state})=>{on=state==='listening';const mm=$('smic');if(mm){mm.classList.toggle('on',on);mm.textContent=on?'■ Selesai':'🎙 Bicara'}});
+   m.onclick=()=>{if(on){dict.stop().catch(()=>{});return}dict.start().catch(e=>{if(e&&e.code==='not_granted'){m.remove()}})}}
+  $('sgrade').onclick=()=>gradeSpeaking(false);$('smodel').onclick=()=>gradeSpeaking(true);
+ }
+}
+$('lbody').addEventListener('click',e=>{
+ const t=e.target;
+ const o=t.closest('.opt[data-p]');
+ if(o){const q=PSETS[o.dataset.p][+o.dataset.i],box=o.closest('.q');if(box.dataset.done)return;box.dataset.done=1;const j=+o.dataset.j,ok=j===q.a;box.querySelectorAll('.opt').forEach((x,k)=>{if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong');x.disabled=true});box.querySelector('.expbox').innerHTML=`<div class="exp ${ok?'r':'w'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${esc(q.e)}</div>`;logP(ok,q,q.o[j],q.o[q.a],o.dataset.p);return}
+ const c=t.closest('[data-chk]');
+ if(c){const [p,i]=c.dataset.chk.split('-');const q=PSETS[p][+i];const inp=c.parentNode.querySelector('input');const v=inp.value.trim().toLowerCase().replace(/[£.]/g,'');if(!v)return;const ok=q.a.includes(v);const box=c.closest('.q');box.querySelector('.expbox').innerHTML=`<div class="exp ${ok?'r':'w'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${ok?'':'Jawaban: <b>'+esc(q.a[0])+'</b>. '}${esc(q.e)}</div>`;if(!box.dataset.done){box.dataset.done=1;logP(ok,q,inp.value,q.a[0],p)}return}
+ const pl=t.closest('[data-play]');
+ if(pl&&tts){const r=LISTEN[+pl.dataset.play];const V=['buttery','glassy','airy'];const names=[...new Set(r.lines.map(l=>l[0]))];tts.speak(r.lines.map(l=>({text:l[1],voice:V[names.indexOf(l[0])%3],language:'en'}))).catch(()=>{});return}
+ if(t.closest('[data-stop]')&&tts){tts.stop();return}
+ const tr=t.closest('[data-tr]');if(tr){const d=$('tr'+tr.dataset.tr);d.hidden=!d.hidden;tr.textContent=d.hidden?'Tampilkan transkrip':'Sembunyikan transkrip'}
+});
+function logP(ok,q,you,ans,p){S.total++;if(ok)S.right++;else{S.mist.unshift({t:Date.now(),l:(p[0]==='l'?'Listening':'Reading')+' latihan',q:q.q,you:String(you),ans:String(ans),e:q.e,ok:false});if(S.mist.length>300)S.mist.length=300}save();renderHome()}
+async function genReading(){
+ const btn=$('genR'),box=$('genRbox');btn.disabled=true;btn.textContent='Membuat passage…';
+ try{
+  const r=await askJSON(`Buat satu teks IELTS Academic Reading orisinal (± 350 kata, topik akademik umum seperti sains, sejarah, lingkungan, atau masyarakat; pilih topik acak) dengan tingkat kesulitan band 7–8.5. Lalu 6 soal: 4 True/False/Not Given (opsi ["True","False","Not Given"]) dan 2 pilihan ganda 4 opsi. Untuk tiap soal beri penjelasan "e" dalam bahasa Indonesia yang mengutip bagian teks yang relevan dan menjelaskan jebakan paraphrase. Balas JSON saja: {"title":"...","text":"paragraf dipisah \\n\\n","questions":[{"q":"...","o":["..."],"a":0,"e":"..."}]}`,{modelTier:'default'});
+  const qs=(r.questions||[]).filter(q=>q&&q.q&&Array.isArray(q.o)&&Number.isInteger(q.a)&&q.a<q.o.length).map(q=>({q:String(q.q),o:q.o.map(String),a:q.a,e:String(q.e||'')}));
+  if(!r.text||!qs.length)throw{message:'Passage tidak terbaca. Coba lagi.'};
+  const k='g'+Date.now();PSETS[k]=qs;
+  box.innerHTML=`<h3 style="margin-top:16px">${esc(r.title||'Passage')}</h3><div class="passage">${String(r.text).split(/\n\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')}</div>${practiceQ(qs,k)}`;
+ }catch(e){box.innerHTML=`<p class="notice">${esc(errMsg(e))}</p>`}
+ btn.disabled=false;btn.textContent='Buat passage lain';
+}
+function critHTML(r,keys){return`<div class="crit">${keys.map(k=>`<div><span class="small muted">${esc(k[1])}</span><b>${esc(r.bands&&r.bands[k[0]]!=null?r.bands[k[0]]:'–')}</b></div>`).join('')}<div style="background:var(--blue);color:#fff;border-color:var(--blue)"><span class="small">Perkiraan band</span><b style="color:#fff">${esc(r.overall??'–')}</b></div></div>`}
+function feedbackHTML(r){
+ let h='';
+ if(r.ringkasan)h+=`<p>${esc(r.ringkasan)}</p>`;
+ if(Array.isArray(r.kesalahan)&&r.kesalahan.length)h+=`<h3 style="margin-top:16px">Kesalahan dan penjelasannya</h3>`+r.kesalahan.map(x=>`<div class="err"><span style="color:var(--red);text-decoration:line-through">${esc(x.asli)}</span><br><span style="color:var(--ok);font-weight:600">${esc(x.perbaikan)}</span><br><span class="small">${esc(x.penjelasan)}</span></div>`).join('');
+ if(Array.isArray(r.saran)&&r.saran.length)h+=`<h3 style="margin-top:16px">Supaya naik ke band berikutnya</h3><ul>${r.saran.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+ if(r.kosakata&&r.kosakata.length)h+=`<h3 style="margin-top:16px">Kosakata yang bisa kamu pakai</h3><ul>${r.kosakata.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+ if(r.contoh)h+=`<h3 style="margin-top:16px">Contoh versi band 8–9</h3><div class="passage">${String(r.contoh).split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')}</div>`;
+ return h;
+}
+async function gradeWriting(){
+ const sel=$('wsel').value,prompt=sel==='c'?$('wcustom').value.trim():WTASKS[+sel].p,essay=$('wtext').value.trim(),btn=$('wgrade'),box=$('wres');
+ const t1=sel!=='c'&&WTASKS[+sel].t.startsWith('Task 1');
+ if(!prompt||essay.split(/\s+/).length<30){box.innerHTML='<p class="notice">Tulis soal dan minimal beberapa kalimat dulu.</p>';return}
+ btn.disabled=true;btn.textContent='Menilai… (± 30 detik)';box.innerHTML='';
+ try{
+  const r=await askJSON(`${TUTOR}\n\nNilai esai IELTS Writing berikut secara jujur dan ketat seperti examiner resmi, memakai band descriptors publik IELTS. ${t1?'Ini Task 1 Academic (kriteria TA = Task Achievement).':'Kriteria TR = Task Response.'} Perhatikan jumlah kata (Task 1 min 150, Task 2 min 250). Band per kriteria 0–9 kelipatan 0.5. Overall = rata-rata 4 kriteria dibulatkan ke bawah ke 0.5 terdekat.\n\nSOAL:\n${prompt}\n\nESAI:\n${essay}\n\nBalas JSON saja: {"bands":{"TR":0,"CC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"2-3 kalimat bahasa Indonesia tentang kekuatan dan kelemahan utama","kesalahan":[{"asli":"kutipan persis dari esai","perbaikan":"versi benar","penjelasan":"alasan dalam bahasa Indonesia"}],"saran":["langkah konkret bahasa Indonesia"],"kosakata":["frasa/collocation bahasa Inggris yang cocok + arti"],"contoh":"satu paragraf yang ditulis ulang ke level band 8-9"}. Cantumkan sampai 10 kesalahan terpenting.`,{modelTier:'complex'});
+  box.innerHTML=`<div class="ai">${critHTML(r,[['TR',t1?'Task Achievement':'Task Response'],['CC','Coherence & Cohesion'],['LR','Lexical Resource'],['GRA','Grammar']])}${feedbackHTML(r)}<p class="notice">Perkiraan AI untuk latihan, bukan skor resmi.</p></div>`;
+  (r.kesalahan||[]).slice(0,10).forEach(x=>S.mist.unshift({t:Date.now(),l:'Writing',q:String(x.asli||''),you:String(x.asli||''),ans:String(x.perbaikan||''),e:String(x.penjelasan||''),ok:false}));save();renderHome();
+ }catch(e){box.innerHTML=`<p class="notice">${esc(errMsg(e))}</p>`}
+ btn.disabled=false;btn.textContent='Nilai esaiku';
+}
+async function gradeSpeaking(model){
+ const q=$('sq').textContent,a=$('sans').value.trim(),box=$('sres'),btn=model?$('smodel'):$('sgrade');
+ if(!model&&a.split(/\s+/).length<8){box.innerHTML='<p class="notice">Jawab dulu minimal beberapa kalimat.</p>';return}
+ btn.disabled=true;box.innerHTML='<p class="notice">Tutor sedang membaca…</p>';
+ try{
+  if(model){
+   const r=await ask(`${TUTOR}\n\nBeri contoh jawaban IELTS Speaking band 8 yang natural (bukan terdengar dihafal) untuk pertanyaan ini: "${q}". Setelah itu, dalam bahasa Indonesia, jelaskan 4-5 frasa/teknik di jawaban itu yang membuatnya band 8.`,{modelTier:'default'});
+   box.innerHTML=`<div class="ai">${md(r.text)}</div>`;
+  }else{
+   const r=await askJSON(`${TUTOR}\n\nNilai jawaban IELTS Speaking (ditranskrip, jadi abaikan tanda baca dan pronunciation) seperti examiner. Pertanyaan: "${q}". Jawaban: "${a}". Band 0-9 kelipatan 0.5. Balas JSON saja: {"bands":{"FC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"bahasa Indonesia","kesalahan":[{"asli":"...","perbaikan":"...","penjelasan":"bahasa Indonesia"}],"saran":["..."],"kosakata":["..."],"contoh":"versi jawaban yang diperbaiki ke band 8"}`,{modelTier:'default'});
+   box.innerHTML=`<div class="ai">${critHTML(r,[['FC','Fluency & Coherence'],['LR','Lexical Resource'],['GRA','Grammar']])}${feedbackHTML(r)}</div>`;
+   (r.kesalahan||[]).slice(0,8).forEach(x=>S.mist.unshift({t:Date.now(),l:'Speaking',q:String(x.asli||''),you:String(x.asli||''),ans:String(x.perbaikan||''),e:String(x.penjelasan||''),ok:false}));save();renderHome();
+  }
+ }catch(e){box.innerHTML=`<p class="notice">${esc(errMsg(e))}</p>`}
+ btn.disabled=false;
+}
+
+/* ===== simulasi ===== */
+const SIM={on:false};
+const toBand=(raw,col)=>{for(const r of CONV){const lo=+r[col].split('–')[0];if(raw>=lo)return +r[0]}return raw>=16?5:raw>=13?4.5:raw>=10?4:raw>=6?3.5:3};
+const roundOverall=a=>{let o=Math.floor(a);const f=Math.floor(a*4+1e-9)/4-o;return o+(f>=.75?1:f>=.25?.5:0)};
+let SH=[];try{SH=JSON.parse(localStorage.getItem('ielts85_sim')||'[]')}catch(e){}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let simT=null;
+function timer(sec,el,done){clearInterval(simT);let s=sec;const tick=()=>{const e=$(el);if(e)e.textContent='⏱ '+fmt(s);if(s<=0){clearInterval(simT);done()}s--};tick();simT=setInterval(tick,1000)}
+function renderSim(){
+ clearInterval(simT);
+ $('simbody').innerHTML=`<div class="grid"><div class="card"><h3>Isi tes</h3><div class="weeks">
+ <div class="wk"><b>1. Listening</b><span>1 rekaman, diputar sekali, 10 soal, 8 menit menjawab</span></div>
+ <div class="wk"><b>2. Reading</b><span>1 teks akademik ± 700 kata, 13 soal, 20 menit</span></div>
+ <div class="wk"><b>3. Writing</b><span>Task 2, minimal 250 kata, 40 menit</span></div>
+ <div class="wk"><b>4. Speaking</b><span>Part 2 (kartu topik) + 2 pertanyaan Part 3</span></div></div>
+ <p class="small muted">Seperti tes asli: tidak ada jawaban yang ditunjukkan sampai selesai. Skor Listening dan Reading dikonversi ke skala 40 soal.</p>
+ <button class="y" id="simgo">Mulai tes simulasi</button><p class="notice" id="simmsg"></p></div>
+ <div class="card"><h3>Riwayat skor</h3>${SH.length?`<div class="scroll"><table><thead><tr><th>Tanggal</th><th>L</th><th>R</th><th>W</th><th>S</th><th>Overall</th></tr></thead><tbody>${SH.slice(0,12).map(h=>`<tr><td>${new Date(h.t).toLocaleDateString('id-ID')}</td><td>${h.L}</td><td>${h.R}</td><td>${h.W}</td><td>${h.S}</td><td><b>${h.O}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Belum ada. Hasil tes simulasi akan muncul di sini supaya kamu bisa lihat perkembangan menuju 8.5.</p>'}</div></div>`;
+ $('simgo').onclick=startSim;
+}
+async function startSim(){
+ const b=$('simgo');b.disabled=true;b.textContent='Menyiapkan soal baru… (± 1 menit)';
+ try{
+  const [Ls,Rs]=await Promise.all([
+   askJSON(`Buat satu bagian IELTS Listening orisinal (pilih acak: Part 1 percakapan sehari-hari dua orang, Part 2 monolog informasi, Part 3 diskusi akademik, atau Part 4 kuliah), tingkat band 7–8.5, ± 450 kata, dengan distractor khas IELTS (orang mengoreksi diri, angka yang berubah, ejaan nama). Lalu 10 soal urut sesuai audio: campuran isian (type "fill", jawaban maks 2 kata dan/atau angka, beri semua variasi jawaban yang diterima dalam huruf kecil di "a" sebagai array) dan pilihan ganda (type "mcq", "o" 3 opsi, "a" index). Penjelasan "e" bahasa Indonesia, kutip kalimat audionya dan sebut jebakannya. JSON saja: {"title":"...","lines":[["Nama pembicara","kalimat"]],"questions":[{"type":"fill","q":"...","a":["..."],"e":"..."},{"type":"mcq","q":"...","o":["..","..",".."],"a":0,"e":"..."}]}`,{modelTier:'default'}),
+   askJSON(`Buat bahan tes simulasi IELTS Academic orisinal, tingkat band 7–9, topik acak.\n1) Reading: teks akademik ± 700 kata (5-6 paragraf, gaya jurnal/majalah ilmiah) dan 13 soal: 6 True/False/Not Given (o ["True","False","Not Given"]), 4 pilihan ganda (4 opsi), 3 sentence completion (type "fill", NO MORE THAN TWO WORDS dari teks, "a" array variasi huruf kecil). Penjelasan "e" bahasa Indonesia yang mengutip teks dan menjelaskan paraphrase/jebakan.\n2) Satu soal Writing Task 2 (topik berbeda).\n3) Speaking: satu kartu Part 2 lengkap dengan "You should say" dan 2 pertanyaan Part 3 terkait.\nJSON saja: {"r":{"title":"...","text":"paragraf dipisah \\n\\n","questions":[{"type":"mcq","q":"...","o":["..."],"a":0,"e":"..."},{"type":"fill","q":"...","a":["..."],"e":"..."}]},"w":"soal task 2","s":{"p2":"...","p3":["...","..."]}}`,{modelTier:'default'})
+  ]);
+  const clean=qs=>(qs||[]).filter(q=>q&&q.q&&(q.type==='fill'?Array.isArray(q.a)&&q.a.length:Array.isArray(q.o)&&Number.isInteger(q.a)&&q.a<q.o.length)).map(q=>({type:q.type==='fill'?'fill':'mcq',q:String(q.q),o:q.o?q.o.map(String):null,a:q.type==='fill'?q.a.map(x=>String(x).toLowerCase().trim()):q.a,e:String(q.e||'')}));
+  const lq=clean(Ls.questions),rq=clean(Rs.r&&Rs.r.questions);
+  if(!Array.isArray(Ls.lines)||!lq.length||!Rs.r||!Rs.r.text||!rq.length)throw{message:'Soal tidak lengkap. Coba mulai lagi.'};
+  Object.assign(SIM,{on:true,L:{title:String(Ls.title||'Listening'),lines:Ls.lines.filter(l=>Array.isArray(l)&&l.length>=2).map(l=>[String(l[0]),String(l[1])]),q:lq},R:{title:String(Rs.r.title||'Reading'),text:String(Rs.r.text),q:rq},W:String(Rs.w||WTASKS[0].p),Sp:{p2:String(Rs.s&&Rs.s.p2||SPK[1].q[0]),p3:(Rs.s&&Rs.s.p3||SPK[2].q).slice(0,2).map(String)},ans:{L:{},R:{}},res:{}});
+  simListening();
+ }catch(e){$('simmsg').textContent=errMsg(e);b.disabled=false;b.textContent='Mulai tes simulasi'}
+}
+function simQ(qs,sec){return qs.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p>${q.type==='fill'?`<input data-sa="${sec}" data-i="${i}" autocomplete="off" placeholder="Jawaban">`:`<div class="opts">${q.o.map((o,j)=>`<label class="opt btn" style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="radio" name="${sec}${i}" value="${j}" data-sa="${sec}" data-i="${i}" style="width:auto"> ${esc(o)}</label>`).join('')}</div>`}</div>`).join('')}
+function collect(sec){document.querySelectorAll(`[data-sa="${sec}"]`).forEach(x=>{if(x.type==='radio'){if(x.checked)SIM.ans[sec][x.dataset.i]=+x.value}else SIM.ans[sec][x.dataset.i]=x.value})}
+function bar(step,extra){return`<div class="row" style="justify-content:space-between;margin-bottom:12px;position:sticky;top:60px;background:var(--bg);padding:8px 0;z-index:2"><b>${['Listening','Reading','Writing','Speaking'][step]} · bagian ${step+1} dari 4</b><span class="big" style="font-size:28px" id="stime"></span>${extra||''}</div>`}
+function simListening(){
+ const L=SIM.L;
+ $('simbody').innerHTML=bar(0)+`<div class="card"><h3>${esc(L.title)}</h3><p class="small muted">Kamu punya 1 menit untuk membaca soal sebelum audio. Audio hanya bisa diputar sekali.</p>
+ <div class="row">${tts?'<button id="lplay">▶ Putar audio (sekali)</button>':'<button id="lplay">Tampilkan transkrip (suara tidak tersedia)</button>'}</div><div id="ltr" class="passage" hidden style="margin-top:10px"></div>
+ ${simQ(L.q,'L')}<button id="lnext">Selesai, lanjut ke Reading</button></div>`;
+ timer(60,'stime',()=>{});
+ $('lplay').onclick=()=>{const b=$('lplay');b.disabled=true;
+  const go=()=>timer(8*60,'stime',()=>simReading());
+  if(tts){b.textContent='Audio sedang diputar…';const V=['buttery','glassy','airy','rounded'];const names=[...new Set(L.lines.map(l=>l[0]))];clearInterval(simT);$('stime').textContent='🔊';
+   tts.speak(L.lines.map(l=>({text:l[1],voice:V[names.indexOf(l[0])%4],language:'en'}))).catch(()=>{}).finally(()=>{b.textContent='Audio selesai';go()})}
+  else{const t=$('ltr');t.hidden=false;t.innerHTML=L.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('');setTimeout(()=>{t.hidden=true;t.innerHTML=''},180000);go()}};
+ $('lnext').onclick=simReading;
+}
+function simReading(){
+ if(tts)tts.stop();collect('L');const R=SIM.R;
+ $('simbody').innerHTML=bar(1)+`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start"><div class="passage" style="max-height:75vh"><h3>${esc(R.title)}</h3>${R.text.split(/\n\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')}</div><div style="max-height:75vh;overflow-y:auto">${simQ(R.q,'R')}<button id="rnext">Selesai, lanjut ke Writing</button></div></div>`;
+ window.scrollTo(0,0);timer(20*60,'stime',simWriting);$('rnext').onclick=simWriting;
+}
+function simWriting(){
+ collect('R');
+ $('simbody').innerHTML=bar(2)+`<div class="card"><p style="font-weight:600">${esc(SIM.W)}</p><p class="small muted">Write at least 250 words.</p><textarea id="swt" style="min-height:360px" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><span class="muted small" id="swc">0 kata</span><button id="wnext">Selesai, lanjut ke Speaking</button></div></div>`;
+ window.scrollTo(0,0);
+ $('swt').oninput=()=>{$('swc').textContent=($('swt').value.match(/[A-Za-z0-9'’-]+/g)||[]).length+' kata'};
+ timer(40*60,'stime',simSpeaking);$('wnext').onclick=simSpeaking;
+}
+function simSpeaking(){
+ SIM.essay=($('swt')||{}).value||'';
+ const Sp=SIM.Sp;const qs=[Sp.p2].concat(Sp.p3);
+ $('simbody').innerHTML=bar(3)+`<div class="card"><p class="small muted">Part 2: 1 menit persiapan, lalu jawab sampai 2 menit. Part 3: jawab dengan alasan dan contoh. ${dict?'Pakai tombol Bicara agar seperti tes asli.':'Ketik seperti kamu bicara.'}</p>
+ ${qs.map((q,i)=>`<div class="q"><p>${i?'Part 3 · ':'Part 2 · '}${esc(q)}</p><div class="row">${tts?`<button class="alt" data-say="${i}">▶ Dengar</button>`:''}${dict?`<button class="mic" data-mic="${i}">🎙 Bicara</button>`:''}</div><textarea data-sp="${i}" style="margin-top:8px"></textarea></div>`).join('')}
+ <button id="snextS" class="y">Selesai dan lihat hasil</button></div>`;
+ window.scrollTo(0,0);timer(14*60,'stime',simFinish);
+ let tgt=null,on=false;
+ if(dict){dict.onFinal(({text})=>{const a=tgt!=null&&document.querySelector(`[data-sp="${tgt}"]`);if(a)a.value=(a.value+' '+text).trim()});dict.onState(({state})=>{on=state==='listening';document.querySelectorAll('[data-mic]').forEach(m=>{const me=on&&+m.dataset.mic===tgt;m.classList.toggle('on',me);m.textContent=me?'■ Selesai':'🎙 Bicara'})})}
+ $('simbody').onclick=e=>{const s=e.target.closest('[data-say]');if(s&&tts){tts.speak(qs[+s.dataset.say],{language:'en'}).catch(()=>{});return}
+  const m=e.target.closest('[data-mic]');if(m&&dict){if(on){dict.stop().catch(()=>{});return}tgt=+m.dataset.mic;dict.start().catch(()=>{})}};
+ $('snextS').onclick=simFinish;
+}
+async function simFinish(){
+ clearInterval(simT);if(dict)dict.stop().catch(()=>{});
+ const Sp=SIM.Sp,qs=[Sp.p2].concat(Sp.p3);const spk=qs.map((q,i)=>{const t=document.querySelector(`[data-sp="${i}"]`);return{q,a:t?t.value.trim():''}});
+ $('simbody').onclick=null;
+ const score=sec=>{const Q=SIM[sec].q;let c=0;const rev=Q.map((q,i)=>{const a=SIM.ans[sec][i];let ok,you;if(q.type==='fill'){you=String(a||'').trim();ok=q.a.includes(you.toLowerCase().replace(/[£$.,]/g,'').trim())}else{ok=a===q.a;you=a==null?'(kosong)':q.o[a]}if(ok)c++;else S.mist.unshift({t:Date.now()+i,l:'Simulasi '+(sec==='L'?'Listening':'Reading'),q:q.q,you:you||'(kosong)',ans:q.type==='fill'?q.a[0]:q.o[q.a],e:q.e,ok:false});return{q,ok,you}});return{c,n:Q.length,rev}};
+ const L=score('L'),R=score('R');
+ const LB=toBand(Math.round(L.c/L.n*40),1),RB=toBand(Math.round(R.c/R.n*40),2);
+ $('simbody').innerHTML=`<div class="card"><h3>Menilai Writing dan Speaking…</h3><p class="muted">Listening ${L.c}/${L.n}, Reading ${R.c}/${R.n}. Tunggu ± 30 detik.</p></div>`;
+ let W={},Sx={};
+ const wc=(SIM.essay.match(/[A-Za-z0-9'’-]+/g)||[]).length;
+ try{[W,Sx]=await Promise.all([
+  wc<20?Promise.resolve({overall:wc?2:0,ringkasan:'Esai terlalu pendek untuk dinilai.',bands:{}}):askJSON(`${TUTOR}\n\nNilai esai IELTS Writing Task 2 berikut secara ketat seperti examiner resmi (band descriptors publik). Jumlah kata: ${wc} (min 250, kurang dari itu turunkan TR). Band 0-9 kelipatan 0.5. Overall = rata-rata 4 kriteria dibulatkan ke bawah ke 0.5.\nSOAL: ${SIM.W}\nESAI:\n${SIM.essay}\nJSON saja: {"bands":{"TR":0,"CC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"bahasa Indonesia","kesalahan":[{"asli":"...","perbaikan":"...","penjelasan":"bahasa Indonesia"}],"saran":["..."]}. Maks 8 kesalahan.`,{modelTier:'complex'}),
+  spk.every(s=>s.a.split(/\s+/).length<5)?Promise.resolve({overall:0,ringkasan:'Speaking tidak dijawab.',bands:{}}):askJSON(`${TUTOR}\n\nNilai jawaban IELTS Speaking (transkrip, abaikan tanda baca; pronunciation tidak bisa dinilai) seperti examiner. Perhatikan panjang jawaban Part 2 (idealnya 1-2 menit ≈ 150-280 kata).\n${spk.map((s,i)=>`${i?'Part 3':'Part 2'} Q: ${s.q}\nA: ${s.a||'(tidak dijawab)'}`).join('\n\n')}\nJSON saja: {"bands":{"FC":0,"LR":0,"GRA":0},"overall":0,"ringkasan":"bahasa Indonesia","kesalahan":[{"asli":"...","perbaikan":"...","penjelasan":"bahasa Indonesia"}],"saran":["..."]}`,{modelTier:'default'})
+ ])}catch(e){W.err=Sx.err=errMsg(e)}
+ const num=x=>{const n=parseFloat(x);return isNaN(n)?null:Math.max(0,Math.min(9,Math.round(n*2)/2))};
+ const WB=num(W.overall),SB=num(Sx.overall);
+ const O=WB!=null&&SB!=null?roundOverall((LB+RB+WB+SB)/4):null;
+ [W,Sx].forEach((r,k)=>(r.kesalahan||[]).slice(0,8).forEach((x,i)=>S.mist.unshift({t:Date.now()+100+k*10+i,l:'Simulasi '+(k?'Speaking':'Writing'),q:String(x.asli||''),you:String(x.asli||''),ans:String(x.perbaikan||''),e:String(x.penjelasan||''),ok:false})));
+ S.total+=L.n+R.n;S.right+=L.c+R.c;if(S.mist.length>300)S.mist.length=300;save();
+ if(O!=null){SH.unshift({t:Date.now(),L:LB,R:RB,W:WB,S:SB,O});try{localStorage.setItem('ielts85_sim',JSON.stringify(SH.slice(0,50)))}catch(e){}}
+ SIM.on=false;
+ const weakest=[['Listening',LB],['Reading',RB],['Writing',WB],['Speaking',SB]].filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1])[0];
+ const rev=(R,sec)=>R.rev.map((r,i)=>`<div class="err"><b>${i+1}. ${esc(r.q.q)}</b><br>${r.ok?'<span style="color:var(--ok)">Benar</span>':`<span style="color:var(--red)">Jawabanmu: ${esc(r.you||'(kosong)')}</span> · Benar: <b>${esc(r.q.type==='fill'?r.q.a[0]:r.q.o[r.q.a])}</b>`}<br><span class="small">${esc(r.q.e)}</span></div>`).join('');
+ $('simbody').innerHTML=`<div class="hero" style="border-radius:16px"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><p style="margin:0">Perkiraan band overall</p><div style="font:800 72px Archivo,sans-serif;line-height:1">${O??'–'}</div><p>${O==null?'Writing/Speaking belum bisa dinilai. '+esc(W.err||''):O>=8.5?'Level target tercapai di simulasi ini. Pertahankan dan ulangi dengan buku Cambridge.':'Kurang '+(8.5-O)+' dari target. Skill terlemah: '+weakest[0]+'.'}</p>
+ <div class="crit">${[['Listening',LB,L.c+'/'+L.n],['Reading',RB,R.c+'/'+R.n],['Writing',WB,wc+' kata'],['Speaking',SB,'']].map(x=>`<div style="background:rgba(255,255,255,.12);border:0;color:#fff"><span class="small">${x[0]} ${x[2]}</span><b style="color:#fff">${x[1]??'–'}</b></div>`).join('')}</div></div></div></div>
+ <div class="card" style="margin-top:16px"><h3>Writing</h3>${W.bands?critHTML(W,[['TR','Task Response'],['CC','Coherence & Cohesion'],['LR','Lexical Resource'],['GRA','Grammar']]):''}${feedbackHTML(W)}</div>
+ <div class="card" style="margin-top:16px"><h3>Speaking</h3>${Sx.bands?critHTML(Sx,[['FC','Fluency & Coherence'],['LR','Lexical Resource'],['GRA','Grammar']]):''}${feedbackHTML(Sx)}</div>
+ <details class="card" style="margin-top:16px"><summary><b>Pembahasan Listening (${L.c}/${L.n})</b></summary>${rev(L)}<h3 style="margin-top:14px">Transkrip</h3>${SIM.L.lines.map(l=>`<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</details>
+ <details class="card" style="margin-top:16px"><summary><b>Pembahasan Reading (${R.c}/${R.n})</b></summary>${rev(R)}</details>
+ <p class="notice">Semua kesalahan sudah masuk Buku kesalahan. Perkiraan AI dan konversi skala 40 soal, bukan skor resmi.</p>
+ <div class="row"><button class="y" id="again">Tes simulasi baru</button><a class="btn alt" href="#kesalahan" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line)">Buka Buku kesalahan</a></div>`;
+ window.scrollTo(0,0);$('again').onclick=renderSim;renderHome();
+}
+
+/* ===== tutor ===== */
+
+let H=[];try{H=JSON.parse(localStorage.getItem('ielts85_chat')||'[]')}catch(e){}
+const SUG=['Aku benar-benar mulai dari nol. Apa yang harus aku pelajari minggu ini?','Cek kalimat ini: Nowadays many people is using social media for get informations.','Apa beda "affect" dan "effect"?','Beri aku 10 kosakata akademik untuk topik lingkungan beserta contoh kalimat.','Kenapa band Writing-ku susah naik dari 6 ke 7?','Latih aku Speaking Part 1: tanya satu per satu, lalu koreksi jawabanku.'];
+$('sugg').innerHTML=SUG.map(s=>`<button class="opt" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+$('sugg').onclick=e=>{const b=e.target.closest('[data-s]');if(b){$('cin').value=b.dataset.s;send()}};
+function renderChat(){
+ const c=$('chat');
+ c.innerHTML=(H.length?'':`<div class="msg a"><p>Halo! Aku tutor IELTS kamu. Kita mulai dari mana pun levelmu sekarang. Tulis dalam bahasa Inggris kalau bisa (biar aku koreksi), atau bahasa Indonesia juga boleh.</p></div>`)+H.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):md(m.content)}</div>`).join('');
+ c.scrollTop=c.scrollHeight;
+}
+let busy=false;
+async function send(){
+ const v=$('cin').value.trim();if(!v||busy)return;busy=true;$('csend').disabled=true;$('tnote').textContent='';
+ H.push({role:'user',content:v});$('cin').value='';renderChat();
+ const el=document.createElement('div');el.className='msg a';el.textContent='Sedang mengetik…';$('chat').appendChild(el);$('chat').scrollTop=1e9;
+ const hist=H.slice(-16);const input=[{role:'user',content:TUTOR+'\n\n(Instruksi di atas berlaku untuk seluruh percakapan. Pesan pelajar:)\n'+hist[0].content}].concat(hist.slice(1));
+ if(input[0].role!=='user')input.shift();
+ try{
+  const r=await ask(input,{cache:false,modelTier:'default',onText:({text})=>{el.innerHTML=md(text);$('chat').scrollTop=1e9}});
+  H.push({role:'assistant',content:r.text});
+ }catch(e){H.pop();$('cin').value=v;$('tnote').textContent=errMsg(e)}
+ try{localStorage.setItem('ielts85_chat',JSON.stringify(H.slice(-40)))}catch(e){}
+ renderChat();busy=false;$('csend').disabled=false;
+}
+$('cform').onsubmit=e=>{e.preventDefault();send()};
+$('cin').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+$('cclear').onclick=()=>{H=[];try{localStorage.removeItem('ielts85_chat')}catch(e){}renderChat()};
+
+/* ===== kesalahan ===== */
+function renderMist(){
+ const open=S.mist.filter(m=>!m.ok),doneN=S.mist.length-open.length;
+ $('mbody').innerHTML=open.length?`<div class="grid">${open.map(m=>`<div class="card mist"><p class="small muted">${esc(m.l)} · ${new Date(m.t).toLocaleDateString('id-ID')}</p><p><b>${esc(m.q)}</b></p>${m.you!==m.q?`<p class="small">Jawabanmu: <span style="color:var(--red)">${esc(m.you)}</span></p>`:''}<p class="small">Benar: <span style="color:var(--ok);font-weight:600">${esc(m.ans)}</span></p><p class="small">${esc(m.e)}</p><button class="alt" data-ok="${m.t}-${esc(m.ans).slice(0,20)}">Sudah paham</button></div>`).join('')}</div>`:`<div class="card"><h3>Belum ada kesalahan yang perlu diulang</h3><p class="muted">Kerjakan kuis di Materi atau latihan IELTS. Jawaban salah otomatis muncul di sini.</p></div>`;
+ if(doneN)$('mbody').insertAdjacentHTML('beforeend',`<p class="notice">${doneN} kesalahan sudah kamu tandai paham.</p>`);
+}
+$('mbody').onclick=e=>{const b=e.target.closest('[data-ok]');if(!b)return;const m=S.mist.find(x=>!x.ok&&(x.t+'-'+esc(x.ans).slice(0,20))===b.dataset.ok);if(m){m.ok=true;save();renderMist();renderHome()}};
+$('mexplain').onclick=async()=>{
+ const open=S.mist.filter(m=>!m.ok).slice(0,25);const box=$('mai'),btn=$('mexplain');
+ if(!open.length){box.innerHTML='<p class="notice">Belum ada kesalahan untuk dianalisis.</p>';return}
+ btn.disabled=true;box.innerHTML='<p class="notice">Tutor sedang menganalisis…</p>';
+ try{const r=await ask(`${TUTOR}\n\nIni daftar kesalahan terbaru pelajar (soal | jawaban pelajar | jawaban benar):\n${open.map(m=>`- ${m.q} | ${m.you} | ${m.ans}`).join('\n')}\n\nAnalisis pola kesalahan utamanya (maks 4 pola), jelaskan akar masalah tiap pola dalam bahasa Indonesia (misal pengaruh struktur bahasa Indonesia), lalu beri 5 latihan singkat untuk memperbaikinya (dengan kunci jawaban di bagian paling bawah).`,{modelTier:'default'});box.innerHTML=`<div class="ai">${md(r.text)}</div>`}
+ catch(e){box.innerHTML=`<p class="notice">${esc(errMsg(e))}</p>`}
+ btn.disabled=false;
+};
+
+/* ===== router ===== */
+const VIEWS=['beranda','materi','latihan','simulasi','video','tutor','kesalahan'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'beranda';
+ VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+ [...$('nav').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ if(v==='beranda')renderHome();if(v==='materi'&&!$('m-list').hidden)renderList();if(v==='latihan')renderL();if(v==='tutor')renderChat();if(v==='simulasi'&&!SIM.on)renderSim();if(v==='kesalahan')renderMist();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+renderHome();renderList();route();
+const mq=matchMedia('(max-width:820px)');const tg=()=>{$('tgrid').style.gridTemplateColumns=mq.matches?'minmax(0,1fr)':'minmax(0,2fr) minmax(0,1fr)'};mq.addEventListener('change',tg);tg();
+}
+</script>
+</body>
+</html>
